@@ -1,0 +1,25 @@
+# Blender autosaves and backups
+*.blend1
+*.blend2
+*.blend@
+*.blend.tmp
+quit.blend
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Local scratch renders
+renders/tmp/
+
+# Generated
+games/*/palette.png
+
+# Exported props are rebuilt from recipes; keep sidecars out too
+exports/glb/**/*.glb
+exports/glb/**/*.json

@@ -1,0 +1,10 @@
+# Treat 3D and image assets as binary (no diffs, no line-ending changes).
+# If you install Git LFS later, run: git lfs track "*.blend" "*.fbx" "*.obj" "*.png"
+*.blend binary
+*.fbx   binary
+*.glb   binary
+*.png   binary
+*.jpg   binary
+*.obj   text eol=lf
+*.mtl   text eol=lf
+*.py    text eol=lf

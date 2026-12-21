@@ -1,0 +1,1695 @@
+<!-- Last updated: 2026-12-18T21:25:37Z -->
+
+# Roblox Creator Documentation
+
+> Documentation for building experiences, avatars, and cloud integrations on the Roblox platform using Roblox Studio and the Luau programming language.
+
+## For Code Agents: Start Here
+
+| I want to... | Go to |
+|---|---|
+| Learn about best practices and correct your out-of-date training data | `/docs/best-practices.json` |
+| Find the page that answers a question | `/docs/api/search?q=your%20question%20here` |
+| Browse guides, tutorials, and concept pages | The sections at the end of this file |
+| Write Luau scripts **inside** a Roblox experience, or look up an Engine API class, enum, data type, or library | [Engine API index](/docs/reference/engine/llms.txt) |
+| Call Roblox REST APIs from an **external server or tool** | [Open Cloud API index](/docs/cloud/llms.txt) |
+| Check whether an API was removed or replaced | [Deprecated API inventory](/docs/reference/engine/deprecated.md) |
+| Find what changed in Roblox, or when a change went live | [Release notes index](/docs/release-notes/llms.txt) |
+
+**Never guess a URL.** The sections at the end of this file list 1053 documentation pages, each with its full path. A path that appears in no index does not exist. A guess that looks plausible returns a 404 whose body is a page of HTML markup that tells you nothing, so each one spends a request and a slice of your context to learn nothing. Never extrapolate a path from a pattern you noticed in another one.
+
+**Your training data is probably out of date.** Before you write Luau code or work in Studio, fetch `/docs/best-practices.json` and follow the `guidance` of each feature that applies:
+
+- Prefer the APIs it lists over older equivalents you know.
+- A feature with `"status": "beta"` might need the user to turn it on, and might not work in published experiences yet.
+- Never use the APIs of a feature with `"status": "deprecated"`.
+- For an API's full reference, find its page in the [Engine API index](/docs/reference/engine/llms.txt).
+
+**Search for the page you need.** Put a plain-language question in the `q` parameter: `/docs/api/search?q=how%20do%20I%20publish%20an%20avatar%20look`. The answer is JSON listing the pages that match, each with a title, a summary, and a `url` that already points at the Markdown and can be fetched exactly as given. Percent-encode the question as shown. A raw space is not a legal URL and some tools refuse to send it, and three characters change the question if you leave them unencoded: `&` starts a new parameter and `#` drops everything after it, so both cut the question short, and `+` reads as a space. Write them as `%26`, `%23`, and `%2B`. Periods, colons, and parentheses need no escape, so ask about `Vector3.new` or `TweenService:Create` exactly as written. This is the same index behind the search box on the site, and it matches on meaning rather than on words, so a whole question works better than a keyword. It is the shortest path from a question to the right page.
+
+**An `error` field in a search response means your request was malformed, not that nothing matched.** A bad call and a search with no matches both answer 200 with an empty `results` array, so check for `error` before concluding a topic is undocumented. The `usage` field beside it shows the form that works.
+
+**A 404 means your path is wrong, not that the topic is undocumented.** Search for the page rather than trying another variation of the path that just failed.
+
+**Add `.md` to any documentation URL to read it as Markdown.** Every page is served twice: as HTML at its normal URL, and as plain Markdown at that same URL with `.md` on the end. The Markdown is a fraction of the size and carries no navigation or page furniture. Every link below already ends in `.md`, so keep the extension when you follow one.
+
+**This file runs to about a hundred kilobytes, which is more than some fetch tools return in one call.** If you cannot see the `##` section listings further down, you have only the beginning of it. Search, or fetch a sub-index below, rather than guessing at what the rest of the file contained.
+
+Do not fetch [/docs/llms-full.txt](/docs/llms-full.txt) unless you can stream it. It inlines the full text of these pages and the Engine API reference into a single file of tens of megabytes, which will exhaust or truncate your context long before it answers anything. Read the individual `.md` pages you need instead.
+
+> **Common mistake**: The Engine API and Open Cloud API are completely separate systems.
+> Engine APIs are Luau objects accessed via `game:GetService()` inside a running experience.
+> Open Cloud APIs are HTTP endpoints called with `x-api-key` from outside Roblox entirely.
+> Using the wrong sub-index will produce non-functional code.
+
+---
+
+Roblox is a platform where millions of people create and share 3D experiences. Creators use Roblox Studio (the IDE) and Luau (the scripting language) to build games, experiences, and avatar items. The platform provides Engine APIs for in-experience scripting and Open Cloud APIs for server-side integrations.
+
+---
+
+## Overview
+
+- [Get started with experiences on Roblox](/docs/en-us/experiences.md)
+- [AI on Roblox](/docs/en-us/ai/accelerated-workflows.md)
+- [Avatar, a system of expression](/docs/en-us/avatar.md)
+- [Resources](/docs/en-us/avatar/resources.md)
+- [Create and access millions of assets](/docs/en-us/assets.md)
+- [Assets](/docs/en-us/projects/assets.md)
+- [Asset Manager](/docs/en-us/projects/assets/manager.md)
+- [Importer](/docs/en-us/studio/importer.md)
+- [Packages](/docs/en-us/projects/assets/packages.md)
+- [Asset privacy](/docs/en-us/projects/assets/privacy.md)
+- [Draft status](/docs/en-us/projects/assets/draft-status.md)
+- [Creator Store](/docs/en-us/production/creator-store.md)
+- [Cloud API reference](/docs/en-us/cloud.md)
+- [Open Cloud guides](/docs/en-us/cloud/guides.md)
+- [Patterns](/docs/en-us/cloud/reference/patterns.md)
+
+## AI accelerated workflows
+
+- [Create games with Build](/docs/en-us/ai/build.md)
+- [Build your first game with Assistant](/docs/en-us/ai/build-with-assistant.md)
+- [Build with a coding harness](/docs/en-us/ai/coding-harness.md)
+
+## Create
+
+- [Creation overview](/docs/en-us/creation.md)
+- [Projects](/docs/en-us/projects.md)
+- [3D workspace](/docs/en-us/workspace.md)
+- [Scripting](/docs/en-us/scripting.md)
+- [Lighting and effects](/docs/en-us/environment.md)
+- [Users and players](/docs/en-us/players.md)
+- [Characters](/docs/en-us/characters.md)
+- [Input](/docs/en-us/input.md)
+- [Audio](/docs/en-us/audio.md)
+- [User interface](/docs/en-us/ui.md)
+- [Animation in Roblox](/docs/en-us/animation.md)
+- [Matchmaking](/docs/en-us/matchmaking.md)
+- [Performance optimization](/docs/en-us/performance-optimization.md)
+- [Choose between cloud services](/docs/en-us/cloud-services/data-stores-vs-memory-stores.md)
+
+## Projects
+
+- [Create and publish games and places](/docs/en-us/production/publishing/publish-games-and-places.md)
+- [Cross-platform development](/docs/en-us/projects/cross-platform.md)
+- [Data model](/docs/en-us/projects/data-model.md)
+- [Groups (teams)](/docs/en-us/projects/groups.md)
+- [Compare file-based workflows](/docs/en-us/projects/file-based-workflows.md)
+
+## Games and places
+
+- [Configure games and places](/docs/en-us/projects/configure-games.md)
+- [Release game updates](/docs/en-us/projects/update-games.md)
+- [Game ownership transfer](/docs/en-us/projects/game-ownership-transfer.md)
+- [Place files](/docs/en-us/projects/place-files.md)
+
+## Architecture
+
+- [Client-server runtime](/docs/en-us/projects/client-server.md)
+- [Instance streaming](/docs/en-us/workspace/streaming.md)
+- [Server authority model](/docs/en-us/projects/server-authority.md)
+
+## Instance streaming
+
+- [Techniques and conversion](/docs/en-us/workspace/streaming/techniques.md)
+- [SLIM](/docs/en-us/workspace/streaming/slim.md)
+- [Frustum Streaming](/docs/en-us/workspace/streaming/frustum.md)
+
+## Server authority
+
+- [Server authority techniques](/docs/en-us/projects/server-authority/techniques.md)
+
+## Work in teams
+
+- [Collaboration](/docs/en-us/projects/collaboration.md)
+- [Activity History](/docs/en-us/projects/activity-history.md)
+- [Version History](/docs/en-us/projects/version-history.md)
+
+## File-based workflows
+
+- [Script Sync](/docs/en-us/scripting/sync.md)
+- [Rojo](/docs/en-us/projects/rojo.md)
+- [Third-party tools](/docs/en-us/projects/external-tools.md)
+
+## Rojo
+
+- [Partially managed Rojo](/docs/en-us/projects/rojo/partially-managed.md)
+- [Fully managed Rojo](/docs/en-us/projects/rojo/fully-managed.md)
+- [Rojo Syncback](/docs/en-us/projects/rojo/syncback.md)
+
+## 3D workspace
+
+- [Parts](/docs/en-us/parts.md)
+- [Meshes](/docs/en-us/parts/meshes.md)
+- [Models](/docs/en-us/parts/models.md)
+- [Procedural models](/docs/en-us/parts/procedural-models.md)
+- [Materials](/docs/en-us/parts/materials.md)
+- [Environmental terrain](/docs/en-us/parts/terrain.md)
+- [Custom terrain materials](/docs/en-us/parts/custom-terrain-materials.md)
+- [Voxel buffers](/docs/en-us/parts/terrain-voxel-buffers.md)
+- [Physics](/docs/en-us/physics.md)
+- [Effects](/docs/en-us/effects.md)
+- [Customize the camera](/docs/en-us/workspace/camera.md)
+- [Model generation](/docs/en-us/parts/model-generation.md)
+
+## Parts
+
+- [Solid modeling](/docs/en-us/parts/solid-modeling.md)
+- [Textures and decals](/docs/en-us/parts/textures-decals.md)
+
+## Physics
+
+- [Assemblies](/docs/en-us/physics/assemblies.md)
+- [Network ownership](/docs/en-us/physics/network-ownership.md)
+- [Use 2D physics in your experience](/docs/en-us/physics/2d-physics.md)
+- [Mechanical constraints](/docs/en-us/physics/mechanical-constraints.md)
+- [Mover constraints](/docs/en-us/physics/mover-constraints.md)
+- [Sleep system](/docs/en-us/physics/sleep-system.md)
+- [Adaptive timestepping](/docs/en-us/physics/adaptive-timestepping.md)
+- [Roblox units](/docs/en-us/physics/units.md)
+- [Create moving objects](/docs/en-us/tutorials/use-case-tutorials/physics/create-moving-objects.md)
+- [Create spinning objects](/docs/en-us/tutorials/use-case-tutorials/physics/create-spinning-objects.md)
+
+## Mechanical constraints
+
+- [BallSocket](/docs/en-us/physics/constraints/ball-socket.md)
+- [Hinge](/docs/en-us/physics/constraints/hinge.md)
+- [Prismatic](/docs/en-us/physics/constraints/prismatic.md)
+- [Cylindrical](/docs/en-us/physics/constraints/cylindrical.md)
+- [Spring](/docs/en-us/physics/constraints/spring.md)
+- [TorsionSpring](/docs/en-us/physics/constraints/torsion-spring.md)
+- [Universal](/docs/en-us/physics/constraints/universal.md)
+- [Rope](/docs/en-us/physics/constraints/rope.md)
+- [Rod](/docs/en-us/physics/constraints/rod.md)
+- [Plane](/docs/en-us/physics/constraints/plane.md)
+- [Weld](/docs/en-us/physics/constraints/weld.md)
+- [Rigid](/docs/en-us/physics/constraints/rigid.md)
+- [NoCollision](/docs/en-us/physics/constraints/no-collision.md)
+
+## Mover constraints
+
+- [LinearVelocity](/docs/en-us/physics/constraints/linear-velocity.md)
+- [AngularVelocity](/docs/en-us/physics/constraints/angular-velocity.md)
+- [AlignPosition](/docs/en-us/physics/constraints/align-position.md)
+- [AlignOrientation](/docs/en-us/physics/constraints/align-orientation.md)
+- [VectorForce](/docs/en-us/physics/constraints/vector-force.md)
+- [Torque](/docs/en-us/physics/constraints/torque.md)
+- [LineForce](/docs/en-us/physics/constraints/line-force.md)
+- [AnimationConstraint](/docs/en-us/physics/constraints/animation.md)
+
+## Effects
+
+- [Light sources](/docs/en-us/effects/light-sources.md)
+- [Particle emitters](/docs/en-us/effects/particle-emitters.md)
+- [Beams](/docs/en-us/effects/beams.md)
+- [Trails](/docs/en-us/effects/trails.md)
+- [Highlighting objects](/docs/en-us/effects/highlighting.md)
+
+## Camera
+
+- [Free camera mode](/docs/en-us/workspace/camera/free-camera.md)
+
+## Spatial data
+
+- [CFrames](/docs/en-us/workspace/cframes.md)
+- [Collisions](/docs/en-us/workspace/collisions.md)
+- [Raycasting](/docs/en-us/workspace/raycasting.md)
+
+## Scripting
+
+- [Script types and locations](/docs/en-us/scripting/locations.md)
+- [Reuse code](/docs/en-us/scripting/module.md)
+- [Services](/docs/en-us/scripting/services.md)
+- [Properties and attributes](/docs/en-us/scripting/attributes.md)
+- [Events](/docs/en-us/scripting/events.md)
+- [Luau](/docs/en-us/luau.md)
+
+## Events
+
+- [Deferred engine events](/docs/en-us/scripting/events/deferred.md)
+- [Bindable events and callbacks](/docs/en-us/scripting/events/bindable.md)
+- [Remote events and callbacks](/docs/en-us/scripting/events/remote.md)
+
+## Advanced
+
+- [Schedule code](/docs/en-us/scripting/scheduler.md)
+- [Parallel Luau](/docs/en-us/scripting/multithreading.md)
+- [Transparent batching](/docs/en-us/scripting/transparent-batching.md)
+- [Native code generation](/docs/en-us/luau/native-code-gen.md)
+- [Script capabilities](/docs/en-us/scripting/capabilities.md)
+- [Ephemeral APIs](/docs/en-us/scripting/ephemeral-apis.md)
+
+## Security
+
+- [Security and cheat mitigation tactics](/docs/en-us/scripting/security/security-tactics.md)
+- [Defensive design tactics](/docs/en-us/scripting/security/defensive-design.md)
+- [Securing the client-server boundary](/docs/en-us/scripting/security/client-server-boundary.md)
+- [Network ownership, movement validation, and physics](/docs/en-us/scripting/security/network-ownership.md)
+- [Access control and confidentiality](/docs/en-us/scripting/security/access-control.md)
+- [Vulnerabilities from third-party assets](/docs/en-us/scripting/security/third-party-vulnerabilities.md)
+- [Server-side detection and consequencing](/docs/en-us/scripting/security/server-side-detection.md)
+- [Device trust](/docs/en-us/scripting/security/device-trust.md)
+
+## Types
+
+- [Nil](/docs/en-us/luau/nil.md)
+- [Booleans](/docs/en-us/luau/booleans.md)
+- [Numbers](/docs/en-us/luau/numbers.md)
+- [Strings](/docs/en-us/luau/strings.md)
+- [Tables](/docs/en-us/luau/tables.md)
+- [Enums](/docs/en-us/luau/enums.md)
+- [Tuples](/docs/en-us/luau/tuples.md)
+- [Userdata](/docs/en-us/luau/userdata.md)
+
+## Data structures
+
+- [Queues](/docs/en-us/luau/queues.md)
+- [Stacks](/docs/en-us/luau/stacks.md)
+- [Metatables](/docs/en-us/luau/metatables.md)
+
+## Features
+
+- [Luau comments](/docs/en-us/luau/comments.md)
+- [Variables](/docs/en-us/luau/variables.md)
+- [Scope](/docs/en-us/luau/scope.md)
+- [Operators](/docs/en-us/luau/operators.md)
+- [Control structures](/docs/en-us/luau/control-structures.md)
+- [Functions](/docs/en-us/luau/functions.md)
+- [Type coercion](/docs/en-us/luau/type-coercion.md)
+- [Type checking](/docs/en-us/luau/type-checking.md)
+
+## Environment
+
+- [Global lighting](/docs/en-us/environment/lighting.md)
+- [Atmospheric effects](/docs/en-us/environment/atmosphere.md)
+- [Dynamic clouds](/docs/en-us/environment/clouds.md)
+- [Global wind](/docs/en-us/environment/global-wind.md)
+- [Post-processing effects](/docs/en-us/environment/post-processing-effects.md)
+- [Skyboxes](/docs/en-us/environment/skybox.md)
+
+## Players
+
+- [Users and scoped user IDs](/docs/en-us/players/users.md)
+- [Teleport between places](/docs/en-us/projects/teleport.md)
+- [Teleport to private servers](/docs/en-us/projects/teleport-private-servers.md)
+- [Implement teams](/docs/en-us/players/teams.md)
+- [In-game tools](/docs/en-us/players/tools.md)
+- [Leaderboards](/docs/en-us/players/leaderboards.md)
+- [Loading screens](/docs/en-us/players/loading-screens.md)
+
+## Player UI
+
+- [Avatar Editor Service](/docs/en-us/players/avatar-editor.md)
+- [Avatar Inspect Menu](/docs/en-us/players/avatar-inspect-menu.md)
+- [Avatar Context Menu](/docs/en-us/players/avatar-context-menu.md)
+- [Disable default UI](/docs/en-us/players/disable-ui.md)
+
+## Characters
+
+- [Character appearance](/docs/en-us/characters/appearance.md)
+- [Character Controller Library](/docs/en-us/characters/character-controller-library.md)
+- [Character name/health display](/docs/en-us/characters/name-health-display.md)
+- [Adaptive Animation](/docs/en-us/characters/adaptive-animation.md)
+- [Emotes](/docs/en-us/characters/emotes.md)
+- [Moods](/docs/en-us/art/characters/facial-animation/moods.md)
+- [Pathfinding](/docs/en-us/characters/pathfinding.md)
+- [Convert games from R6 Only to R15 Only](/docs/en-us/characters/r6-only-to-r15-only.md)
+
+## Character Controller Library
+
+- [CCL quick start](/docs/en-us/characters/character-controller-library/quick-start.md)
+- [Custom abilities](/docs/en-us/characters/character-controller-library/custom-abilities.md)
+
+## Input
+
+- [Input Action System](/docs/en-us/input/input-action-system.md)
+- [Mouse and keyboard input](/docs/en-us/input/mouse-and-keyboard.md)
+- [Mobile input](/docs/en-us/input/mobile.md)
+- [Gamepad input](/docs/en-us/input/gamepad.md)
+- [Micro gamepad input](/docs/en-us/input/micro-gamepad.md)
+
+## Audio
+
+- [Audio assets](/docs/en-us/audio/assets.md)
+- [Audio objects](/docs/en-us/audio/objects.md)
+- [Audio effects](/docs/en-us/audio/effects.md)
+- [Add 2D audio](/docs/en-us/tutorials/use-case-tutorials/audio/add-2D-audio.md)
+- [Add 3D audio](/docs/en-us/tutorials/use-case-tutorials/audio/add-3D-audio.md)
+- [Add voice chat](/docs/en-us/tutorials/use-case-tutorials/audio/add-voice-chat.md)
+- [Add text-to-speech](/docs/en-us/tutorials/use-case-tutorials/audio/add-text-to-speech.md)
+- [Add speech-to-text](/docs/en-us/tutorials/use-case-tutorials/audio/speech-to-text.md)
+
+## Legacy
+
+- [Sound objects](/docs/en-us/sound/objects.md)
+- [Sound groups](/docs/en-us/sound/groups.md)
+- [Dynamic effects](/docs/en-us/sound/dynamic-effects.md)
+
+## User interface
+
+- [On-screen UI containers](/docs/en-us/ui/on-screen-containers.md)
+- [In-game UI containers](/docs/en-us/ui/in-experience-containers.md)
+- [Position and size UI objects](/docs/en-us/ui/position-and-size.md)
+- [UI appearance modifiers](/docs/en-us/ui/appearance-modifiers.md)
+- [Size modifiers and constraints](/docs/en-us/ui/size-modifiers.md)
+- [UI animation/tweens](/docs/en-us/ui/animation.md)
+- [UI 9-slice design](/docs/en-us/ui/9-slice.md)
+- [Rich text markup](/docs/en-us/ui/rich-text.md)
+- [Text filtering](/docs/en-us/ui/text-filtering.md)
+
+## UI objects
+
+- [Text & image labels](/docs/en-us/ui/labels.md)
+- [Text & image buttons](/docs/en-us/ui/buttons.md)
+- [Frames](/docs/en-us/ui/frames.md)
+- [Scrolling frames](/docs/en-us/ui/scrolling-frames.md)
+- [Viewport frames](/docs/en-us/ui/viewport-frames.md)
+- [Video frames](/docs/en-us/ui/video-frames.md)
+- [Text input fields](/docs/en-us/ui/text-input.md)
+- [2D paths](/docs/en-us/ui/2D-paths.md)
+- [Proximity prompts](/docs/en-us/ui/proximity-prompts.md)
+- [UI drag detectors](/docs/en-us/ui/ui-drag-detectors.md)
+- [3D drag detectors](/docs/en-us/ui/3D-drag-detectors.md)
+- [2D particle emitters](/docs/en-us/ui/2D-particle-emitters.md)
+- [Animated images](/docs/en-us/ui/animated-images.md)
+
+## Layout structures
+
+- [List and flex layouts](/docs/en-us/ui/list-flex-layouts.md)
+- [Grid and table layouts](/docs/en-us/ui/grid-table-layouts.md)
+- [Page layouts](/docs/en-us/ui/page-layouts.md)
+
+## UI styling
+
+- [UI styling](/docs/en-us/ui/styling.md)
+- [Style Editor](/docs/en-us/ui/styling/editor.md)
+- [UI styling compatibility](/docs/en-us/ui/styling/compatibility.md)
+- [CSS Comparisons](/docs/en-us/ui/styling/css-comparisons.md)
+
+## Text filtering
+
+- [Temporary text limits](/docs/en-us/ui/temporary-limits.md)
+
+## Create animations
+
+- [Animation Editor](/docs/en-us/animation/editor.md)
+- [Animation Graph Editor](/docs/en-us/animation/graph-editor.md)
+- [Inverse Kinematics](/docs/en-us/animation/inverse-kinematics.md)
+- [Procedural animation](/docs/en-us/animation/procedural-animation.md)
+
+## Animation Editor
+
+- [Curve Editor](/docs/en-us/animation/curve-editor.md)
+- [Animation events](/docs/en-us/animation/events.md)
+- [Animation capture](/docs/en-us/animation/capture.md)
+
+## Graph Editor
+
+- [Graph Editor state machines](/docs/en-us/animation/graph-editor-state-machine.md)
+- [Graph Editor expressions](/docs/en-us/animation/expressions.md)
+
+## Animation
+
+- [Use animations](/docs/en-us/animation/using.md)
+- [Export avatar animations from Maya](/docs/en-us/art/characters/export-avatar-animations-from-maya.md)
+- [Animate heads](/docs/en-us/art/characters/facial-animation/animate-heads.md)
+
+## Chat
+
+- [Voice Chat](/docs/en-us/chat/voice-chat.md)
+- [Text chat overview](/docs/en-us/chat/in-experience-text-chat.md)
+
+## Text chat
+
+- [Chat system guidelines](/docs/en-us/chat/guidelines.md)
+- [Preset system guidelines](/docs/en-us/chat/preset-system-guidelines.md)
+- [Quick Words](/docs/en-us/chat/quick-words.md)
+- [Customize the chat window](/docs/en-us/chat/chat-window.md)
+- [Cross-server chat](/docs/en-us/chat/cross-server-chat.md)
+- [Platform-integrated chat](/docs/en-us/chat/platform-integrated-chat.md)
+- [Customize bubble chat](/docs/en-us/chat/bubble-chat.md)
+- [Custom text chat UI](/docs/en-us/chat/examples/simple-custom-frontend-ui.md)
+
+## Examples
+
+- [Assign chat tags](/docs/en-us/chat/examples/group-chat-tags.md)
+- [Proximity-based chat](/docs/en-us/chat/examples/proximity-chat.md)
+- [Custom text chat commands](/docs/en-us/chat/examples/custom-text-chat-commands.md)
+- [Rate-limited text inputs](/docs/en-us/chat/examples/rate-limit-public-text-inputs.md)
+
+## Matchmaking
+
+- [Server scoring](/docs/en-us/matchmaking/scoring.md)
+- [Attributes and signals](/docs/en-us/matchmaking/attributes-and-signals.md)
+- [Customize your matchmaking configuration](/docs/en-us/matchmaking/customize-matchmaking.md)
+- [Matchmaking analytics](/docs/en-us/matchmaking/analytics.md)
+- [Matchmaking glossary](/docs/en-us/matchmaking/glossary.md)
+
+## Performance optimization
+
+- [Design for performance](/docs/en-us/performance-optimization/design.md)
+- [Test on hardware](/docs/en-us/performance-optimization/test-on-hardware.md)
+- [Identify performance issues](/docs/en-us/performance-optimization/identify.md)
+- [MicroProfiler](/docs/en-us/performance-optimization/microprofiler.md)
+- [Scene Analysis](/docs/en-us/performance-optimization/scene-analysis.md)
+- [Improve performance](/docs/en-us/performance-optimization/improve.md)
+- [Monitor performance](/docs/en-us/performance-optimization/monitor.md)
+
+## MicroProfiler
+
+- [MicroProfiler modes](/docs/en-us/performance-optimization/microprofiler/modes.md)
+- [Task scheduler](/docs/en-us/performance-optimization/microprofiler/task-scheduler.md)
+- [Tag reference](/docs/en-us/performance-optimization/microprofiler/tag-table.md)
+- [Network usage](/docs/en-us/performance-optimization/microprofiler/network.md)
+- [MicroProfiler walkthrough](/docs/en-us/performance-optimization/microprofiler/use-microprofiler.md)
+
+## Cloud services
+
+- [Data stores](/docs/en-us/cloud-services/data-stores.md)
+- [Memory stores](/docs/en-us/cloud-services/memory-stores.md)
+- [Secrets stores](/docs/en-us/cloud-services/secrets.md)
+- [In-game HTTP requests](/docs/en-us/cloud-services/http-service.md)
+- [Extended Services](/docs/en-us/cloud-services/extended-services.md)
+- [Video playback](/docs/en-us/cloud-services/video-service.md)
+- [Cross-server messaging](/docs/en-us/cloud-services/cross-server-messaging.md)
+
+## Data stores
+
+- [Data Stores Manager](/docs/en-us/cloud-services/data-stores/data-stores-manager.md)
+- [Data store versioning, listing, and caching](/docs/en-us/cloud-services/data-stores/versioning-listing-and-caching.md)
+- [Data store error codes and limits](/docs/en-us/cloud-services/data-stores/error-codes-and-limits.md)
+- [Data store observability](/docs/en-us/cloud-services/data-stores/observability.md)
+- [Best practices for data stores](/docs/en-us/cloud-services/data-stores/best-practices.md)
+- [Data store right to be forgotten (RTBF)](/docs/en-us/cloud-services/data-stores/right-to-be-forgotten.md)
+- [Implement player data and purchasing systems](/docs/en-us/cloud-services/data-stores/player-data-purchasing.md)
+- [Handle Open Cloud data store requests](/docs/en-us/cloud/guides/data-stores/request-handling.md)
+- [Rate limits and throttling](/docs/en-us/cloud/guides/data-stores/throttling.md)
+
+## Memory stores
+
+- [Memory store sorted map](/docs/en-us/cloud-services/memory-stores/sorted-map.md)
+- [Memory store queue](/docs/en-us/cloud-services/memory-stores/queue.md)
+- [Memory store hash map](/docs/en-us/cloud-services/memory-stores/hash-map.md)
+- [Memory store observability](/docs/en-us/cloud-services/memory-stores/observability.md)
+- [Partitions and data distribution](/docs/en-us/cloud-services/memory-stores/per-partition-limits.md)
+- [Best practices for memory stores](/docs/en-us/cloud-services/memory-stores/best-practices.md)
+- [Open Cloud memory store queues](/docs/en-us/cloud/guides/memory-stores/queue.md)
+- [Open Cloud memory store sorted maps](/docs/en-us/cloud/guides/memory-stores/sorted-map.md)
+- [Open Cloud memory store hash maps](/docs/en-us/cloud/guides/memory-stores/hash-map.md)
+
+## Scale
+
+- [Discovery](/docs/en-us/discovery.md)
+- [Design games on Roblox](/docs/en-us/production/game-design.md)
+
+## Charts page
+
+- [Genres](/docs/en-us/production/publishing/experience-genres.md)
+- [Icons](/docs/en-us/production/publishing/experience-icons.md)
+- [Thumbnails](/docs/en-us/production/publishing/thumbnails.md)
+- [Badges](/docs/en-us/production/publishing/badges.md)
+
+## Badges
+
+- [Badge observability](/docs/en-us/production/publishing/badge-observability.md)
+
+## Discovery
+
+- [Experience events and updates](/docs/en-us/production/promotion/experience-events.md)
+- [Recommendation systems](/docs/en-us/production/recommendation.md)
+- [Player invite prompts](/docs/en-us/production/promotion/invite-prompts.md)
+- [Friend referral system](/docs/en-us/production/promotion/referral-system.md)
+- [Experience notifications](/docs/en-us/production/promotion/experience-notifications.md)
+- [Social media links](/docs/en-us/production/promotion/social-media-links.md)
+- [Share links](/docs/en-us/production/promotion/share-links.md)
+- [Discovery FAQ](/docs/en-us/discovery-faq.md)
+
+## Localization
+
+- [Localization](/docs/en-us/production/localization.md)
+- [Localize with scripting](/docs/en-us/production/localization/localize-with-scripting.md)
+- [Work with translators](/docs/en-us/production/localization/work-with-translators.md)
+- [Language codes](/docs/en-us/production/localization/language-codes.md)
+
+## Automatic translation
+
+- [Automatic translation](/docs/en-us/production/localization/automatic-translations.md)
+- [Automatically translate dynamic content](/docs/en-us/production/localization/auto-translate-dynamic-content.md)
+- [Image translations](/docs/en-us/production/localization/image-translations.md)
+
+## Manual translations
+
+- [Manual translations](/docs/en-us/production/localization/manual-translations.md)
+- [Add source content](/docs/en-us/production/localization/add-source-content.md)
+- [Remove content](/docs/en-us/production/localization/remove-content.md)
+- [Add translations](/docs/en-us/production/localization/add-translations.md)
+- [Translate dynamic content](/docs/en-us/production/localization/translate-dynamic-content.md)
+
+## Design your experience
+
+- [Design for Roblox](/docs/en-us/production/game-design/design-for-roblox.md)
+- [The Roblox user base](/docs/en-us/production/roblox-user-base.md)
+- [Core loops](/docs/en-us/production/game-design/core-loops.md)
+- [Prototyping](/docs/en-us/production/game-design/prototyping.md)
+
+## Build your experience
+
+- [Onboarding](/docs/en-us/production/game-design/onboarding.md)
+- [Onboarding techniques](/docs/en-us/production/game-design/onboarding-techniques.md)
+- [Introduction to quest design](/docs/en-us/production/game-design/introduction-to-quest-design.md)
+- [UI and UX design](/docs/en-us/production/game-design/ui-ux-design.md)
+- [Accessibility guidelines](/docs/en-us/production/publishing/accessibility.md)
+- [Adaptive design guidelines](/docs/en-us/production/publishing/adaptive-design.md)
+
+## Adaptive design guidelines
+
+- [Console development guidelines](/docs/en-us/production/publishing/console-guidelines.md)
+- [VR guidelines](/docs/en-us/production/publishing/vr-guidelines.md)
+
+## Monetize your experience
+
+- [Monetization foundations](/docs/en-us/production/game-design/monetization-foundations.md)
+- [Season pass design](/docs/en-us/production/game-design/season-pass-design.md)
+- [Subscription design](/docs/en-us/production/game-design/subscription-design.md)
+- [Contextual purchases](/docs/en-us/production/game-design/contextual-purchases.md)
+- [Balance virtual economies](/docs/en-us/production/game-design/balance-virtual-economies.md)
+
+## Support your experience
+
+- [LiveOps essentials](/docs/en-us/production/game-design/liveops-essentials.md)
+- [LiveOps planning](/docs/en-us/production/game-design/liveops-planning.md)
+- [Analyze and experiment](/docs/en-us/production/game-design/analytics-essentials.md)
+- [Content updates](/docs/en-us/production/game-design/content-updates.md)
+
+## Monetize
+
+- [Monetize your games](/docs/en-us/monetize-experiences.md)
+- [Monetization](/docs/en-us/production/monetization.md)
+- [Use Iconic IP on Roblox](/docs/en-us/ip-licensing.md)
+- [Advertising for creators](/docs/en-us/production/promotion/advertise.md)
+- [Monetize avatar assets](/docs/en-us/monetize-avatar.md)
+
+## Earn
+
+- [Roblox Developer Exchange Program](/docs/en-us/production/monetization/developer-exchange.md)
+- [Creator Rewards](/docs/en-us/creator-rewards.md)
+- [Roblox Plus](/docs/en-us/production/monetization/roblox-plus.md)
+- [Robux transfers](/docs/en-us/production/monetization/robux-transfers.md)
+- [Private servers](/docs/en-us/production/monetization/private-servers.md)
+- [Subscriptions](/docs/en-us/production/monetization/subscriptions.md)
+- [Passes](/docs/en-us/production/monetization/passes.md)
+- [Developer Products](/docs/en-us/production/monetization/developer-products.md)
+- [Commerce products](/docs/en-us/production/monetization/commerce-products.md)
+- [Shop](/docs/en-us/production/monetization/shop.md)
+- [Paid access in Robux](/docs/en-us/production/monetization/paid-access-robux.md)
+- [Paid access in local currency](/docs/en-us/production/monetization/paid-access-local-currency.md)
+- [Managed pricing](/docs/en-us/production/monetization/managed-pricing.md)
+
+## Developer Exchange Program
+
+- [U.S. 18+ exchange rate](/docs/en-us/production/monetization/18-plus-devex-rate.md)
+- [DevEx Portal](/docs/en-us/production/monetization/devex-portal.md)
+- [DevEx tax information](/docs/en-us/production/monetization/tax-information.md)
+
+## Roblox Wallet
+
+- [Roblox Wallet](/docs/en-us/production/monetization/wallet.md)
+- [Wallet transactions and analytics](/docs/en-us/production/monetization/wallet-transactions.md)
+- [Manage your creator cash flow](/docs/en-us/production/monetization/wallet-cash-flow.md)
+- [Taxes on creator earnings](/docs/en-us/production/monetization/wallet-taxes.md)
+- [Keep financial records](/docs/en-us/production/monetization/wallet-records.md)
+- [Protect your earnings](/docs/en-us/production/monetization/wallet-security.md)
+
+## Managed pricing
+
+- [Price optimization](/docs/en-us/production/monetization/price-optimization.md)
+- [Regional pricing](/docs/en-us/production/monetization/regional-pricing.md)
+
+## License
+
+- [Get started as a rights holder](/docs/en-us/ip-licensing/get-started.md)
+- [IP licensing for creators](/docs/en-us/ip-licensing/creators.md)
+- [FAQ and guidelines](/docs/en-us/ip-licensing/faq.md)
+- [Glossary](/docs/en-us/ip-licensing/glossary.md)
+
+## Tools for rights holders
+
+- [License Manager](/docs/en-us/ip-licensing/license-manager.md)
+- [Rights Manager](/docs/en-us/production/publishing/rights-manager.md)
+
+## Advertise
+
+- [Ads Manager](/docs/en-us/production/promotion/ads-manager.md)
+- [Ad integrations](/docs/en-us/production/promotion/ad-integrations.md)
+- [Immersive ads](/docs/en-us/production/monetization/immersive-ads.md)
+- [Rewarded video ads](/docs/en-us/production/promotion/rewarded-video-ads.md)
+
+## Best practices and playbooks
+
+- [Discover ad placements](/docs/en-us/production/ad-placements.md)
+- [Rewarded video genre guides](/docs/en-us/production/rewarded-video-guides.md)
+- [Rewarded Video Playbook](/docs/en-us/production/promotion/rewarded-video-playbook.md)
+- [Rewarded Video Optimization Playbook](/docs/en-us/production/promotion/rewarded-video-optimization.md)
+- [Rewarded Video HUD Beta](/docs/en-us/production/promotion/rewarded-video-huds-preview.md)
+
+## Rewarded video guides
+
+- [Rewarded Video Playbook: Incremental Sim](/docs/en-us/production/promotion/rewarded-video-playbooks/incremental-sim.md)
+- [Rewarded Video Playbook: Obbies](/docs/en-us/production/promotion/rewarded-video-playbooks/obby.md)
+- [Rewarded Video Playbook: RPG](/docs/en-us/production/promotion/rewarded-video-playbooks/rpg.md)
+- [Rewarded Video Playbook: Tycoons](/docs/en-us/production/promotion/rewarded-video-playbooks/tycoon.md)
+- [Rewarded Video Playbook: Sports](/docs/en-us/production/promotion/rewarded-video-playbooks/sports.md)
+- [Rewarded Video Playbook: Survival](/docs/en-us/production/promotion/rewarded-video-playbooks/survival.md)
+- [Rewarded Video Playbook: Shooter](/docs/en-us/production/promotion/rewarded-video-playbooks/shooter.md)
+
+## Bodies
+
+- [Character bodies](/docs/en-us/avatar/character-bodies.md)
+- [Character body specifications](/docs/en-us/avatar/character-bodies/specifications.md)
+- [Character body reference files](/docs/en-us/avatar/character-bodies/project-files.md)
+- [Character body caging best practices](/docs/en-us/avatar/character-bodies/caging-best-practices.md)
+- [Export character bodies](/docs/en-us/avatar/character-bodies/export.md)
+- [Import character bodies](/docs/en-us/avatar/character-bodies/import.md)
+
+## Test bodies
+
+- [Test character bodies](/docs/en-us/avatar/character-bodies/test.md)
+- [Blender tests for character bodies](/docs/en-us/avatar/character-bodies/test-blender.md)
+- [Studio tests for character bodies](/docs/en-us/avatar/character-bodies/test-studio.md)
+
+## Makeup
+
+- [Makeup](/docs/en-us/avatar/makeup.md)
+- [Makeup specifications](/docs/en-us/avatar/makeup/specifications.md)
+- [Reassign textures](/docs/en-us/avatar/makeup/reassign-textures.md)
+- [Import into Studio](/docs/en-us/avatar/makeup/import.md)
+
+## Rigid accessories
+
+- [Rigid accessories](/docs/en-us/avatar/rigid-accessories.md)
+- [Rigid accessory specifications](/docs/en-us/avatar/rigid-accessories/specifications.md)
+- [Export rigid accessories](/docs/en-us/avatar/rigid-accessories/export.md)
+- [Import rigid accessories](/docs/en-us/avatar/rigid-accessories/import.md)
+
+## Layered accessories
+
+- [Layered accessories](/docs/en-us/avatar/layered-accessories.md)
+- [Layered accessory specifications](/docs/en-us/avatar/layered-accessories/specifications.md)
+- [Layered accessory reference files](/docs/en-us/avatar/layered-accessories/project-files.md)
+- [Layered accessory caging best practices](/docs/en-us/avatar/layered-accessories/caging-best-practices.md)
+- [Fitting maps](/docs/en-us/avatar/layered-accessories/fitting-maps.md)
+- [Export layered accessories](/docs/en-us/avatar/layered-accessories/export.md)
+- [Import layered accessories](/docs/en-us/avatar/layered-accessories/import.md)
+
+## Accessories and clothing
+
+- [Classic clothing](/docs/en-us/avatar/classic-clothing.md)
+
+## Animations
+
+- [Animation packs](/docs/en-us/avatar/animation-packs.md)
+
+## Emotes
+
+- [Emotes](/docs/en-us/avatar/emotes.md)
+- [Emote specifications](/docs/en-us/avatar/emotes/specifications.md)
+- [Export emotes](/docs/en-us/avatar/emotes/export.md)
+- [Import emotes](/docs/en-us/avatar/emotes/import.md)
+
+## Dynamic heads
+
+- [Dynamic heads](/docs/en-us/avatar/dynamic-heads.md)
+- [Dynamic head specifications](/docs/en-us/avatar/dynamic-heads/specifications.md)
+- [Dynamic head caging best practices](/docs/en-us/avatar/dynamic-heads/caging-best-practices.md)
+- [Dynamic head validation](/docs/en-us/avatar/dynamic-heads/validate.md)
+- [Test dynamic heads in Studio](/docs/en-us/avatar/dynamic-heads/test.md)
+- [FACS poses reference](/docs/en-us/avatar/dynamic-heads/facs-poses-reference.md)
+
+## Backgrounds
+
+- [Backgrounds](/docs/en-us/avatar/backgrounds.md)
+- [Background specifications](/docs/en-us/avatar/backgrounds/specifications.md)
+
+## Avatar Setup
+
+- [Avatar Setup](/docs/en-us/avatar-setup.md)
+- [Avatar Setup specifications](/docs/en-us/avatar-setup/auto-setup-requirements.md)
+
+## Accelerate
+
+- [Automatic Skinning Transfer](/docs/en-us/avatar/automatic-skinning-transfer.md)
+- [Accessory Fitting Tool](/docs/en-us/avatar/accessory-fitting-tool.md)
+- [Photo-to-avatar generation](/docs/en-us/avatar/avatar-generation.md)
+- [Roblox Blender plugin](/docs/en-us/art/modeling/roblox-blender-plugin.md)
+
+## Marketplace
+
+- [Marketplace overview](/docs/en-us/marketplace.md)
+- [Marketplace fees and commissions](/docs/en-us/marketplace/marketplace-fees-and-commissions.md)
+- [UGC validation system](/docs/en-us/marketplace/validation-system.md)
+- [Publish to Marketplace](/docs/en-us/marketplace/publish-to-marketplace.md)
+- [Custom thumbnails](/docs/en-us/marketplace/custom-thumbnails.md)
+- [Sponsored items](/docs/en-us/marketplace/sponsor-items.md)
+- [Marketplace policy](/docs/en-us/marketplace/marketplace-policy.md)
+- [Marketplace categories](/docs/en-us/marketplace/categories.md)
+
+## In-game sales
+
+- [Avatar items](/docs/en-us/production/monetization/avatar-items.md)
+- [UGC Homestore](/docs/en-us/marketplace/homestore.md)
+
+## In-game creation
+
+- [Avatar in-experience creation](/docs/en-us/avatar/in-experience-creation.md)
+- [In-experience creation for makeup](/docs/en-us/avatar/in-experience-creation-makeup.md)
+- [Avatar creation token](/docs/en-us/production/monetization/avatar-creation-token.md)
+
+## Policies and Guidelines
+
+- [Intellectual property for avatar items](/docs/en-us/marketplace/intellectual-property.md)
+- [Moderation](/docs/en-us/marketplace/moderation.md)
+- [Frequently asked questions](/docs/en-us/marketplace/frequently-asked-questions.md)
+
+## Manage
+
+- [Toolbox](/docs/en-us/projects/assets/toolbox.md)
+- [Creator Store queries](/docs/en-us/projects/assets/api.md)
+
+## Creation tools
+
+- [3D art and Studio](/docs/en-us/art/overview-studio.md)
+- [In-game asset creation](/docs/en-us/projects/assets/in-experience-asset-creation.md)
+
+## Third-party software
+
+- [Work with third-party software](/docs/en-us/art/overview-dcc.md)
+- [Blender](/docs/en-us/art/blender.md)
+- [Reaper](/docs/en-us/art/reaper.md)
+
+## 3D Art
+
+- [3D art in Roblox](/docs/en-us/art.md)
+- [Reimport](/docs/en-us/art/modeling/reimport.md)
+- [3D Export](/docs/en-us/art/modeling/gltf-export.md)
+
+## Modeling
+
+- [Custom 3D assets](/docs/en-us/art/modeling.md)
+- [General specifications](/docs/en-us/art/modeling/specifications.md)
+- [Modeling project files and references](/docs/en-us/art/modeling/project-files.md)
+- [Rigging and skinning](/docs/en-us/art/modeling/rigging.md)
+- [Export settings](/docs/en-us/art/modeling/export-requirements.md)
+- [Create neon signs](/docs/en-us/tutorials/use-case-tutorials/modeling/create-neon-signs.md)
+- [Assemble modular environments](/docs/en-us/tutorials/use-case-tutorials/modeling/assemble-modular-environments.md)
+- [Modeling best practices](/docs/en-us/art/characters/creating/modeling-best-practices.md)
+- [Modeling tips](/docs/en-us/art/characters/creating/modeling-tips.md)
+- [Sculpt the head](/docs/en-us/art/characters/creating/sculpting.md)
+- [Modeling setup](/docs/en-us/art/accessories/creating/modeling-setup.md)
+- [Trim clothing shape](/docs/en-us/art/accessories/creating/trimming.md)
+- [Sculpt detail](/docs/en-us/art/accessories/creating/sculpting.md)
+- [Make mesh watertight](/docs/en-us/art/accessories/creating/watertight.md)
+
+## Cage meshes
+
+- [Cage meshes](/docs/en-us/art/modeling/cage-meshes.md)
+- [Create cages in Blender](/docs/en-us/art/modeling/cage-meshes/create-cages.md)
+- [Apply deformation](/docs/en-us/art/modeling/cage-meshes/apply-deformation.md)
+
+## Texturing
+
+- [Texture specifications](/docs/en-us/art/modeling/texture-specifications.md)
+- [Blender and Maya texture settings](/docs/en-us/art/modeling/assign-textures.md)
+- [PBR textures](/docs/en-us/art/modeling/surface-appearance.md)
+- [Material references](/docs/en-us/art/modeling/material-reference.md)
+- [Texturing setup](/docs/en-us/art/characters/creating/texturing-setup.md)
+- [Texturing eyes](/docs/en-us/art/characters/creating/texturing-eyes.md)
+- [Texturing face](/docs/en-us/art/characters/creating/texturing-face.md)
+- [PBR textures (optional)](/docs/en-us/art/characters/creating/texturing-pbr.md)
+- [Create seams and unwrap](/docs/en-us/art/accessories/creating/unwrapping.md)
+- [Create texture map](/docs/en-us/art/accessories/creating/texture-map.md)
+- [Texture painting](/docs/en-us/art/accessories/creating/texture-painting.md)
+
+## Code samples
+
+- [Code samples](/docs/en-us/samples.md)
+
+## Feature packages
+
+- [Feature packages](/docs/en-us/resources/feature-packages.md)
+- [Bundles package](/docs/en-us/resources/feature-packages/bundles.md)
+- [Missions package](/docs/en-us/resources/feature-packages/missions.md)
+- [Season passes package](/docs/en-us/resources/feature-packages/season-passes.md)
+- [Engagement rewards](/docs/en-us/resources/feature-packages/engagement-rewards.md)
+- [Changelog](/docs/en-us/resources/feature-packages/changelog.md)
+
+## Developer modules
+
+- [Developer modules](/docs/en-us/resources/modules.md)
+- [Selfie Mode](/docs/en-us/resources/modules/selfie-mode.md)
+- [Merch Booth](/docs/en-us/resources/modules/merch-booth.md)
+- [Friends Locator](/docs/en-us/resources/modules/friends-locator.md)
+- [Profile Card](/docs/en-us/resources/modules/profile-card.md)
+- [Emote Bar](/docs/en-us/resources/modules/emote-bar.md)
+- [Spawn With Friends](/docs/en-us/resources/modules/spawn-with-friends.md)
+- [Photo Booth](/docs/en-us/resources/modules/photo-booth.md)
+- [Surface Art](/docs/en-us/resources/modules/surface-art.md)
+- [Scavenger Hunt](/docs/en-us/resources/modules/scavenger-hunt.md)
+- [Social Interactions](/docs/en-us/resources/modules/social-interactions.md)
+- [Event Sequencer](/docs/en-us/resources/modules/event-sequencer.md)
+
+## Scripting libraries
+
+- [Scripting libraries](/docs/en-us/resources/scripting-libraries.md)
+
+## Projects and kits
+
+- [Templates](/docs/en-us/resources/templates.md)
+- [Plant reference project](/docs/en-us/resources/plant-reference-project.md)
+
+## Resources
+
+- [The Mystery of Duvall Drive](/docs/en-us/resources/the-mystery-of-duvall-drive.md)
+- [Beyond the Dark](/docs/en-us/resources/beyond-the-dark.md)
+- [Boneheads](/docs/en-us/resources/boneheads.md)
+- [Battle Royale](/docs/en-us/resources/battle-royale.md)
+- [Weapons kit](/docs/en-us/resources/weapons-kit.md)
+- [NPC kit](/docs/en-us/resources/npc-kit.md)
+- [Roblox educators](/docs/en-us/education/resources/roblox-educators.md)
+- [Marketing materials](/docs/en-us/education/resources/marketing-materials.md)
+- [Roblox for the AP CSP Create Performance Task](/docs/en-us/education/resources/roblox-for-the-ap-csp-create-performance-task.md)
+- [Create bundled installers](/docs/en-us/education/support/creating-bundled-installers.md)
+- [Frequently asked questions](/docs/en-us/education/resources/frequently-asked-questions-education.md)
+
+## The Mystery of Duvall Drive
+
+- [Construct the house](/docs/en-us/resources/the-mystery-of-duvall-drive/construct-the-house.md)
+- [Materialize the world](/docs/en-us/resources/the-mystery-of-duvall-drive/materialize-the-world.md)
+- [Immersive narrative](/docs/en-us/resources/the-mystery-of-duvall-drive/immersive-narrative.md)
+- [Stream in immersion](/docs/en-us/resources/the-mystery-of-duvall-drive/stream-in-immersion.md)
+- [Develop a moving world](/docs/en-us/resources/the-mystery-of-duvall-drive/develop-a-moving-world.md)
+- [Design dark soundscapes](/docs/en-us/resources/the-mystery-of-duvall-drive/design-dark-soundscapes.md)
+- [Technical overview](/docs/en-us/resources/the-mystery-of-duvall-drive/technical-overview.md)
+
+## Technical overview
+
+- [Main design requirements](/docs/en-us/resources/the-mystery-of-duvall-drive/main-design-requirements.md)
+- [Foundational gameplay systems](/docs/en-us/resources/the-mystery-of-duvall-drive/foundational-gameplay-systems.md)
+- [Supporting systems](/docs/en-us/resources/the-mystery-of-duvall-drive/supporting-systems.md)
+
+## Beyond the Dark
+
+- [Building architecture](/docs/en-us/resources/beyond-the-dark/building-architecture.md)
+- [Custom characters](/docs/en-us/resources/beyond-the-dark/custom-characters.md)
+- [Layered clothing example](/docs/en-us/resources/beyond-the-dark/layered-clothing.md)
+- [Sound design](/docs/en-us/resources/beyond-the-dark/sound-design.md)
+- [User interface](/docs/en-us/resources/beyond-the-dark/user-interface.md)
+
+## Boneheads
+
+- [Friend co-op mechanics](/docs/en-us/resources/boneheads/friend-mechanics.md)
+- [Server Authority core](/docs/en-us/resources/boneheads/server-authority.md)
+- [Character controls](/docs/en-us/resources/boneheads/character-controller.md)
+- [Puzzle mechanics](/docs/en-us/resources/boneheads/puzzle-mechanics.md)
+
+## Battle Royale
+
+- [Installation and setup](/docs/en-us/resources/battle-royale/installation-and-setup.md)
+- [Run the game](/docs/en-us/resources/battle-royale/run-the-game.md)
+- [Core scripts](/docs/en-us/resources/battle-royale/core-scripts.md)
+- [Pickup system](/docs/en-us/resources/battle-royale/pickup-system.md)
+- [Building system](/docs/en-us/resources/battle-royale/building-system.md)
+- [Minimap system](/docs/en-us/resources/battle-royale/minimap-system.md)
+- [The storm](/docs/en-us/resources/battle-royale/the-storm.md)
+
+## More
+
+- [More](/docs/en-us/learn/more.md)
+- [What it takes to round a corner](/docs/en-us/learn/more/rounded-corners.md)
+- [How Lua became Luau](/docs/en-us/learn/more/luau.md)
+- [The space between: 2.5D on Roblox](/docs/en-us/learn/more/2-5d.md)
+
+## Release notes
+
+- [Release notes overview](/docs/en-us/releases.md)
+- [Week of December 14, 2026](/docs/en-us/updates/2026-12-14.md)
+- [Introduced in version 751](/docs/en-us/release-notes/release-notes-751.md)
+- [Pending updates](/docs/en-us/updates/pending.md)
+
+## Recent updates
+
+- [Week of December 7, 2026](/docs/en-us/updates/2026-12-07.md)
+- [Week of November 30, 2026](/docs/en-us/updates/2026-11-30.md)
+- [Week of November 16, 2026](/docs/en-us/updates/2026-11-16.md)
+- [Week of November 9, 2026](/docs/en-us/updates/2026-11-09.md)
+- [Week of November 2, 2026](/docs/en-us/updates/2026-11-02.md)
+- [Week of October 26, 2026](/docs/en-us/updates/2026-10-26.md)
+- [Week of October 19, 2026](/docs/en-us/updates/2026-10-19.md)
+- [Week of October 12, 2026](/docs/en-us/updates/2026-10-12.md)
+- [Week of October 5, 2026](/docs/en-us/updates/2026-10-05.md)
+
+## Recent versions
+
+- [Introduced in version 750](/docs/en-us/release-notes/release-notes-750.md)
+- [Introduced in version 749](/docs/en-us/release-notes/release-notes-749.md)
+- [Introduced in version 748](/docs/en-us/release-notes/release-notes-748.md)
+- [Introduced in version 747](/docs/en-us/release-notes/release-notes-747.md)
+- [Introduced in version 746](/docs/en-us/release-notes/release-notes-746.md)
+- [Introduced in version 745](/docs/en-us/release-notes/release-notes-745.md)
+- [Introduced in version 744](/docs/en-us/release-notes/release-notes-744.md)
+- [Introduced in version 743](/docs/en-us/release-notes/release-notes-743.md)
+- [Introduced in version 742](/docs/en-us/release-notes/release-notes-742.md)
+
+## Guides
+
+- [Open Cloud data stores](/docs/en-us/cloud/guides/data-stores.md)
+- [Open Cloud memory stores](/docs/en-us/cloud/guides/memory-stores.md)
+- [Usage guide for assets](/docs/en-us/cloud/guides/usage-assets.md)
+- [Manage experience icons and thumbnails](/docs/en-us/cloud/guides/experience-icons-and-thumbnails.md)
+- [Experience configs](/docs/en-us/cloud/guides/configs.md)
+- [Journeys configs](/docs/en-us/cloud/guides/journeys.md)
+- [Experiments](/docs/en-us/cloud/guides/experiments.md)
+- [Secrets stores](/docs/en-us/cloud/guides/secrets-store.md)
+- [Analytics](/docs/en-us/cloud/guides/analytics.md)
+- [Analytics alerts](/docs/en-us/cloud/guides/alerts.md)
+- [Play session query guide](/docs/en-us/cloud/guides/play-sessions.md)
+- [Error reporting](/docs/en-us/cloud/guides/error-reporting.md)
+- [User inventories](/docs/en-us/cloud/guides/inventory.md)
+- [Engine instances](/docs/en-us/cloud/guides/instance.md)
+- [User notifications](/docs/en-us/cloud/guides/experience-notifications.md)
+- [Messaging usage guide](/docs/en-us/cloud/guides/usage-messaging.md)
+- [Usage guide for place publishing](/docs/en-us/cloud/guides/usage-place-publishing.md)
+- [Advertising with the Ads API](/docs/en-us/cloud/guides/advertising.md)
+
+## Analytics
+
+- [Supported metrics and dimensions](/docs/en-us/cloud/guides/analytics/metrics.md)
+- [Benchmarks](/docs/en-us/cloud/guides/analytics/benchmarks.md)
+- [Analytics](/docs/en-us/production/analytics.md)
+- [Get started with analytics](/docs/en-us/production/analytics/get-started.md)
+
+## Analytics alerts
+
+- [Supported alert metrics and dimensions](/docs/en-us/cloud/guides/alerts/metrics.md)
+
+## Webhooks
+
+- [Webhook notifications](/docs/en-us/cloud/webhooks/webhook-notifications.md)
+- [Automate right to erasure using webhooks](/docs/en-us/cloud/webhooks/automate-right-to-erasure.md)
+
+## Common components
+
+- [Types](/docs/en-us/cloud/reference/types.md)
+- [Errors](/docs/en-us/cloud/reference/errors.md)
+- [Rate limits](/docs/en-us/cloud/reference/rate-limits.md)
+- [OpenAPI document](/docs/en-us/cloud/reference/openapi.md)
+- [Scopes](/docs/en-us/cloud/reference/scopes.md)
+- [Risk levels](/docs/en-us/cloud/reference/risk-levels.md)
+
+## Authentication
+
+- [Manage API keys](/docs/en-us/cloud/auth/api-keys.md)
+- [OAuth 2.0 overview](/docs/en-us/cloud/auth/oauth2-overview.md)
+
+## OAuth 2.0
+
+- [OAuth 2.0 app registration](/docs/en-us/cloud/auth/oauth2-registration.md)
+- [OAuth 2.0 app implementation](/docs/en-us/cloud/auth/oauth2-develop.md)
+- [OAuth 2.0 sample app](/docs/en-us/cloud/auth/oauth2-sample.md)
+- [OAuth 2.0 authentication](/docs/en-us/cloud/auth/oauth2-reference.md)
+
+## Roblox Studio
+
+- [Roblox Studio](/docs/en-us/studio.md)
+- [Roblox Studio setup](/docs/en-us/studio/setup.md)
+- [Studio interface](/docs/en-us/studio/overview.md)
+- [Assistant for Studio](/docs/en-us/assistant/guide.md)
+- [Connect to the Roblox Studio MCP server](/docs/en-us/studio/mcp.md)
+- [Studio command-line interface](/docs/en-us/studio/cli.md)
+
+## Assistant
+
+- [Skills](/docs/en-us/assistant/skills.md)
+- [Assistant prompt guide and examples](/docs/en-us/assistant/prompt-engineering.md)
+
+## MCP server
+
+- [Use Open Cloud with the Studio MCP server](/docs/en-us/studio/mcp-open-cloud.md)
+
+## Building tools
+
+- [Align tool](/docs/en-us/studio/align-tool.md)
+- [Pivot tools](/docs/en-us/studio/pivot-tools.md)
+- [Terrain Editor](/docs/en-us/studio/terrain-editor.md)
+- [Material Generator](/docs/en-us/studio/material-generator.md)
+- [Texture Generator](/docs/en-us/studio/texture-generator.md)
+- [Rig Generator](/docs/en-us/studio/rig-builder.md)
+
+## Scripting tools
+
+- [Script Editor](/docs/en-us/studio/script-editor.md)
+- [Debugging](/docs/en-us/studio/debugging.md)
+
+## Testing tools
+
+- [Studio testing modes](/docs/en-us/studio/testing-modes.md)
+- [Device Simulator](/docs/en-us/studio/device-simulator.md)
+- [Output](/docs/en-us/studio/output.md)
+- [Developer Console](/docs/en-us/studio/developer-console.md)
+
+## Device Simulator
+
+- [Network Simulator](/docs/en-us/studio/network-simulator.md)
+- [Controller Emulator](/docs/en-us/studio/controller-emulator.md)
+
+## Developer Console
+
+- [Script Profiler](/docs/en-us/studio/optimization/scriptprofiler.md)
+- [Memory usage](/docs/en-us/studio/optimization/memory-usage.md)
+
+## UI reference
+
+- [Explorer window](/docs/en-us/studio/explorer.md)
+- [Properties window](/docs/en-us/studio/properties.md)
+- [Avatar Settings](/docs/en-us/studio/avatar-settings.md)
+
+## Plugins
+
+- [Studio plugins](/docs/en-us/studio/plugins.md)
+- [Studio widgets](/docs/en-us/studio/build-studio-widgets.md)
+
+## Monitor
+
+- [Analytics insights](/docs/en-us/production/analytics/insights.md)
+- [Observability](/docs/en-us/production/analytics/observability.md)
+- [Error Report](/docs/en-us/production/analytics/error-report.md)
+- [Server crashes chart](/docs/en-us/production/analytics/crashes.md)
+- [Alerts](/docs/en-us/production/analytics/alerts.md)
+
+## Adjust and experiment
+
+- [Experience configs](/docs/en-us/production/configs.md)
+- [Experiments](/docs/en-us/production/experiments.md)
+
+## Dashboards
+
+- [Analytics dashboard](/docs/en-us/production/analytics/analytics-dashboard.md)
+- [Custom dashboards](/docs/en-us/production/analytics/custom-dashboards.md)
+- [Performance](/docs/en-us/production/analytics/performance.md)
+- [Retention](/docs/en-us/production/analytics/retention.md)
+- [Engagement](/docs/en-us/production/analytics/engagement.md)
+- [Acquisition](/docs/en-us/production/analytics/acquisition.md)
+- [Demographics](/docs/en-us/production/analytics/demographics.md)
+- [Feedback](/docs/en-us/production/analytics/feedback.md)
+- [Monetization](/docs/en-us/production/analytics/monetization.md)
+- [Bans](/docs/en-us/production/bans.md)
+
+## Event types
+
+- [Event types](/docs/en-us/production/analytics/event-types.md)
+- [Economy events](/docs/en-us/production/analytics/economy-events.md)
+- [Funnel events](/docs/en-us/production/analytics/funnel-events.md)
+- [Journey events](/docs/en-us/production/analytics/journey-events.md)
+- [Custom events](/docs/en-us/production/analytics/custom-events.md)
+- [Custom fields](/docs/en-us/production/analytics/custom-fields.md)
+
+## For everyone
+
+- [Get Started](/docs/en-us/get-started.md)
+- [Why should I develop on Roblox?](/docs/en-us/get-started/why-build-on-roblox.md)
+- [How is Roblox different from other platforms?](/docs/en-us/get-started/how-is-roblox-different.md)
+- [What tools does Roblox provide?](/docs/en-us/get-started/tools.md)
+- [How do I make money?](/docs/en-us/get-started/monetization.md)
+- [Recommended strategies](/docs/en-us/get-started/strategies.md)
+- [Get started creating on Roblox](/docs/en-us/get-started/creating.md)
+- [Resources](/docs/en-us/get-started/resources.md)
+
+## For experienced creators
+
+- [Get started for experienced creators](/docs/en-us/onboarding.md)
+- [Onboarding for developers](/docs/en-us/onboarding/developers.md)
+- [Onboarding for artists](/docs/en-us/onboarding/artists.md)
+- [Roblox for Unity developers](/docs/en-us/unity.md)
+- [Roblox for Unreal developers](/docs/en-us/unreal.md)
+
+## Platform
+
+- [The social 3D creation platform](/docs/en-us/platform.md)
+- [Reach a massive global audience](/docs/en-us/scale.md)
+- [Turn your creativity into income on Roblox](/docs/en-us/monetize.md)
+
+## Get started
+
+- [Start learning with tutorials](/docs/en-us/tutorials.md)
+- [Core curriculum](/docs/en-us/tutorials/curriculums/core.md)
+- [Coding fundamentals](/docs/en-us/tutorials/fundamentals/coding-1/coding-fundamentals.md)
+
+## Brand new to Studio?
+
+- [Learn about Studio](/docs/en-us/tutorials/curriculums/studio.md)
+- [Intro to building](/docs/en-us/tutorials/curriculums/building.md)
+- [Intro to coding](/docs/en-us/tutorials/curriculums/coding.md)
+- [Intro to VFX art](/docs/en-us/tutorials/curriculums/artist.md)
+- [Intro to animation](/docs/en-us/tutorials/curriculums/animator.md)
+
+## Learn about Studio
+
+- [Create Roblox account](/docs/en-us/tutorials/curriculums/studio/create-account.md)
+- [Install Roblox Studio](/docs/en-us/tutorials/curriculums/studio/install-studio.md)
+- [Explore Studio UI](/docs/en-us/tutorials/curriculums/studio/explore-ui.md)
+- [Next steps](/docs/en-us/tutorials/curriculums/studio/next-steps.md)
+
+## Learn to build an obby
+
+- [Get started](/docs/en-us/tutorials/curriculums/building/get-started.md)
+- [Work with parts](/docs/en-us/tutorials/curriculums/building/work-with-parts.md)
+- [AI Assistant](/docs/en-us/tutorials/curriculums/building/code-with-assistant.md)
+- [Test and save](/docs/en-us/tutorials/curriculums/building/test-and-save.md)
+- [Next steps](/docs/en-us/tutorials/curriculums/building/next-steps.md)
+
+## Learn to code
+
+- [Get started](/docs/en-us/tutorials/curriculums/coding/get-started.md)
+- [Work with variables](/docs/en-us/tutorials/curriculums/coding/work-with-variables.md)
+- [Test and save](/docs/en-us/tutorials/curriculums/coding/test-and-save.md)
+- [Customize strings](/docs/en-us/tutorials/curriculums/coding/customize-strings.md)
+- [Next steps](/docs/en-us/tutorials/curriculums/coding/next-steps.md)
+
+## Learn to create VFX art
+
+- [Get started](/docs/en-us/tutorials/curriculums/artist/get-started.md)
+- [Work with particle emitters](/docs/en-us/tutorials/curriculums/artist/work-with-particle-emitters.md)
+- [Test and save](/docs/en-us/tutorials/curriculums/artist/test-and-save.md)
+- [Next steps](/docs/en-us/tutorials/curriculums/artist/next-steps.md)
+
+## Learn to animate
+
+- [Get started](/docs/en-us/tutorials/curriculums/animator/get-started.md)
+- [Work with the Animation Editor](/docs/en-us/tutorials/curriculums/animator/work-with-the-animation-editor.md)
+- [Play your animation](/docs/en-us/tutorials/curriculums/animator/play-your-animation.md)
+- [Test and save](/docs/en-us/tutorials/curriculums/animator/test-and-save.md)
+- [Next steps](/docs/en-us/tutorials/curriculums/animator/next-steps.md)
+
+## Build
+
+- [Create a project](/docs/en-us/tutorials/curriculums/core/building/create-a-project.md)
+- [Create an environment with terrain](/docs/en-us/tutorials/curriculums/core/building/create-an-environment-with-terrain.md)
+- [Greybox a playable area](/docs/en-us/tutorials/curriculums/core/building/greybox-a-playable-area.md)
+
+## Script
+
+- [Create a coin collection mechanic](/docs/en-us/tutorials/curriculums/core/scripting/script-game-behavior.md)
+- [Record and display player data](/docs/en-us/tutorials/curriculums/core/scripting/record-and-display-player-data.md)
+- [Create player hazards](/docs/en-us/tutorials/curriculums/core/scripting/create-player-hazards.md)
+- [Script an upgrade button](/docs/en-us/tutorials/curriculums/core/scripting/script-an-upgrade-button.md)
+
+## Polish
+
+- [Create basic visual effects](/docs/en-us/tutorials/curriculums/core/building/create-basic-visual-effects.md)
+- [Customize global lighting](/docs/en-us/tutorials/curriculums/core/building/customize-global-lighting.md)
+- [Apply polished assets](/docs/en-us/tutorials/curriculums/core/building/apply-polished-assets.md)
+
+## Coding fundamentals
+
+- [Variables and objects](/docs/en-us/tutorials/fundamentals/coding-1/landing.md)
+- [Functions and events](/docs/en-us/tutorials/fundamentals/coding-2/functions-and-events.md)
+- [Conditionals](/docs/en-us/tutorials/fundamentals/coding-3/landing.md)
+- [Loops](/docs/en-us/tutorials/fundamentals/coding-4/landing.md)
+- [Arrays and dictionaries](/docs/en-us/tutorials/fundamentals/coding-5/landing.md)
+- [Organizing code](/docs/en-us/tutorials/fundamentals/coding-6/landing.md)
+
+## Variables & objects
+
+- [Create a script](/docs/en-us/tutorials/fundamentals/coding-1/create-a-script.md)
+- [Object properties](/docs/en-us/tutorials/fundamentals/coding-1/object-properties.md)
+- [Parents and children](/docs/en-us/tutorials/fundamentals/coding-1/parents-and-children.md)
+
+## Functions and events
+
+- [Code a function](/docs/en-us/tutorials/fundamentals/coding-2/code-a-function.md)
+- [Use parameters and events](/docs/en-us/tutorials/fundamentals/coding-2/use-parameters-and-events.md)
+- [Parameters practice - buttons](/docs/en-us/tutorials/fundamentals/coding-2/parameters-practice-buttons.md)
+- [Multiple parameters and arguments](/docs/en-us/tutorials/fundamentals/coding-2/multiple-parameters-and-arguments.md)
+
+## Conditionals
+
+- [Intro to if statements](/docs/en-us/tutorials/fundamentals/coding-3/intro-to-if-statements.md)
+- [If/then practice with traps](/docs/en-us/tutorials/fundamentals/coding-3/traps-with-if-statements.md)
+- [Evaluate multiple statements](/docs/en-us/tutorials/fundamentals/coding-3/powerups-with-if-statements.md)
+- [Multiple conditions](/docs/en-us/tutorials/fundamentals/coding-3/multiple-conditions.md)
+- [Else/if practice with giving points](/docs/en-us/tutorials/fundamentals/coding-3/give-points.md)
+
+## Loops
+
+- [Repeat code with while loops](/docs/en-us/tutorials/fundamentals/coding-4/repeat-code-with-while-loops.md)
+- [Intro to for loops](/docs/en-us/tutorials/fundamentals/coding-4/intro-to-for-loops.md)
+- [Glow lights with for loops](/docs/en-us/tutorials/fundamentals/coding-4/glow-lights-with-for-loops.md)
+- [Loops practice - create a timed bridge](/docs/en-us/tutorials/fundamentals/coding-4/create-a-timed-bridge.md)
+- [Nested loops](/docs/en-us/tutorials/fundamentals/coding-4/nested-loops.md)
+
+## Dictionaries and arrays
+
+- [Intro to arrays](/docs/en-us/tutorials/fundamentals/coding-5/intro-to-arrays.md)
+- [Loops and arrays](/docs/en-us/tutorials/fundamentals/coding-5/loops-and-arrays.md)
+- [Make changes to arrays](/docs/en-us/tutorials/fundamentals/coding-5/make-changes-to-arrays.md)
+- [Intro to dictionaries](/docs/en-us/tutorials/fundamentals/coding-5/intro-to-dictionaries.md)
+- [pairs and ipairs](/docs/en-us/tutorials/fundamentals/coding-5/pairs-and-ipairs.md)
+- [Return values from tables](/docs/en-us/tutorials/fundamentals/coding-5/return-values-from-tables.md)
+
+## Organize code
+
+- [Intro to module scripts](/docs/en-us/tutorials/fundamentals/coding-6/intro-to-module-scripts.md)
+- [Create with module scripts](/docs/en-us/tutorials/fundamentals/coding-6/create-with-module-scripts.md)
+- [Coding concept - abstraction](/docs/en-us/tutorials/fundamentals/coding-6/coding-concept-abstraction.md)
+- [Coding concept - algorithms](/docs/en-us/tutorials/fundamentals/coding-6/coding-concept-algorithms.md)
+
+## Intermediate tutorials
+
+- [Use case tutorials](/docs/en-us/tutorials/use-case-tutorials/use-case-tutorial-overview.md)
+
+## User interfaces
+
+- [Create HUD meters](/docs/en-us/tutorials/use-case-tutorials/ui/create-hud-meters.md)
+- [Create interactive UI](/docs/en-us/tutorials/use-case-tutorials/ui/interactive-ui.md)
+- [Proximity prompts](/docs/en-us/tutorials/use-case-tutorials/ui/proximity-prompts.md)
+- [Create score bars](/docs/en-us/tutorials/use-case-tutorials/ui/create-a-score-bar.md)
+
+## Lighting
+
+- [Enhance indoor environments with realistic lighting](/docs/en-us/tutorials/use-case-tutorials/lighting/enhance-indoor-environments.md)
+- [Enhance outdoor environments with realistic lighting](/docs/en-us/tutorials/use-case-tutorials/lighting/enhance-outdoor-environments.md)
+
+## VFX
+
+- [Create laser beams with VFX](/docs/en-us/tutorials/use-case-tutorials/vfx/laser-traps-with-beams.md)
+- [Create waterfalls with VFX](/docs/en-us/tutorials/use-case-tutorials/vfx/create-waterfalls.md)
+- [Create volcanic eruptions with VFX](/docs/en-us/tutorials/use-case-tutorials/vfx/create-volcanoes.md)
+- [Create explosions with VFX](/docs/en-us/tutorials/use-case-tutorials/vfx/use-particles-for-explosions.md)
+
+## In Studio
+
+- [Create character animations](/docs/en-us/tutorials/use-case-tutorials/animation/create-an-animation.md)
+- [Play character animations](/docs/en-us/tutorials/use-case-tutorials/animation/play-character-animations.md)
+
+## In Blender
+
+- [Rig a simple mesh](/docs/en-us/art/modeling/rig-a-simple-mesh.md)
+- [Skin a simple mesh](/docs/en-us/art/modeling/skin-a-simple-mesh.md)
+- [Rig a humanoid model](/docs/en-us/art/modeling/rig-a-humanoid-model.md)
+- [Skin a humanoid model](/docs/en-us/art/modeling/skin-a-humanoid-model.md)
+
+## Basic gameplay
+
+- [Introduction to scripting](/docs/en-us/tutorials/use-case-tutorials/scripting/basic-scripting/intro-to-scripting.md)
+- [Deadly lava](/docs/en-us/tutorials/use-case-tutorials/scripting/basic-scripting/deadly-lava.md)
+- [Fading trap](/docs/en-us/tutorials/use-case-tutorials/scripting/basic-scripting/fading-trap.md)
+- [Score points](/docs/en-us/tutorials/use-case-tutorials/scripting/basic-scripting/score-points.md)
+
+## Intermediate gameplay
+
+- [Create a health pickup](/docs/en-us/tutorials/use-case-tutorials/scripting/intermediate-scripting/create-a-health-pickup.md)
+- [Create player tools](/docs/en-us/tutorials/use-case-tutorials/scripting/intermediate-scripting/create-player-tools.md)
+- [Hit detection with lasers](/docs/en-us/tutorials/use-case-tutorials/scripting/intermediate-scripting/hit-detection-with-lasers.md)
+
+## Input and camera
+
+- [Control the user's camera](/docs/en-us/tutorials/use-case-tutorials/input-and-camera/control-the-users-camera.md)
+- [Detect user input](/docs/en-us/tutorials/use-case-tutorials/input-and-camera/detect-user-input.md)
+
+## Data storage
+
+- [Save player data with standard data stores](/docs/en-us/tutorials/use-case-tutorials/data-storage/save-player-data.md)
+- [Create a custom leaderboard with ordered data stores](/docs/en-us/tutorials/use-case-tutorials/data-storage/create-leaderboard.md)
+
+## Avatar items
+
+- [Accessories from an existing model](/docs/en-us/art/accessories/from-existing.md)
+- [Rigging and caging models (Blender)](/docs/en-us/art/accessories/rig-and-cage-existing-models.md)
+- [Create basic dynamic heads](/docs/en-us/art/characters/facial-animation/create-basic-heads.md)
+- [Create face accessories](/docs/en-us/art/characters/facial-animation/create-face-accessories.md)
+- [Publish bodies with eyelashes and eyebrows](/docs/en-us/art/accessories/publish-eyebrows-eyelashes.md)
+
+## Advanced paths
+
+- [Advanced curriculum paths](/docs/en-us/tutorials/curriculums/curriculum-overview.md)
+- [Environmental art curriculum](/docs/en-us/tutorials/curriculums/environmental-art.md)
+- [Gameplay scripting curriculum](/docs/en-us/tutorials/curriculums/gameplay-scripting.md)
+- [User interface design curriculum](/docs/en-us/tutorials/curriculums/user-interface-design.md)
+- [Create with templates](/docs/en-us/art/characters/creating.md)
+- [Create your first rigid accessory](/docs/en-us/art/accessories/creating-rigid.md)
+- [Create your first layered accessory](/docs/en-us/art/accessories/creating.md)
+
+## Environmental art curriculum
+
+- [Greybox your environment](/docs/en-us/tutorials/curriculums/environmental-art/greybox-your-environment.md)
+- [Develop polished assets](/docs/en-us/tutorials/curriculums/environmental-art/develop-polished-assets.md)
+- [Assemble an asset library](/docs/en-us/tutorials/curriculums/environmental-art/assemble-an-asset-library.md)
+- [Construct your world](/docs/en-us/tutorials/curriculums/environmental-art/construct-your-world.md)
+- [Optimize your game](/docs/en-us/tutorials/curriculums/environmental-art/optimize-your-experience.md)
+
+## Gameplay scripting curriculum
+
+- [Create teams](/docs/en-us/tutorials/curriculums/gameplay-scripting/create-teams.md)
+- [Spawn and respawn](/docs/en-us/tutorials/curriculums/gameplay-scripting/spawn-respawn.md)
+- [Add rounds](/docs/en-us/tutorials/curriculums/gameplay-scripting/add-rounds.md)
+- [Implement blaster behavior](/docs/en-us/tutorials/curriculums/gameplay-scripting/implement-blasters.md)
+- [Detect hits](/docs/en-us/tutorials/curriculums/gameplay-scripting/detect-hits.md)
+
+## UI design curriculum
+
+- [Choose an art style](/docs/en-us/tutorials/curriculums/user-interface-design/choose-an-art-style.md)
+- [Wireframe your layouts](/docs/en-us/tutorials/curriculums/user-interface-design/wireframe-your-layouts.md)
+- [Implement designs in Studio](/docs/en-us/tutorials/curriculums/user-interface-design/implement-designs-in-studio.md)
+
+## Project setup
+
+- [Template files](/docs/en-us/art/characters/creating/template-files.md)
+- [Template head structure](/docs/en-us/art/characters/creating/head-objects.md)
+- [Blender configuration](/docs/en-us/art/characters/creating/blender-configurations.md)
+
+## Caging
+
+- [Caging character head](/docs/en-us/art/characters/creating/caging.md)
+- [Caging setup](/docs/en-us/art/accessories/creating/caging-setup.md)
+- [Modify outer cage](/docs/en-us/art/accessories/creating/modify-cage.md)
+
+## Cleanup
+
+- [Combine head geometry](/docs/en-us/art/characters/creating/combine-head-geometry.md)
+- [Remove extra bones](/docs/en-us/art/characters/creating/remove-extra-bones.md)
+- [Verify attachment placement](/docs/en-us/art/characters/creating/verify-attachments.md)
+- [Final checks](/docs/en-us/art/characters/creating/final-checks.md)
+
+## Export
+
+- [Export textures](/docs/en-us/art/characters/creating/export-textures.md)
+- [Export character model](/docs/en-us/art/characters/creating/export-character.md)
+- [Export from Blender](/docs/en-us/art/accessories/creating-rigid/exporting.md)
+- [Export](/docs/en-us/art/accessories/creating/exporting.md)
+
+## Model
+
+- [Box modeling](/docs/en-us/art/accessories/creating-rigid/modeling-setup.md)
+
+## Texture
+
+- [Texture painting](/docs/en-us/art/accessories/creating-rigid/texturing.md)
+
+## Import
+
+- [Use Studio's Importer](/docs/en-us/art/accessories/creating-rigid/importing.md)
+- [Use the Accessory Fitting Tool](/docs/en-us/art/accessories/creating-rigid/converting.md)
+
+## Publish
+
+- [Upload and publish](/docs/en-us/art/accessories/creating-rigid/publishing.md)
+
+## Rigging
+
+- [Armature setup](/docs/en-us/art/accessories/creating/armature-setup.md)
+- [Test poses](/docs/en-us/art/accessories/creating/test-poses.md)
+
+## Import and convert
+
+- [Import](/docs/en-us/art/accessories/creating/importing.md)
+- [Convert](/docs/en-us/art/accessories/creating/converting.md)
+
+## Education
+
+- [Educator onboarding](/docs/en-us/education/educator-onboarding/landing.md)
+- [Classroom resources](/docs/en-us/education/resources/resources-landing.md)
+- [Buy upgrades](/docs/en-us/education/adventure-game-series/buying-upgrades.md)
+- [Finish the project](/docs/en-us/education/adventure-game-series/finishing-the-project.md)
+- [Create an adventure game](/docs/en-us/education/adventure-game-series/landing.md)
+- [Sell items](/docs/en-us/education/adventure-game-series/selling-items.md)
+- [Finish the project](/docs/en-us/education/battle-royale-series/finishing-the-project.md)
+- [Create a Battle Royale](/docs/en-us/education/battle-royale-series/landing.md)
+- [Battle Royale](/docs/en-us/education/battle-royale-series/project-setup.md)
+- [Timers and events](/docs/en-us/education/battle-royale-series/timers-and-events.md)
+- [Take the challenge!](/docs/en-us/education/build-it-play-it-create-and-destroy/challenge-1.md)
+- [Take the challenge!](/docs/en-us/education/build-it-play-it-create-and-destroy/challenge-2.md)
+- [Take the challenge!](/docs/en-us/education/build-it-play-it-create-and-destroy/challenge-3.md)
+- [Change the script](/docs/en-us/education/build-it-play-it-create-and-destroy/change-the-script.md)
+- [Finish the challenge](/docs/en-us/education/build-it-play-it-create-and-destroy/finish-the-challenge.md)
+- [Create and destroy](/docs/en-us/education/build-it-play-it-create-and-destroy/landing.md)
+- [Add new models](/docs/en-us/education/build-it-play-it-galactic-speedway/add-new-models.md)
+- [Colors and textures](/docs/en-us/education/build-it-play-it-galactic-speedway/colors-and-textures.md)
+- [Design the world](/docs/en-us/education/build-it-play-it-galactic-speedway/design-the-world.md)
+- [Take the challenge](/docs/en-us/education/build-it-play-it-galactic-speedway/take-the-challenge-2.md)
+- [Take the challenge](/docs/en-us/education/build-it-play-it-galactic-speedway/take-the-challenge-3.md)
+- [Take the challenge](/docs/en-us/education/build-it-play-it-galactic-speedway/take-the-challenge.md)
+- [Add animations](/docs/en-us/education/build-it-play-it-island-of-move/adding-animations.md)
+- [Add new models](/docs/en-us/education/build-it-play-it-island-of-move/adding-new-models.md)
+- [Animate parts](/docs/en-us/education/build-it-play-it-island-of-move/animating-parts.md)
+- [Animations and feedback](/docs/en-us/education/build-it-play-it-island-of-move/animations-and-feedback.md)
+- [Challenge checkpoint](/docs/en-us/education/build-it-play-it-island-of-move/challenge-checkpoint-2.md)
+- [Challenge checkpoint](/docs/en-us/education/build-it-play-it-island-of-move/challenge-checkpoint-3.md)
+- [Challenge checkpoint](/docs/en-us/education/build-it-play-it-island-of-move/challenge-checkpoint.md)
+- [Personalize the game](/docs/en-us/education/build-it-play-it-island-of-move/personalize-the-game.md)
+- [Export and Import Animations](/docs/en-us/education/build-it-play-it-island-of-move/sharing-animations.md)
+- [Add scripts](/docs/en-us/education/build-it-play-it-mansion-of-wonder/adding-scripts.md)
+- [Challenge checkpoint](/docs/en-us/education/build-it-play-it-mansion-of-wonder/challenge-checkpoint-2.md)
+- [Challenge checkpoint](/docs/en-us/education/build-it-play-it-mansion-of-wonder/challenge-checkpoint-3.md)
+- [Challenge checkpoint](/docs/en-us/education/build-it-play-it-mansion-of-wonder/challenge-checkpoint.md)
+- [Create a sparkler](/docs/en-us/education/build-it-play-it-mansion-of-wonder/creating-a-sparkler.md)
+- [Finish the blast](/docs/en-us/education/build-it-play-it-mansion-of-wonder/finish-the-blast.md)
+- [Next steps](/docs/en-us/education/build-it-play-it-mansion-of-wonder/next-steps-advanced.md)
+- [Use particles for actions](/docs/en-us/education/build-it-play-it-mansion-of-wonder/using-particles-for-actions.md)
+- [First challenge](/docs/en-us/education/build-it-play-it-story-games/first-challenge.md)
+- [Second challenge](/docs/en-us/education/build-it-play-it-story-games/second-challenge.md)
+- [Third challenge](/docs/en-us/education/build-it-play-it-story-games/third-challenge.md)
+- [Collaborating in Roblox](/docs/en-us/education/collaboration/collaborating-in-roblox-landing-page.md)
+- [Best practices for collaboration](/docs/en-us/education/collaboration/collaboration-best-practices.md)
+- [Classroom collection](/docs/en-us/education/edu-templates/classroom-collection.md)
+- [Lesson title](/docs/en-us/education/edu-templates/edu-lesson-plan-template.md)
+- [Edu styles](/docs/en-us/education/edu-templates/edu-styles.md)
+- [Series title](/docs/en-us/education/edu-templates/series-template.md)
+- [Build It, Play It challenges](/docs/en-us/education/landing-pages/build-it-play-it.md)
+- [Create and Destroy](/docs/en-us/education/lesson-plans/create-and-destroy-lesson.md)
+- [Galactic Speedway](/docs/en-us/education/lesson-plans/galactic-speedway-lesson.md)
+- [Roblox developer 101](/docs/en-us/education/lesson-plans/roblox-developer/landing.md)
+- [Roblox Studio basics](/docs/en-us/education/lesson-plans/roblox-developer/roblox-developer-1.md)
+- [Coding fundamentals](/docs/en-us/education/lesson-plans/roblox-developer/roblox-developer-2.md)
+- [Adventure game part 1](/docs/en-us/education/lesson-plans/roblox-developer/roblox-developer-3.md)
+- [Adventure game part 2](/docs/en-us/education/lesson-plans/roblox-developer/roblox-developer-4.md)
+- [Adventure game part 3](/docs/en-us/education/lesson-plans/roblox-developer/roblox-developer-5.md)
+- [Roblox developer 101](/docs/en-us/education/lesson-plans/roblox-developer-lesson.md)
+- [Coding concept - Abstraction](/docs/en-us/education/resources/coding-concept-abstraction.md)
+- [Coding concept - Algorithms](/docs/en-us/education/resources/coding-concept-algorithms.md)
+- [Design Studio templates](/docs/en-us/education/support/designing-studio-templates.md)
+- [Contact us](/docs/en-us/education/support/education-contact-form.md)
+- [Education content](/docs/en-us/education/support/education-content.md)
+- [Get started with Roblox Education](/docs/en-us/education/support/education-getting-started.md)
+- [Roblox account creation](/docs/en-us/education/support/roblox-account-creation.md)
+
+## Educator onboarding
+
+- [Intro to Roblox](/docs/en-us/education/educator-onboarding/1-intro-to-roblox.md)
+- [Play on Roblox](/docs/en-us/education/educator-onboarding/2-playing-on-roblox.md)
+- [Set up a classroom](/docs/en-us/education/educator-onboarding/3-setting-up-a-roblox-classroom.md)
+- [Run a classroom](/docs/en-us/education/educator-onboarding/4-running-classrooms.md)
+- [Next steps](/docs/en-us/education/educator-onboarding/5-next-steps.md)
+
+## Classroom facilitation
+
+- [Intro to digital civility](/docs/en-us/education/resources/intro-to-digital-civility.md)
+- [Intro to digital safety](/docs/en-us/education/resources/intro-to-digital-safety.md)
+- [Teach remotely with Roblox Studio](/docs/en-us/education/resources/teaching-remotely.md)
+- [Private servers for classroom use](/docs/en-us/education/support/private-servers-for-classroom-use.md)
+- [Best practices for collaboration](/docs/en-us/education/resources/collaboration-best-practices.md)
+- [Best practices for the classroom](/docs/en-us/education/resources/classroom-best-practices.md)
+
+## Lesson plans
+
+- [Intro to coding and game design](/docs/en-us/education/lesson-plans/intro-to-game-and-coding.md)
+- [Digital citizenship with Roblox](/docs/en-us/education/lesson-plans/digital-citizenship/landing.md)
+- [Create Your Own Game on Roblox - 1 Hour Activity Plan](/docs/en-us/education/lesson-plans/build-an-obby-lesson.md)
+- [Animate in Roblox](/docs/en-us/education/lesson-plans/animate-in-roblox-lesson.md)
+- [Code a story game](/docs/en-us/education/lesson-plans/story-games-lesson.md)
+
+## Digital citizenship
+
+- [Intro to Roblox](/docs/en-us/education/lesson-plans/digital-citizenship/intro-to-roblox.md)
+- [Being a digital citizen](/docs/en-us/education/lesson-plans/digital-citizenship/being-a-digital-citizen.md)
+- [Create your first civil and safe game on Roblox](/docs/en-us/education/lesson-plans/digital-citizenship/civil-and-safe-game.md)
+- [Lights and polish](/docs/en-us/education/lesson-plans/digital-citizenship/lights-and-polish.md)
+- [Coding fundamentals](/docs/en-us/education/lesson-plans/digital-citizenship/coding-fundamentals.md)
+- [Animate characters](/docs/en-us/education/lesson-plans/digital-citizenship/animating-characters.md)
+- [Finish projects](/docs/en-us/education/lesson-plans/digital-citizenship/finishing-projects.md)
+
+## For developers
+
+- [Get started for developers](/docs/en-us/education/resources/getting-started-for-developers-education.md)
+- [Design educational games](/docs/en-us/education/developer/designing-educational-experiences.md)
+- [Plan for educational settings](/docs/en-us/education/developer/planning-for-educational-settings.md)
+- [Beta test games](/docs/en-us/education/developer/beta-testing-experiences.md)
+
+## Programs
+
+- [Creator programs](/docs/en-us/creator-programs.md)
+- [Android TV Pilot Program](/docs/en-us/creator-programs/android-tv-pilot.md)
+- [Brand Developer Directory and Roblox Partner Program](/docs/en-us/creator-programs/brand-developer-directory.md)
+- [Community Feedback Program](/docs/en-us/creator-programs/feedback.md)
+- [Community Safety Council](/docs/en-us/creator-programs/safety-council.md)
+- [Creator Events](/docs/en-us/creator-programs/creator-events.md)
+- [Creator Spotlights](/docs/en-us/creator-programs/spotlights.md)
+- [Developer Awards](/docs/en-us/creator-programs/developer-awards.md)
+- [Early Access Programs](/docs/en-us/early-access-programs.md)
+- [Roblox Inspire](/docs/en-us/creator-programs/inspire.md)
+- [Learn & Explore Sort](/docs/en-us/creator-programs/learn-explore-sort.md)
+- [Roblox Brand Link](/docs/en-us/creator-programs/managed-brand-integrations.md)
+- [Roblox Developers Conference (RDC)](/docs/en-us/creator-programs/rdc.md)
+- [Roblox Incubator](/docs/en-us/creator-programs/incubator.md)
+- [Roblox Innovation Awards](/docs/en-us/creator-programs/innovation-awards.md)
+- [Roblox Jumpstart](/docs/en-us/creator-programs/jumpstart.md)
+- [Roblox Research Panel](/docs/en-us/creator-programs/research-panel.md)
+- [Standout Games](/docs/en-us/creator-programs/standout-games.md)
+- [Today's Picks on Marketplace](/docs/en-us/creator-programs/todays-picks-marketplace.md)
+
+## Policies
+
+- [How you can help us make Roblox safer](/docs/en-us/safety.md)
+- [Content ratings](/docs/en-us/production/promotion/content-ratings.md)
+- [Roblox Kids and Select](/docs/en-us/production/publishing/kids-and-select.md)
+- [Regional Content Availability](/docs/en-us/production/promotion/regional-content-availability.md)
+- [RTBF and creators](/docs/en-us/production/publishing/RTBF-and-creators.md)
+- [Intellectual Property Guidelines](/docs/en-us/production/publishing/ip-guidelines.md)
+- [EU DSA IP infringement reporting](/docs/en-us/production/publishing/dsa-ip-reporting.md)
+- [Games with Generative AI](/docs/en-us/generative-AI.md)
+- [AI data sharing](/docs/en-us/ai-data-sharing.md)
+- [Account verification](/docs/en-us/production/publishing/account-verification.md)
+- [Group guidelines](/docs/en-us/projects/group-guidelines.md)
+- [Paid random items policy guidelines](/docs/en-us/production/monetization/paid-random-items.md)
+
+## Tutorials
+
+- [Create flickering lights](/docs/en-us/tutorials/use-case-tutorials/lighting/create-flickering-lights.md)
+- [Light with props](/docs/en-us/tutorials/use-case-tutorials/lighting/light-with-props.md)
+- [Build a ferris wheel](/docs/en-us/tutorials/use-case-tutorials/physics/build-a-ferris-wheel.md)
+- [Build a hinged door](/docs/en-us/tutorials/use-case-tutorials/physics/build-a-hinged-door.md)
+- [Create elevators](/docs/en-us/tutorials/use-case-tutorials/physics/create-elevators.md)
+- [Basic particle effects](/docs/en-us/tutorials/use-case-tutorials/vfx/basic-particle-effects.md)
+- [Custom particle effects](/docs/en-us/tutorials/use-case-tutorials/vfx/custom-particle-effects.md)
+
+## Scripting with Luau
+
+- [Luau and C# comparison](/docs/en-us/luau/luau-csharp-comparison.md)
+- [Debounce patterns](/docs/en-us/scripting/debounce.md)
+
+## Open Cloud APIs
+
+- [Supported alert metrics and dimensions](/docs/en-us/cloud/guides/alert/metrics.md)
+
+## Avatar
+
+- [Avatar Lab Preview disclaimer](/docs/en-us/avatar/avatar-lab-disclaimer.md)
+- [Create avatar assets](/docs/en-us/avatar/create.md)
+- [Tutorials](/docs/en-us/avatar/tutorials.md)
+
+## Art & 3D Modeling
+
+- [Layered Accessory Validation Tool](/docs/en-us/art/accessories/validation-tool.md)
+- [Classic and Dynamic head comparison](/docs/en-us/art/characters/head-comparison.md)
+- [Manually Update Catalog Heads](/docs/en-us/art/characters/manually-update-catalog-heads.md)
+- [Blender validation tool](/docs/en-us/art/characters/validation-tool.md)
+- [Calisthenics Tool](/docs/en-us/art/modeling/calisthenics-tool.md)
+
+## Production & Monetization
+
+- [+1 Speed Keyboard Escape](/docs/en-us/production/ad-placements/1speed.md)
+- [Adopt Me](/docs/en-us/production/ad-placements/adoptme.md)
+- [Barry's Prison Run](/docs/en-us/production/ad-placements/barrysprisonrun.md)
+- [Blue Lock Rivals](/docs/en-us/production/ad-placements/bluelock.md)
+- [Brookhaven](/docs/en-us/production/ad-placements/brookhaven.md)
+- [Evade](/docs/en-us/production/ad-placements/evade.md)
+- [Grow a Garden](/docs/en-us/production/ad-placements/growagarden.md)
+- [RIVALS](/docs/en-us/production/ad-placements/rivals.md)
+- [Sols RNG](/docs/en-us/production/ad-placements/sols.md)
+- [Engagement-based payouts](/docs/en-us/production/monetization/engagement-based-payouts.md)
+- [Deep links](/docs/en-us/production/promotion/deeplinks.md)
+- [Rewarded HUD installation guide](/docs/en-us/production/promotion/rewarded-hud-installation-guide.md)
+- [Game descriptions](/docs/en-us/production/publishing/descriptions.md)
+
+## Sound
+
+- [Sound](/docs/en-us/sound.md)
+
+## Creator Programs
+
+- [Bring Your Existing Game to Roblox](/docs/en-us/creator-programs/convert.md)
+- [Creator Affiliate Pilot Program](/docs/en-us/creator-programs/creator-affiliate.md)
+- [Notable Translators Program](/docs/en-us/creator-programs/notable-translators.md)
+
+## Other Guides
+
+- [Creator Affiliate Program](/docs/en-us/affiliates.md)
+- [MCP servers](/docs/en-us/assistant/mcp.md)
+- [Assistant](/docs/en-us/assistant/overview.md)
+- [Creator Hub](/docs/en-us/creator-hub.md)
+- [Roblox Archive (.rbx) format](/docs/en-us/format/rbx.md)
+- [Learn](/docs/en-us/index.md)
+- [Voxel buffer example - Island scene](/docs/en-us/parts/voxel-buffer-examples/island-scene.md)
+- [Voxel buffer example - Merge operations gallery](/docs/en-us/parts/voxel-buffer-examples/merge-operations-gallery.md)
+- [Voxel buffer example - Procedural tube](/docs/en-us/parts/voxel-buffer-examples/procedural-tube.md)
+- [Monetize your creator assets](/docs/en-us/projects/assets/monetize.md)
+- [Builder font license](/docs/en-us/resources/builder-font-license.md)
+- [Feedback guidelines](/docs/en-us/resources/feedback-guidelines.md)
+- [Limited use license](/docs/en-us/resources/limited-use-license.md)
+- [What is Roblox?](/docs/en-us/what-is-roblox.md)
+
+## Optional: Open Cloud updates
+Weekly changes to Open Cloud endpoints, newest first, grouped by feature.
+
+- [Week of December 14, 2026](/docs/en-us/cloud/updates/2026-12-14.md)
+- [Week of December 7, 2026](/docs/en-us/cloud/updates/2026-12-07.md)
+- [Week of November 30, 2026](/docs/en-us/cloud/updates/2026-11-30.md)
+- [Week of November 23, 2026](/docs/en-us/cloud/updates/2026-11-23.md)
+- [Week of November 16, 2026](/docs/en-us/cloud/updates/2026-11-16.md)
+- [Week of November 9, 2026](/docs/en-us/cloud/updates/2026-11-09.md)
+- [Week of November 2, 2026](/docs/en-us/cloud/updates/2026-11-02.md)
+- [Week of October 19, 2026](/docs/en-us/cloud/updates/2026-10-19.md)
+- [Week of October 12, 2026](/docs/en-us/cloud/updates/2026-10-12.md)
+- [Week of October 5, 2026](/docs/en-us/cloud/updates/2026-10-05.md)
+- [Week of September 28, 2026](/docs/en-us/cloud/updates/2026-09-28.md)
+- [Week of September 7, 2026](/docs/en-us/cloud/updates/2026-09-07.md)
+- [Week of August 31, 2026](/docs/en-us/cloud/updates/2026-08-31.md)
+
+## Optional: Video transcripts
+Spoken captions of Roblox Creators videos, newest first. Captions are automatic and can misname APIs, so prefer the written page a transcript links to.
+
+- [How Asset Drafts work on Roblox](/docs/en-us/videos/how-asset-drafts-work-on-roblox.md)
+- [How to create infinite worlds on Roblox](/docs/en-us/videos/how-to-create-infinite-worlds-on-roblox.md)
+- [Get your earnings with Roblox wallet](/docs/en-us/videos/get-your-earnings-with-roblox-wallet.md)
+- [How to make a 2.5D game on Roblox](/docs/en-us/videos/how-to-make-a-2-5d-game-on-roblox.md)
+- [Roblox made a friendslop template](/docs/en-us/videos/roblox-made-a-friendslop-template.md)
+- [How to add rain to Roblox games](/docs/en-us/videos/how-to-add-rain-to-roblox-games.md)
+- [Get a sneak peek at Bungie co-founder's new Roblox game](/docs/en-us/videos/get-a-sneak-peek-at-bungie-co-founders-new-roblox-game.md)
+- [How Procedural Models work on Roblox](/docs/en-us/videos/how-procedural-models-work-on-roblox.md)
+- [How to start using Server Authority on Roblox](/docs/en-us/videos/how-to-start-using-server-authority-on-roblox.md)
+- [How to make a top down camera system (MOBAs, RTS) on Roblox](/docs/en-us/videos/how-to-make-a-top-down-camera-system-mobas-rts-on-roblox.md)
+- [How to build a simple dialog system on Roblox](/docs/en-us/videos/how-to-build-a-simple-dialog-system-on-roblox.md)
+- [How Server Authority works on Roblox](/docs/en-us/videos/how-server-authority-works-on-roblox.md)
+- [Recommended for you algorithm Q&A](/docs/en-us/videos/recommended-for-you-algorithm-q-a.md)
+- [How to not hate editing your 3D models on Roblox](/docs/en-us/videos/how-to-not-hate-editing-your-3d-models-on-roblox.md)
+- [Hardware Testing Guide](/docs/en-us/videos/hardware-testing-guide.md)
+- [How the Input Action System works on Roblox](/docs/en-us/videos/how-the-input-action-system-works-on-roblox.md)
+- [How to make a game using AI on Roblox](/docs/en-us/videos/how-to-make-a-game-using-ai-on-roblox.md)
+- [How to start coding with AI on Roblox (MCP)](/docs/en-us/videos/how-to-start-coding-with-ai-on-roblox-mcp.md)
+- [How to do video ads the right way on Roblox](/docs/en-us/videos/how-to-do-video-ads-the-right-way-on-roblox.md)
+- [Next-gen workflows on Roblox: Q&A](/docs/en-us/videos/next-gen-workflows-on-roblox-q-a.md)
+- [Next-gen workflows on Roblox](/docs/en-us/videos/next-gen-workflows-on-roblox.md)
+- [How to make guard NPCs using a state machine](/docs/en-us/videos/how-to-make-guard-npcs-using-a-state-machine.md)
+- [How to sell assets on the Creator Store](/docs/en-us/videos/how-to-sell-assets-on-the-creator-store.md)
+- [What's the Creator Store?](/docs/en-us/videos/whats-the-creator-store.md)
+- [Assistant, MCP server, and more: Roblox staff Q&A](/docs/en-us/videos/assistant-mcp-server-and-more-roblox-staff-q-a.md)
+- [How client-server architecture works on Roblox](/docs/en-us/videos/how-client-server-architecture-works-on-roblox.md)
+- [How avatar head validation works on Roblox](/docs/en-us/videos/how-avatar-head-validation-works-on-roblox.md)
+- [How to polish a 3-lane FPS map on Roblox](/docs/en-us/videos/how-to-polish-a-3-lane-fps-map-on-roblox.md)
+- [How to make an ad campaign with Roblox Ads Manager](/docs/en-us/videos/how-to-make-an-ad-campaign-with-roblox-ads-manager.md)
+- [How to create shoes for Roblox (using auto setup!)](/docs/en-us/videos/how-to-create-shoes-for-roblox-using-auto-setup.md)
+- [Manage level of detail settings on Roblox](/docs/en-us/videos/manage-level-of-detail-settings-on-roblox.md)
+- [How to use Configs and Experimentation to grow your game faster](/docs/en-us/videos/how-to-use-configs-and-experimentation-to-grow-your-game.md)
+- [How to design a 3-lane FPS map on Roblox](/docs/en-us/videos/how-to-design-a-3-lane-fps-map-on-roblox.md)
+- [Learn more about Video Previews on Roblox](/docs/en-us/videos/learn-more-about-video-previews-on-roblox.md)
+- [How Home Recommendations & Ads Actually Work](/docs/en-us/videos/how-home-recommendations-ads-actually-work.md)
+- [Videos](/docs/en-us/videos.md)

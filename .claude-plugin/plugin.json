@@ -1,0 +1,9 @@
+{
+  "name": "lowpoly-props",
+  "version": "0.3.0",
+  "description": "Build Roblox games LLM-first with the Studio MCP server: scaffold, push, verify and audit them phase by phase, with hooks that check every Luau edit and guard permanent actions; and make palette-colored low-poly props in Blender for them.",
+  "author": {
+    "name": "Sabrina Brinker"
+  },
+  "skills": "./skills/"
+}

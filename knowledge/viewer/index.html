@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roblox and Blender knowledge graph</title>
+<meta name="claude:search" content="An interactive 3D knowledge graph of research notes on Roblox development, the Roblox and Blender MCP servers, low-poly modeling, rigging and texturing in Blender, and LLM-first game development. Spin and zoom the glowing node cloud, reshape it into clusters or research-depth rings, search, and click a node to fly to it and read its sources and leads. Lower sections report the e-means refinement, retrieval checks and research depth, like a GraphRAG index explorer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8eef6);--sky:light-dark(#4fb3e8,#123a5c);--skyink:light-dark(#10223a,#e8eef6);--soft:light-dark(#eef6fc,#12233a);--line:light-dark(#d5e4ef,#24405e);--mute:light-dark(#4a5d75,#9fb3c8);--acc:#ff7a1a;--ease:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4.2vw,50px);max-width:22ch}
+h2{font-size:clamp(24px,3vw,34px);margin-bottom:12px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--sky);color:var(--skyink);padding-bottom:22px}
+.top p{font-size:17px;margin-top:14px}
+.figs{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:20px}
+.figs div{display:flex;flex-direction:column;animation:rise .6s var(--ease) both}
+.figs div:nth-child(2){animation-delay:.06s}.figs div:nth-child(3){animation-delay:.12s}.figs div:nth-child(4){animation-delay:.18s}.figs div:nth-child(5){animation-delay:.24s}.figs div:nth-child(6){animation-delay:.3s}
+.figs b{font:600 clamp(28px,3.4vw,40px)/1 Outfit,sans-serif}
+.figs span{font-size:14px}
+.figs .hot b{color:#a84300}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .figs .hot b{color:var(--acc)}}
+:root[data-theme=dark] .figs .hot b{color:var(--acc)}
+.map{background:var(--sky);padding-top:0}
+.tools{display:flex;flex-wrap:wrap;gap:10px 14px;margin-bottom:12px;align-items:center}
+input,button{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px}
+input{flex:1 1 240px;transition:box-shadow .25s var(--ease)}
+input:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 30%,transparent);outline:none}
+button{cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease),transform .15s var(--ease),box-shadow .25s var(--ease)}
+button:active{transform:scale(.95)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:3px;gap:2px;position:relative}
+.seg span{font-size:13px;align-self:center;padding:0 8px 0 6px;color:var(--mute)}
+.seg button{border:0;background:transparent;min-height:40px;padding:0 12px;border-radius:9px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:14px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.view{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 50% 38%,#1c4476 0%,#0f2747 45%,#081423 100%);box-shadow:0 18px 50px rgba(8,20,35,.35)}
+#cv{width:100%;height:clamp(380px,64vh,680px);display:block;touch-action:none;cursor:grab;outline:none}
+#cv:active{cursor:grabbing}
+#cv:focus-visible{box-shadow:inset 0 0 0 3px var(--acc)}
+.hint{position:absolute;left:14px;bottom:66px;right:14px;color:#d9e8f5;font-size:13px;line-height:1.4;pointer-events:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.hint.gone{opacity:0;transform:translateY(8px)}
+.ctl{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+.ctl button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);min-width:44px;padding:0 12px;font-weight:600}
+.ctl button:hover{background:rgba(255,255,255,.24)}
+.tip{position:absolute;left:14px;top:12px;color:#fff;font:600 13px Inter,sans-serif;background:rgba(8,20,35,.55);border-radius:99px;padding:5px 12px;pointer-events:none;transition:opacity .3s}
+#panel{background:var(--bg);border-radius:16px;padding:18px;max-height:clamp(380px,64vh,680px);overflow:auto}
+#panel.in>*{animation:rise .5s var(--ease) both}
+#panel.in>*:nth-child(2){animation-delay:.04s}#panel.in>*:nth-child(3){animation-delay:.08s}#panel.in>*:nth-child(4){animation-delay:.12s}#panel.in>*:nth-child(n+5){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#panel .meta{font-size:14px;color:var(--mute);margin-bottom:10px}
+#panel ul{padding-left:18px;margin:4px 0 12px}
+#panel li{margin-bottom:4px;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:2px 12px;font-size:14px;min-height:34px;text-align:start}
+.chip:hover{border-color:var(--acc);box-shadow:0 2px 10px color-mix(in srgb,var(--acc) 25%,transparent)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.legend button{min-height:36px;font-size:14px;border-radius:99px;padding:0 12px 0 10px;background:color-mix(in srgb,var(--bg) 85%,transparent);border-color:transparent}
+.legend button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px;box-shadow:0 0 8px currentColor}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--soft);border-radius:14px;padding:16px;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(16,34,58,.12)}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.bar{height:20px;background:var(--soft);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sky);transform-origin:left;animation:grow 1s var(--ease) both}
+.bar i.hot{background:var(--acc)}
+@keyframes grow{from{transform:scaleX(0)}}
+.row .v{text-align:end;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px 40px}
+.big{font:600 clamp(30px,4vw,44px)/1 Outfit,sans-serif;color:#c25000}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:var(--acc)}}
+:root[data-theme=dark] .big{color:var(--acc)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:8px 0 18px}
+.kv span{display:block;font-size:14px;color:var(--mute)}
+.flag{display:inline-block;font-size:13px;border-radius:99px;padding:1px 8px;margin-left:6px;background:var(--acc);color:#10223a}
+.note{font-size:14px;color:var(--mute)}
+code{overflow-wrap:anywhere;font-size:14px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Roblox, Blender and LLM-first game dev, mapped as one graph</h1>
+<p>A GraphRAG Zero-style index of the research behind the low-poly props tool: no LLM calls at index time, just embeddings, a research tree and communities, refined with Meta FAIR's e-means clustering. Spin it, reshape it, and click any node to fly to it.</p>
+<div class="figs" id="figs"><div><b>…</b><span>Loading graph</span></div></div>
+</div></header>
+
+<section class="band map" aria-label="3D graph"><div class="wrap">
+<div class="tools">
+<input id="q" type="search" placeholder="Search notes: vertex colours, collision, Rojo…" aria-label="Search notes">
+<div class="seg" role="group" aria-label="Shape"><span>Shape</span><button id="l-web" data-layout="web" aria-pressed="true">Web</button><button id="l-clusters" data-layout="clusters" aria-pressed="false">Clusters</button><button id="l-depth" data-layout="depth" aria-pressed="false">Depth</button></div>
+<div class="seg" role="group" aria-label="Colour"><span>Colour</span><button id="c-community" data-colour="community" aria-pressed="true">Community</button><button id="c-emeans" data-colour="emeans_topic" aria-pressed="false">e-means</button><button id="c-depth" data-colour="depth" aria-pressed="false">Depth</button></div>
+<div class="seg" role="group" aria-label="Links"><span>Links</span><button id="e-similar" data-edges="similar" aria-pressed="true">Similar</button><button id="e-tree" data-edges="tree" aria-pressed="false">Research</button><button id="e-consensus" data-edges="consensus" aria-pressed="false">Consensus</button><button id="e-none" data-edges="none" aria-pressed="false">Off</button></div>
+</div>
+<div class="stage">
+<div class="view">
+<canvas id="cv" tabindex="0" aria-label="3D knowledge graph. Drag to rotate, scroll to zoom, arrow keys rotate, plus and minus zoom, space pauses, R resets."></canvas>
+<div class="tip" id="tip">Loading…</div>
+<div class="hint" id="hint">Drag to spin · scroll or pinch to zoom · click a node to fly to it · double-click to reset</div>
+<div class="ctl"><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button><button id="reset">Reset</button><button id="play" aria-pressed="true">Pause</button></div>
+</div>
+<aside id="panel" aria-live="polite"></aside>
+</div>
+<div class="legend" id="legend" aria-label="Highlight a group"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Nine communities, found from the text alone</h2>
+<p>Louvain over similarity edges, the research tree and e-means consensus edges. Each card names its top terms and the notes closest to its centre.</p>
+<div class="grid" id="comms"></div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+<h2>What e-means changed</h2>
+<p>e-means (Bessa et al., Meta FAIR, 2026) keeps centroids as running averages, steps with a cosine schedule, and revives clusters by cost: it removes the one whose notes would lose least by moving elsewhere and splits the one with the longest axis. Here it picked the topic count by seed stability, added edges between notes that land together in most of 20 runs, and scored every topic for merges and splits.</p>
+<div class="kv" id="kv"></div>
+<div class="two">
+<div><h3>Topic count by seed stability</h3><p class="note">Agreement between runs with different seeds (ARI). Highest wins; silhouette breaks ties.</p><div class="rows" id="sweep"></div></div>
+<div><h3>e-means topics</h3><p class="note">Removal cost per note: how much error rises if the topic is dissolved. Axis: spread along its main direction.</p><div class="rows" id="topics"></div></div>
+</div>
+<h3 style="margin-top:26px">Bridge notes</h3>
+<p class="note">The notes sitting nearest the line between two topics: good places to look for cross-links.</p>
+<div class="chips" id="bridges"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="two">
+<div><h2>Retrieval check</h2><p>36 test questions with expected notes, top 5 results. Recall is the share of expected notes found.</p><div class="rows" id="val"></div><p class="note" style="margin-top:12px">Broad questions: distinct e-means topics covered in the 5 results.</p><div class="rows" id="cov"></div></div>
+<div><h2>Research depth</h2><p>Notes by depth in the research tree. Each note answers a lead opened by its parent; the deepest chain runs from graph retrieval to clustering to e-means.</p><div class="rows" id="depth"></div></div>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+<h2>Limits worth knowing</h2>
+<ul>
+<li>At 160 notes, e-means cost-based revival did not lower the objective against plain e-means; the paper's gains are measured at 100,000 points and above. Against plain spherical k-means it cut error 5 to 9%.</li>
+<li>Consensus edges helped community-level retrieval but slightly lowered local recall, so local search keeps the original graph.</li>
+<li>Modularity on the original graph fell from about 0.60 to 0.55 after refinement: communities now follow the e-means topics (agreement 0.31 to 0.90) rather than the raw similarity edges.</li>
+<li>blender.org pages refused automated fetches, so Blender MCP notes come from the installed add-on and extension files.</li>
+<li>The deepest research chain reached depth 9 of the allowed 10; every recorded lead is answered by a note.</li>
+</ul>
+<p class="note">Rebuild with <code>python3 knowledge/kg.py build</code> using Blender's bundled Python; query with <code>kg.py query</code>, <code>-g</code> or <code>-r</code>.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PAL=['#4f8dff','#ff8a3d','#2ed3b7','#e05cf0','#f5c33b','#ff5a6a','#9b7bff','#38c6f4','#9be15d','#ff6fb5','#a7b4c6','#ffb057','#6d7dff','#35d08f','#c084fc','#f87171'];
+const DEP=['#2f6bff','#3d8bff','#4fa9ff','#5fc4f5','#7fd8e6','#f9d27a','#ffb15a','#ff8a3d','#ff6a2a','#ff4d4d','#e03a8a'];
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v;
+const ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
+const sm=(dt,k)=>1-Math.exp(-dt*k);
+const pct=x=>Math.round(x*100)+'%';
+let G=null,V=null,N=[],E=[],byId={},WEB=null;
+const st={layout:'web',colour:'community',edges:'similar',sel:null,near:null,hover:null,hits:null,group:null,play:!RM,ready:false};
+const cam={yaw:.6,pitch:-.25,gp:null,dist:7,gd:2.7,t:[0,0,0],gt:[0,0,0],vy:0,vp:0,spin:0};
+let lastAct=-1e9,lt0=0,ldur=RM?1:1300,ct0=0,cdur=RM?1:800,ripples=[],drag=false;
+const cv=$('cv'),g=cv.getContext('2d');
+let W=1,H=1,D=1;
+function size(){D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth||1;H=cv.clientHeight||1;cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
+const ro=new ResizeObserver(size);ro.observe(cv);
+
+// ---------- layouts
+function rng(s){return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function fit(P){
+  const c=[0,1,2].map(q=>P.reduce((a,p)=>a+p[q],0)/P.length);
+  const Q=P.map(p=>p.map((v,q)=>v-c[q]));
+  const r=Q.map(p=>Math.hypot(p[0],p[1],p[2])).sort((a,b)=>a-b)[Math.floor(Q.length*.95)]||1;
+  return Q.map(p=>p.map(v=>v/r));
+}
+function fib(i,m){const y=m<2?0:1-2*(i+.5)/m,r=Math.sqrt(Math.max(0,1-y*y)),a=i*2.39996;return[Math.cos(a)*r,y,Math.sin(a)*r]}
+function forceLayout(){
+  const R=rng(7),n=N.length,K=.3;
+  const P=N.map(x=>[(x.x-.5)*2,(.5-x.y)*2,(R()-.5)*2]);
+  const L=E.filter(e=>e.kind!=='consensus').map(e=>[e.a,e.b,e.kind==='similar'?e.weight:.6]);
+  for(let it=0;it<240;it++){
+    const T=.1*(1-it/240)+.004,F=P.map(()=>[0,0,0]);
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+      const dx=P[i][0]-P[j][0],dy=P[i][1]-P[j][1],dz=P[i][2]-P[j][2],f=K*K/(dx*dx+dy*dy+dz*dz+1e-4);
+      F[i][0]+=dx*f;F[i][1]+=dy*f;F[i][2]+=dz*f;F[j][0]-=dx*f;F[j][1]-=dy*f;F[j][2]-=dz*f}
+    for(const[a,b,w]of L){
+      const dx=P[a][0]-P[b][0],dy=P[a][1]-P[b][1],dz=P[a][2]-P[b][2],f=Math.sqrt(dx*dx+dy*dy+dz*dz)*w/K;
+      F[a][0]-=dx*f;F[a][1]-=dy*f;F[a][2]-=dz*f;F[b][0]+=dx*f;F[b][1]+=dy*f;F[b][2]+=dz*f}
+    for(let i=0;i<n;i++){
+      for(let q=0;q<3;q++)F[i][q]-=P[i][q]*.8;
+      const m=Math.hypot(F[i][0],F[i][1],F[i][2])+1e-9,s=Math.min(m,T)/m;
+      for(let q=0;q<3;q++)P[i][q]+=F[i][q]*s}
+  }
+  return fit(P);
+}
+function groupKey(){return st.colour==='depth'?'community':st.colour}
+function clusterLayout(){
+  const key=groupKey(),gr={};N.forEach((n,i)=>(gr[n[key]]??=[]).push(i));
+  const ks=Object.keys(gr).sort((a,b)=>gr[b].length-gr[a].length),P=[];
+  ks.forEach((k,gi)=>{const c=fib(gi,ks.length),m=gr[k],rc=.09+.05*Math.sqrt(m.length);
+    m.forEach((i,j)=>{const d=fib(j,m.length),s=rc*Math.cbrt((j+.5)/m.length);P[i]=c.map((v,q)=>v*1.1+d[q]*s)})});
+  return fit(P);
+}
+function depthLayout(){
+  const lv={};N.forEach((n,i)=>(lv[n.depth]??=[]).push(i));
+  const mx=Math.max(1,...N.map(n=>n.depth)),P=[];
+  for(const d in lv){const m=lv[d].sort((a,b)=>N[a].community-N[b].community||a-b),r=.15+.12*Math.sqrt(m.length);
+    m.forEach((i,j)=>{const a=j/m.length*Math.PI*2+d*.7;P[i]=[Math.cos(a)*r,1.3-2.6*d/mx,Math.sin(a)*r]})}
+  return fit(P);
+}
+function setLayout(name){
+  st.layout=name;
+  const T=name==='web'?WEB:name==='clusters'?clusterLayout():depthLayout();
+  N.forEach((n,i)=>{n.from=[...n.p];n.to=T[i];n.delay=RM?0:(n.to[1]+1.2)*110});
+  lt0=performance.now();
+  if(st.sel)cam.gt=[...byId[st.sel].to];
+  pressed('layout',name);
+}
+function colourOf(n){return hex(st.colour==='depth'?DEP[Math.min(n.depth,10)]:PAL[n[st.colour]%PAL.length])}
+function setColour(c){
+  st.colour=c;N.forEach(n=>{n.cf=[...n.c];n.ct=colourOf(n)});ct0=performance.now();
+  st.group=null;if(!$('q').value)st.hits=null;
+  legend();pressed('colour',c);
+  if(st.layout==='clusters')setLayout('clusters');
+}
+function pressed(attr,v){document.querySelectorAll(`[data-${attr}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===v))}
+
+// ---------- frame
+function edgeWant(e){const m=st.edges;if(!st.ready)return 0;return m==='similar'?+(e.kind==='similar'):m==='tree'?+(e.kind==='parent'||e.kind==='answers'):m==='consensus'?+(e.kind==='consensus'||(e.consensus||0)>=.7):0}
+function circle(x,y,r){g.beginPath();g.arc(x,y,r,0,6.2832);g.fill()}
+let boxes=[];
+function label(n,txt,sub,al,force){
+  g.font='600 13px Inter,system-ui,sans-serif';
+  const right=n.sx<W*.62,x=n.sx+(right?n.r+8:-n.r-8),w=g.measureText(txt).width,bx=right?x:x-w,by=n.sy-10,bh=sub?32:18;
+  if(!force&&boxes.some(b=>bx<b[0]+b[2]&&bx+w>b[0]&&by<b[1]+b[3]&&by+bh>b[1]))return;
+  boxes.push([bx-4,by-2,w+8,bh+4]);
+  g.globalAlpha=al;
+  g.textAlign=right?'left':'right';g.lineJoin='round';g.lineWidth=4;g.strokeStyle='rgba(6,16,30,.85)';g.fillStyle='#fff';
+  g.strokeText(txt,x,n.sy+4);g.fillText(txt,x,n.sy+4);
+  if(sub){g.font='12px Inter,system-ui,sans-serif';g.fillStyle='#bcd6ee';g.strokeText(sub,x,n.sy+20);g.fillText(sub,x,n.sy+20)}
+}
+let lastT=0;
+function frame(now){
+  const dt=Math.min(.05,(now-(lastT||now))/1000);lastT=now;
+  const kc=clamp((now-ct0)/cdur);
+  for(const n of N){
+    const e=ease(clamp((now-lt0-n.delay)/ldur));
+    for(let q=0;q<3;q++){n.p[q]=n.from[q]+(n.to[q]-n.from[q])*e;n.c[q]=n.cf[q]+(n.ct[q]-n.cf[q])*kc}
+    let ga=1;if(st.hits)ga=st.hits.has(n.id)?1:.13;if(st.near&&!st.near.has(n.id))ga=Math.min(ga,.2);
+    const gs=n.id===st.sel?1.9:n.id===st.hover?1.55:(st.hits&&st.hits.has(n.id))?1.3:1;
+    n.a+=(ga-n.a)*sm(dt,7);n.s+=(gs-n.s)*sm(dt,10);
+  }
+  const idle=now-lastAct>2200;
+  cam.spin+=((st.play&&idle&&!drag?.14:0)-cam.spin)*sm(dt,1.4);
+  if(!drag){cam.yaw+=cam.vy*dt;cam.pitch=clamp(cam.pitch+cam.vp*dt,-1.35,1.35);const k=Math.exp(-dt*3.2);cam.vy*=k;cam.vp*=k;
+    if(cam.gp!==null){cam.pitch+=(cam.gp-cam.pitch)*sm(dt,4);if(Math.abs(cam.gp-cam.pitch)<.002)cam.gp=null}}
+  cam.yaw+=cam.spin*dt;
+  cam.dist+=(cam.gd-cam.dist)*sm(dt,4.5);
+  for(let q=0;q<3;q++)cam.t[q]+=(cam.gt[q]-cam.t[q])*sm(dt,3.8);
+  const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch),f=Math.min(W,H)*.92;
+  for(const n of N){
+    const x=n.p[0]-cam.t[0],y=n.p[1]-cam.t[1],z=n.p[2]-cam.t[2];
+    const x1=x*cy-z*sy,z1=x*sy+z*cy,y1=y*cp-z1*sp,z2=y*sp+z1*cp,dep=z2+cam.dist;
+    n.d=dep;n.vis=dep>.12;n.sx=W/2+x1*f/dep;n.sy=H/2-y1*f/dep;
+    n.r=Math.max(1.6,.03*f/dep*n.s*(1+Math.min(5,(n.leads||[]).length)*.07));
+    n.fog=clamp(1.2-(dep-cam.dist)*.42,.28,1);
+  }
+  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
+  g.lineCap='round';
+  const hotIds=new Set([st.sel,st.hover].filter(Boolean));
+  const hot=[];
+  for(const e of E){
+    const a=N[e.a],b=N[e.b],isHot=hotIds.has(a.id)||hotIds.has(b.id);
+    const want=isHot&&(e.kind==='similar'||e.kind==='parent'||e.kind==='answers')&&st.ready?1:edgeWant(e);
+    e.v+=(want-e.v)*sm(dt,5);
+    if(e.v<.01||!a.vis||!b.vis)continue;
+    if(isHot&&want)hot.push(e);
+    g.globalAlpha=e.v*Math.min(a.a,b.a)*Math.min(a.fog,b.fog)*(isHot?.95:.3);
+    g.strokeStyle=isHot?'#ffb27a':e.kind==='consensus'?'#c9a7ff':(e.kind==='parent'||e.kind==='answers')?'#8ff0d8':'#9cc9ee';
+    g.lineWidth=isHot?1.8:.8;
+    g.beginPath();g.moveTo(a.sx,a.sy);g.lineTo(b.sx,b.sy);g.stroke();
+  }
+  if(!RM)for(const e of hot){
+    let a=N[e.a],b=N[e.b];if(!hotIds.has(a.id))[a,b]=[b,a];
+    for(let k=0;k<2;k++){const t=((now/1600)+e.a*.137+k*.5)%1;
+      g.globalAlpha=Math.sin(t*Math.PI)*e.v;g.fillStyle='#ffd2ad';circle(a.sx+(b.sx-a.sx)*t,a.sy+(b.sy-a.sy)*t,2.2)}
+  }
+  const order=N.filter(n=>n.vis).sort((a,b)=>b.d-a.d);
+  for(const n of order){
+    const al=n.a*n.fog,rgb=`rgb(${n.c.map(Math.round).join(',')})`;
+    if(n.id===st.sel||n.id===st.hover||(st.hits&&st.hits.has(n.id))){
+      g.globalAlpha=al*(.22+(RM?0:.1*Math.sin(now/260)));g.fillStyle=rgb;circle(n.sx,n.sy,n.r*2.4)}
+    g.globalAlpha=al;g.fillStyle=rgb;circle(n.sx,n.sy,n.r);
+    g.globalAlpha=al*.5;g.fillStyle='#fff';circle(n.sx-n.r*.3,n.sy-n.r*.32,n.r*.36);
+  }
+  ripples=ripples.filter(r=>now-r.t0<1000);
+  for(const r of ripples){const n=byId[r.id],k=(now-r.t0)/1000;g.globalAlpha=(1-k)*.9;g.strokeStyle='#fff';g.lineWidth=2*(1-k)+.5;
+    g.beginPath();g.arc(n.sx,n.sy,n.r+ease(k)*52,0,6.2832);g.stroke()}
+  boxes=[];
+  if(st.hover){const n=byId[st.hover];if(n.vis)label(n,n.title,commName(n),1,true)}
+  const labs=new Set(st.sel?[st.sel]:[]);
+  if(st.hits)[...st.hits].slice(0,10).forEach(i=>labs.add(i));
+  if(st.near)st.near.forEach(i=>labs.add(i));
+  for(const id of labs){const n=byId[id];if(n&&n.vis&&id!==st.hover)label(n,n.title.length>36?n.title.slice(0,34)+'…':n.title,null,n.a*(id===st.sel?1:.85),id===st.sel)}
+  g.globalAlpha=1;
+  requestAnimationFrame(frame);
+}
+function commName(n){const c=G.communities.find(c=>c.id===n.community);return c?'community: '+c.terms.slice(0,3).join(', '):''}
+
+// ---------- interaction
+function hit(mx,my){let best=null;for(const n of N){if(!n.vis||n.a<.1)continue;const d=Math.hypot(n.sx-mx,n.sy-my);if(d<n.r+7&&(!best||n.d<best.d))best=n}return best}
+function act(){lastAct=performance.now();$('hint').classList.add('gone')}
+function neighbours(id){return E.filter(e=>e.kind==='similar'&&(N[e.a].id===id||N[e.b].id===id)).sort((a,b)=>b.weight-a.weight).slice(0,6).map(e=>N[e.a].id===id?N[e.b].id:N[e.a].id)}
+function select(id){
+  const n=byId[id];if(!n)return;act();
+  const kids=N.filter(x=>x.parent===id).map(x=>x.id),nb=neighbours(id);
+  st.sel=id;st.near=new Set([id,...nb,...kids,...(byId[n.parent]?[n.parent]:[])]);
+  ripples.push({id,t0:performance.now()});
+  cam.gt=[...n.to];cam.gd=Math.min(cam.gd,1.6);
+  const src=(n.sources||[]).map(s=>/^https?:\/\//.test(s)?`<li><a href="${esc(s)}">${esc(s.replace(/^https?:\/\//,''))}</a></li>`:`<li>${esc(s)}</li>`).join('');
+  const chip=ids=>ids.map(i=>byId[i]?`<button class="chip" data-go="${esc(i)}">${esc(byId[i].title)}</button>`:'').join('');
+  panel(`<h3>${esc(n.title)}</h3><div class="meta">${esc(n.id)} · ${esc(n.topic)} · depth ${esc(n.depth)} · community ${esc(n.community)} · e-means t${esc(n.emeans_topic)}</div>
+  <p>${esc(n.text)}</p>
+  ${n.from_lead&&n.from_lead!=='-'?`<p class="note">Answers the lead: ${esc(n.from_lead)}</p>`:''}
+  ${byId[n.parent]?`<h3>Parent</h3><div class="chips">${chip([n.parent])}</div>`:''}
+  ${kids.length?`<h3>Followed up by</h3><div class="chips">${chip(kids)}</div>`:''}
+  ${(n.leads||[]).length?`<h3>Leads it opened</h3><ul>${n.leads.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}
+  <h3>Most similar</h3><div class="chips">${chip(nb)}</div>
+  ${src?`<h3>Sources</h3><ul>${src}</ul>`:''}`);
+}
+function home(){
+  const reps=G.communities.map(c=>c.representatives[0]);
+  panel(`<h3>Pick a note</h3><p class="note">Click any node to fly to it and read it. Hover for its name, drag to spin, scroll or pinch to zoom. Keys: arrows rotate, + and − zoom, space pauses, R resets, Esc clears.</p><h3>Start with a community's centre</h3><div class="chips">${reps.map(r=>`<button class="chip" data-go="${esc(r)}">${esc(byId[r]?.title||r)}</button>`).join('')}</div>`);
+}
+function clearSel(){st.sel=null;st.near=null;cam.gt=[0,0,0];cam.gd=Math.max(cam.gd,2.7);home()}
+function reset(){clearSel();st.hits=null;st.group=null;$('q').value='';legend();cam.gd=2.7;cam.gp=-.25;act()}
+function panel(html){const p=$('panel');p.classList.remove('in');void p.offsetWidth;p.innerHTML=html;p.classList.add('in')}
+function tip(){const t=$('tip');t.textContent=st.hits?`${st.hits.size} highlighted`:`${N.length} notes · ${G.communities.length} communities`}
+
+const ptr=new Map();let moved=0,pinch0=1,gd0=3.3;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY,performance.now()]);act();
+  if(ptr.size===1){drag=true;moved=0;cam.vy=cam.vp=0;cam.gp=null}
+  else if(ptr.size===2){const[a,b]=[...ptr.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1])||1;gd0=cam.gd;moved=99}});
+cv.addEventListener('pointermove',e=>{
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  if(!ptr.has(e.pointerId)){if(e.pointerType==='mouse'){const n=hit(mx,my);st.hover=n?n.id:null;cv.style.cursor=n?'pointer':''}return}
+  const p=ptr.get(e.pointerId),now=performance.now(),dx=e.clientX-p[0],dy=e.clientY-p[1],dt=Math.max(.008,(now-p[2])/1000);
+  ptr.set(e.pointerId,[e.clientX,e.clientY,now]);act();
+  if(ptr.size>=2){const[a,b]=[...ptr.values()];cam.gd=clamp(gd0*pinch0/(Math.hypot(a[0]-b[0],a[1]-b[1])||1),.45,8);return}
+  moved+=Math.abs(dx)+Math.abs(dy);st.hover=null;
+  cam.yaw+=dx*.0065;cam.pitch=clamp(cam.pitch-dy*.0065,-1.35,1.35);cam.vy=dx*.0065/dt*.55;cam.vp=-dy*.0065/dt*.55;
+});
+const up=e=>{
+  const p=ptr.get(e.pointerId);if(!p)return;ptr.delete(e.pointerId);
+  if(performance.now()-p[2]>90){cam.vy=cam.vp=0}
+  if(ptr.size===0){drag=false;
+    if(moved<6&&e.type==='pointerup'){const r=cv.getBoundingClientRect(),n=hit(e.clientX-r.left,e.clientY-r.top);n?select(n.id):(st.sel&&clearSel())}}
+};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('pointerleave',()=>{st.hover=null});
+cv.addEventListener('wheel',e=>{e.preventDefault();act();cam.gd=clamp(cam.gd*Math.exp(e.deltaY*.0012),.45,8)},{passive:false});
+cv.addEventListener('dblclick',reset);
+cv.addEventListener('keydown',e=>{
+  const k=e.key;let used=true;
+  if(k==='ArrowLeft')cam.vy-=1.2;else if(k==='ArrowRight')cam.vy+=1.2;else if(k==='ArrowUp')cam.vp+=1;else if(k==='ArrowDown')cam.vp-=1;
+  else if(k==='+'||k==='=')cam.gd=clamp(cam.gd*.8,.45,8);else if(k==='-'||k==='_')cam.gd=clamp(cam.gd*1.25,.45,8);
+  else if(k===' ')togglePlay();else if(k==='r'||k==='R')reset();else if(k==='Escape')clearSel();else used=false;
+  if(used){e.preventDefault();act()}
+});
+function togglePlay(){st.play=!st.play;$('play').textContent=st.play?'Pause':'Spin';$('play').setAttribute('aria-pressed',st.play)}
+$('play').addEventListener('click',()=>{togglePlay();lastAct=-1e9});
+$('zin').addEventListener('click',()=>{act();cam.gd=clamp(cam.gd*.75,.45,8)});
+$('zout').addEventListener('click',()=>{act();cam.gd=clamp(cam.gd*1.33,.45,8)});
+$('reset').addEventListener('click',reset);
+document.querySelectorAll('[data-layout]').forEach(b=>b.addEventListener('click',()=>{act();setLayout(b.dataset.layout)}));
+document.querySelectorAll('[data-colour]').forEach(b=>b.addEventListener('click',()=>{act();setColour(b.dataset.colour)}));
+document.querySelectorAll('[data-edges]').forEach(b=>b.addEventListener('click',()=>{act();st.edges=b.dataset.edges;pressed('edges',st.edges)}));
+
+function search(){
+  const words=$('q').value.toLowerCase().split(/\W+/).filter(t=>t.length>2);
+  st.group=null;legend();
+  if(!words.length){st.hits=null;tip();if(!st.sel)home();return}
+  const sc=N.map(n=>{const t=(n.title+' '+n.tags.join(' ')).toLowerCase(),b=n.text.toLowerCase();return[n.id,words.reduce((a,w)=>a+(t.includes(w)?3:0)+(b.includes(w)?1:0),0)]}).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  st.hits=new Set(sc.map(x=>x[0]));tip();
+  panel(`<h3>${sc.length?sc.length+' matches':'No matches'}</h3><p class="note">${sc.length?'Press Enter to fly to the best one, or pick below.':'Try another word, like collision, palette or permissions.'}</p><div class="chips">${sc.map(([id])=>`<button class="chip" data-go="${esc(id)}">${esc(byId[id].title)}</button>`).join('')}</div>`);
+}
+let qt=0;$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(search,120)});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&st.hits&&st.hits.size){e.preventDefault();select([...st.hits][0])}});
+
+function legend(){
+  const m=st.colour;let items;
+  if(m==='community')items=G.communities.map(c=>[c.id,PAL[c.id%PAL.length],c.terms.slice(0,2).join(', ')]);
+  else if(m==='emeans_topic')items=G.emeans_topics.map(t=>[t.id,PAL[t.id%PAL.length],'t'+t.id+' '+t.terms.slice(0,2).join(', ')]);
+  else items=[...new Set(N.map(n=>n.depth))].sort((a,b)=>a-b).map(d=>[d,DEP[Math.min(d,10)],'depth '+d]);
+  $('legend').innerHTML=items.map(([v,c,l])=>`<button data-group="${esc(v)}" aria-pressed="${String(st.group)===String(v)}"><i style="background:${c};color:${c}"></i>${esc(l)}</button>`).join('');
+}
+$('legend').addEventListener('click',e=>{const b=e.target.closest('[data-group]');if(!b)return;act();
+  const v=b.dataset.group,key=st.colour;$('q').value='';
+  if(String(st.group)===v){st.group=null;st.hits=null}else{st.group=v;st.hits=new Set(N.filter(n=>String(n[key])===v).map(n=>n.id))}
+  legend();tip();
+});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;select(b.dataset.go);
+  if(!b.closest('#panel'))$('cv').scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})});
+
+// ---------- lower sections
+const rows=(el,data,max,fmt)=>{el.innerHTML=data.map((d,i)=>`<div class="row"><span>${esc(d.l)}</span><div class="bar"><i class="${d.hot?'hot':''}" style="width:${Math.max(2,d.v/max*100)}%;animation-delay:${i*.05}s"></i></div><span class="v">${esc(fmt(d.v))}</span></div>`).join('')};
+function render(){
+  const m=G.metrics,dmax=Math.max(...N.map(x=>x.depth));
+  $('figs').innerHTML=[[N.length,'research notes'],[G.communities.length,'communities'],[G.edges.length,'edges'],[dmax,'deepest research level'],[G.frontier.length,'open leads'],[pct(V.global_communities.recall),'community recall, up from '+pct(V.global_communities_unrefined.recall),1]].map(([b,s,h])=>`<div class="${h?'hot':''}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  $('comms').innerHTML=G.communities.map(c=>`<div class="card"><h3><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${PAL[c.id%PAL.length]};margin-right:8px"></i>${esc(c.terms.slice(0,3).join(', '))}</h3><p>${esc(c.size)} notes · ${esc(c.topics.slice(0,3).map(t=>t[0]).join(', '))}</p><div class="chips">${c.representatives.map(r=>`<button class="chip" data-go="${esc(r)}">${esc(byId[r]?.title||r)}</button>`).join('')}</div></div>`).join('');
+  $('kv').innerHTML=[['Topics chosen',G.emeans_topics.length],['Seed stability',m.seed_stability_ari],['Consensus edges',m.consensus_edges],['Agreement with e-means',m.ari_louvain_vs_emeans_before+' → '+m.ari_louvain_vs_emeans_after],['Communities',m.communities_before+' → '+m.communities_after]].map(([k,v])=>`<div><span>${esc(k)}</span><b class="big">${esc(v)}</b></div>`).join('');
+  const best=G.emeans_topics.length;
+  rows($('sweep'),G.k_sweep.map(r=>({l:'k = '+r.k,v:r.stability,hot:r.k===best})),1,v=>v.toFixed(2));
+  const tmax=Math.max(...G.emeans_topics.map(t=>t.removal_cost_per_note));
+  $('topics').innerHTML=G.emeans_topics.map((t,i)=>`<div class="row"><span>t${esc(t.id)} ${esc(t.terms.slice(0,2).join(', '))}${t.flags.map(f=>`<span class="flag">${esc(f.kind)}</span>`).join('')}</span><div class="bar"><i style="width:${t.removal_cost_per_note/tmax*100}%;animation-delay:${i*.05}s"></i></div><span class="v">${esc(t.size)} · ${esc(t.removal_cost_per_note.toFixed(2))}</span></div>`).join('');
+  $('bridges').innerHTML=G.bridges.map(b=>`<button class="chip" data-go="${esc(b.id)}">${esc(byId[b.id]?.title||b.id)} · t${esc(b.topics[0])}/t${esc(b.topics[1])}</button>`).join('');
+  const L={vector:'Vector only',graph_local:'Graph, local',emeans_routed:'e-means routed',global_communities_unrefined:'Communities, before',global_communities:'Communities, after'};
+  rows($('val'),Object.keys(L).filter(k=>V[k]).map(k=>({l:L[k],v:V[k].recall,hot:k==='global_communities'})),1,pct);
+  rows($('cov'),Object.keys(L).filter(k=>V[k]).map(k=>({l:L[k],v:V[k].topics_covered_on_broad,hot:k==='global_communities'})),5,v=>v.toFixed(1));
+  const dc={};N.forEach(x=>dc[x.depth]=(dc[x.depth]||0)+1);const dm=Math.max(...Object.values(dc));
+  rows($('depth'),Object.keys(dc).sort((a,b)=>a-b).map(d=>({l:'Depth '+d,v:dc[d],hot:+d>=7})),dm,v=>v);
+}
+addEventListener('claude:export',e=>{if(G)e.detail.setRows('#comms',N.map(n=>({Id:n.id,Title:n.title,Topic:n.topic,Depth:n.depth,Community:n.community,Text:n.text,Sources:(n.sources||[]).join('; ')})))});
+
+Promise.all([fetch('graph.json').then(r=>r.json()),fetch('validate.json').then(r=>r.json())]).then(([gj,vj])=>{
+  G=gj;V=vj;N=G.nodes;
+  N.forEach((n,i)=>{byId[n.id]=n;n.i=i});
+  E=G.edges.filter(e=>byId[e.source]&&byId[e.target]).map(e=>({...e,a:byId[e.source].i,b:byId[e.target].i,v:0}));
+  WEB=forceLayout();
+  const R=rng(3);
+  N.forEach((n,i)=>{n.p=[(R()-.5)*.05,(R()-.5)*.05,(R()-.5)*.05];n.from=[...n.p];n.to=WEB[i];
+    n.delay=RM?0:120+Math.hypot(...n.to)*520+R()*160;n.c=[255,255,255];n.cf=[255,255,255];n.ct=colourOf(n);n.a=0;n.s=1});
+  lt0=ct0=performance.now();cdur=RM?1:1600;
+  setTimeout(()=>{st.ready=true;cdur=RM?1:800},RM?0:900);
+  render();legend();home();tip();size();
+  requestAnimationFrame(frame);
+}).catch(()=>{$('figs').innerHTML='<div><b>!</b><span>Could not load the graph data</span></div>';$('tip').textContent='Could not load the graph data'});
+}
+</script>
+</body>
+</html>

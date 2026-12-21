@@ -1,0 +1,53 @@
+{
+ "n": 36,
+ "k": 5,
+ "vector": {
+  "hit_rate": 0.944,
+  "recall": 0.712,
+  "topics_covered_on_broad": 2.75,
+  "misses": [
+   "what matters most when making Roblox props fast and cheap",
+   "overview of the whole Blender to Roblox asset workflow"
+  ]
+ },
+ "graph_local": {
+  "hit_rate": 0.944,
+  "recall": 0.739,
+  "topics_covered_on_broad": 2.75,
+  "misses": [
+   "what matters most when making Roblox props fast and cheap",
+   "overview of the whole Blender to Roblox asset workflow"
+  ]
+ },
+ "emeans_routed": {
+  "hit_rate": 0.944,
+  "recall": 0.638,
+  "topics_covered_on_broad": 2.75,
+  "misses": [
+   "generated Blender script fails with removed attribute after upgrade",
+   "what matters most when making Roblox props fast and cheap"
+  ]
+ },
+ "global_communities_unrefined": {
+  "hit_rate": 0.889,
+  "recall": 0.389,
+  "topics_covered_on_broad": 3.25,
+  "misses": [
+   "how many bones can influence a vertex",
+   "how should an LLM agent verify generated 3D models",
+   "what matters most when making Roblox props fast and cheap",
+   "what is new in Roblox development tooling for AI agents"
+  ]
+ },
+ "global_communities": {
+  "hit_rate": 0.889,
+  "recall": 0.464,
+  "topics_covered_on_broad": 4.75,
+  "misses": [
+   "how many bones can influence a vertex",
+   "how should an LLM agent verify generated 3D models",
+   "what matters most when making Roblox props fast and cheap",
+   "overview of the whole Blender to Roblox asset workflow"
+  ]
+ }
+}

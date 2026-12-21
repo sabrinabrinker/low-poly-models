@@ -1,0 +1,11 @@
+{
+  "name": "lowpoly-local",
+  "owner": { "name": "Sabrina Brinker" },
+  "plugins": [
+    {
+      "name": "lowpoly-props",
+      "source": "./",
+      "description": "Low-poly Roblox props from Blender, built by Claude."
+    }
+  ]
+}

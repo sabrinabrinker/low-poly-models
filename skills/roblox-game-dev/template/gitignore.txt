@@ -1,0 +1,15 @@
+# Place files live on Roblox (Team Create), not in Git
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+# Generated
+sourcemap.json
+Packages/
+DevPackages/
+ServerPackages/
+.roblox/cache/
+# push.py state is per machine and per place
+.roblox/push-state.json
+.roblox/push-pending.json
+.roblox/push.luau
