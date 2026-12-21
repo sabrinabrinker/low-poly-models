@@ -32,6 +32,12 @@ If Blender isn't connected, the headless route works for recipes:
 
 ## 2. Build
 
+**The look comes from `REPO/references/STYLE.md`** (the user's chosen reference
+packs and the rules taken from them): big chunky shapes with toy proportions,
+one gradient palette per game, recolours and material tiers as recipe
+parameters, pivots where the game needs them. Read it before writing a new
+recipe or a new game palette.
+
 **A saved recipe** (cheapest; seeds give variations):
 
 ```python
@@ -60,6 +66,12 @@ Each acts on "the last piece" for: `jitter(amount, seed)`, `bevel(width)`,
 `detail` 0–1, jitter instead of more geometry, overlap pieces rather than
 joining them.
 
+Style comes from the game's `"style"` in game.json: `gradient` (0 flat, 0.15–0.3
+light top to dark bottom per piece; `gradient_span: "prop"` shades the whole
+prop as one), `outline` (studs; a built-in black cartoon outline that doubles
+triangles) and `outline_color`. Held or wall props call `p.pivot((x, y, z))`
+at the grip or bracket; the export sidecar carries it as `pivot_offset_studs`.
+
 `finish()` returns `{"ok", "tris", "budget", "size_class", "size_studs", "problems"}`.
 Fix every problem and rebuild until `ok` is true. Budgets are per size class
 in `games/<game>/game.json`.
@@ -67,7 +79,10 @@ in `games/<game>/game.json`.
 **When a new prop turns out well, save it as a recipe**: write
 `REPO/recipes/<snake_name>.py` with `def build(lp, p, seed, **params)` that
 adds the pieces (see `recipes/pine_tree.py`), exposing sizes and colors as
-parameters and using `random.Random(seed)` for variation.
+parameters and using `random.Random(seed)` for variation. If you are working
+in this repository, catalog it too: an artifact note in `knowledge/corpus/`
+(`kind: artifact`, `path`, `based_on`, one lead), then `kg.py screen` and
+`catalog.py stamp` (`knowledge/MODEL.md` 5.6; a Stop hook reminds you).
 
 ## 3. Preview (once per prop)
 
@@ -122,7 +137,8 @@ lp.config.save_game(cfg)
    insert result (`insertedInstances[1].fullPath`), the sidecar JSON and
    game.json (`paletteTextureId = "rbxassetid://<palette id>"`), and run it
    with `execute_luau` (`datamodel_type "Edit"`). It applies the palette
-   texture, anchors, sets cheap collision, fixes scale, files the master in
+   texture, anchors, sets cheap collision, fixes scale, sets the pivot
+   (`pivotOffset` from the sidecar's `pivot_offset_studs`), files the master in
    `ServerStorage.LowPolyProps.<game>` and places one copy in front of the
    camera.
 3. Check its report, then take one `screen_capture` aimed at `placedAt`.

@@ -46,7 +46,9 @@ def main() -> int:
         f"Next: {milestone}. Use the roblox-game-dev skill for the work and roblox-verify to prove it. "
         f"Static checks: {check} {brief.parent}. Offline tests: lune run tests/run.luau. "
         f"Latest audit record: {last_audit}. A hook checks every Luau edit and another asks the user before "
-        f"permanent Roblox actions; do not work around either."
+        f"permanent Roblox actions; do not work around either. Log anything learned by experiment (Studio "
+        f"behaving differently from the docs, a tool quirk) in {brief.parent / '.roblox' / 'discoveries.md'} "
+        f"with the Studio version and date, so it can be cataloged in the toolkit's knowledge graph."
     )
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": context}}))
     return 0

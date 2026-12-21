@@ -2,38 +2,42 @@
  "n": 36,
  "k": 5,
  "vector": {
-  "hit_rate": 0.944,
-  "recall": 0.712,
-  "topics_covered_on_broad": 2.75,
+  "hit_rate": 0.917,
+  "recall": 0.723,
+  "topics_covered_on_broad": 3.0,
   "misses": [
-   "what matters most when making Roblox props fast and cheap",
-   "overview of the whole Blender to Roblox asset workflow"
+   "how many triangles can one MeshPart have",
+   "how should an LLM agent verify generated 3D models",
+   "what matters most when making Roblox props fast and cheap"
   ]
  },
  "graph_local": {
-  "hit_rate": 0.944,
-  "recall": 0.739,
-  "topics_covered_on_broad": 2.75,
+  "hit_rate": 0.972,
+  "recall": 0.753,
+  "topics_covered_on_broad": 3.5,
   "misses": [
-   "what matters most when making Roblox props fast and cheap",
-   "overview of the whole Blender to Roblox asset workflow"
+   "what matters most when making Roblox props fast and cheap"
   ]
  },
  "emeans_routed": {
-  "hit_rate": 0.944,
-  "recall": 0.638,
-  "topics_covered_on_broad": 2.75,
+  "hit_rate": 0.889,
+  "recall": 0.635,
+  "topics_covered_on_broad": 3.0,
   "misses": [
+   "how many triangles can one MeshPart have",
    "generated Blender script fails with removed attribute after upgrade",
+   "how should an LLM agent verify generated 3D models",
    "what matters most when making Roblox props fast and cheap"
   ]
  },
  "global_communities_unrefined": {
-  "hit_rate": 0.889,
-  "recall": 0.389,
-  "topics_covered_on_broad": 3.25,
+  "hit_rate": 0.833,
+  "recall": 0.352,
+  "topics_covered_on_broad": 3.0,
   "misses": [
+   "how many triangles can one MeshPart have",
    "how many bones can influence a vertex",
+   "run Blender without a window to build many props",
    "how should an LLM agent verify generated 3D models",
    "what matters most when making Roblox props fast and cheap",
    "what is new in Roblox development tooling for AI agents"
@@ -41,13 +45,13 @@
  },
  "global_communities": {
   "hit_rate": 0.889,
-  "recall": 0.464,
+  "recall": 0.441,
   "topics_covered_on_broad": 4.75,
   "misses": [
    "how many bones can influence a vertex",
+   "run Blender without a window to build many props",
    "how should an LLM agent verify generated 3D models",
-   "what matters most when making Roblox props fast and cheap",
-   "overview of the whole Blender to Roblox asset workflow"
+   "what matters most when making Roblox props fast and cheap"
   ]
  }
 }

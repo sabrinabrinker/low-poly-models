@@ -163,6 +163,7 @@ Run continuously from Phase 2, and in depth before launch.
 - Animations through Animation Graphs, driven by parameters [rbx.animgraph].
 - Joints handled the AnimationConstraint way before the 18 February 2027 avatar switch [rbx.joints].
 - Audio through the new Audio API [rbx.bp].
+- UI and effects to the house style in `references/STYLE.md`: native Frames with UICorner, UIStroke and UIGradient, one menu manager with gamepad selection, shine by tweening a gradient's Offset, chat highlights through TextChannel:DisplaySystemMessage on each client; effects client-only with a play call that returns a stop function, Beams for shape and a lite mode for phones [ref.ui] [ref.ui.shine] [ref.ui.gamepad] [ref.ui.chat] [ref.fx] [ref.fx.beams].
 
 **Exit gate:** performance budgets still met.
 
@@ -319,6 +320,13 @@ This graph is a dated snapshot.
 - Rebuild it after adding notes and re-run `kg.py validate` to catch retrieval regressions [llm.eval].
 - Run `kg.py refine` to find redundant topics to merge and thin or long-axis topics that need research [llm.emeans] [llm.emeans-kg] [llm.communities].
 - Search locally with `kg.py query`; use `-g` for broad questions that need one note per community [llm.coverage].
+
+**Cataloging.** Every discovery, invention, script, skill and protocol goes into the graph, then gets screened for leads [art.catalog] [lead.provenance] [lead.memory-staleness]:
+1. Anything built in the repository gets a `kind: artifact` note: `path` (the files), `based_on` (the research it applies), and one lead, the most useful open question it raises.
+2. Anything learned by experiment gets a `kind: discovery` note whose source says how it was observed (tool, Studio or Blender version, date). Game sessions log these in the game's `.roblox/discoveries.md` for later cataloging here.
+3. `kg.py screen --kind artifact --kind discovery` matches each lead against the graph. Read the best match: add `answers:` to a note that really answers it, research the rest (each answer becomes a note with `from_lead` and its own leads), or leave it open as an experiment.
+4. `kg.py check`, `build`, `validate`, then `knowledge/catalog.py stamp`. File hashes in the stamp mark artifact notes stale when their files change, and `based_on` edges show which artifacts to re-check when research changes.
+5. A Stop hook (`hooks/catalog_check.py`) runs `catalog.py scan` in this repository and blocks the stop once while anything is uncataloged.
 
 ## 6. Open questions to test before relying on them
 

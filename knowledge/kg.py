@@ -14,6 +14,8 @@ Commands
   stats              counts, depth histogram, communities
   refine             e-means topic report: merge and split candidates, thin topics, bridges
   frontier           research leads no note answers yet
+  screen             for each open lead, the existing notes that may already answer it
+                     (decide, then add the lead to that note's `answers:` or research it)
   check              structural problems in the notes (parents, depths, leads)
   validate           hit rate and recall per retrieval mode on knowledge/eval/queries.json
 
@@ -69,7 +71,8 @@ it's its' instead rather much many every only also than thus e.g eg i.e ie etc v
 """.split())
 
 HEADER = re.compile(r"^## (?P<id>[\w.\-]+) \| (?P<title>.+)$")
-FIELD = re.compile(r"^(topic|depth|parent|from_lead|sources|tags|leads):\s*(.*)$")
+FIELD = re.compile(r"^(topic|depth|parent|from_lead|sources|tags|leads|kind|path|based_on|answers):\s*(.*)$")
+KINDS = ("research", "artifact", "discovery")
 
 
 # ----------------------------------------------------------------------------- parsing
@@ -87,7 +90,8 @@ def parse_corpus(corpus: Path = CORPUS) -> list[dict]:
                     notes.append(cur)
                 cur = {"id": m["id"], "title": m["title"].strip(), "file": path.name,
                        "topic": "", "depth": 0, "parent": None, "from_lead": "",
-                       "sources": [], "tags": [], "leads": []}
+                       "sources": [], "tags": [], "leads": [],
+                       "kind": "research", "path": [], "based_on": [], "answers": []}
                 body = []
                 continue
             if cur is None:
@@ -103,8 +107,12 @@ def parse_corpus(corpus: Path = CORPUS) -> list[dict]:
                     cur["sources"] = [s.strip() for s in val.split(" ; ") if s.strip()]
                 elif key == "tags":
                     cur["tags"] = [t.strip() for t in val.split(",") if t.strip()]
-                elif key == "leads":
-                    cur["leads"] = [l.strip() for l in val.split(";;") if l.strip()]
+                elif key in ("leads", "answers"):
+                    cur[key] = [l.strip() for l in val.split(";;") if l.strip()]
+                elif key == "path":
+                    cur["path"] = [s.strip() for s in val.split(" ; ") if s.strip()]
+                elif key == "based_on":
+                    cur["based_on"] = [s.strip() for s in val.split(",") if s.strip()]
                 else:
                     cur[key] = val
                 continue
@@ -202,9 +210,13 @@ def lead_edges(notes: list[dict]) -> list[tuple[int, int, str]]:
     for j, n in enumerate(notes):
         if n["parent"] in idx:
             out.add((idx[n["parent"]], j, "parent"))
-        for i in by_lead.get(norm_lead(n["from_lead"]), []):
-            if i != j and (i, j, "parent") not in out:
-                out.add((i, j, "answers"))
+        for lead in [n["from_lead"], *n["answers"]]:
+            for i in by_lead.get(norm_lead(lead), []):
+                if i != j and (i, j, "parent") not in out:
+                    out.add((i, j, "answers"))
+        for src in n["based_on"]:  # research note -> the artifact or discovery built on it
+            if src in idx and idx[src] != j:
+                out.add((idx[src], j, "implements"))
     return sorted(out)
 
 
@@ -462,7 +474,8 @@ def build() -> dict:
         "metrics": ref["metrics"],
         "k_sweep": ref["sweep"],
         "nodes": [{**{k: n[k] for k in ("id", "title", "topic", "depth", "parent", "from_lead",
-                                         "sources", "tags", "leads", "text", "file")},
+                                         "sources", "tags", "leads", "text", "file", "kind", "path",
+                                         "based_on", "answers")},
                    "community": P.comms[i], "emeans_topic": P.topics[i],
                    "x": round(float(pos[i, 0]), 4), "y": round(float(pos[i, 1]), 4)}
                   for i, n in enumerate(notes)],
@@ -549,14 +562,35 @@ def mmr(pool: dict[int, float], V: np.ndarray, k: int, lam: float) -> list[tuple
 
 def frontier(notes: list[dict]) -> list[dict]:
     answered = {norm_lead(n["from_lead"]) for n in notes if n["from_lead"]}
+    answered |= {norm_lead(l) for n in notes for l in n["answers"]}
     out, seen = [], set()
     for n in notes:
         for l in n["leads"]:
             key = norm_lead(l)
             if key not in answered and key not in seen:
                 seen.add(key)
-                out.append({"lead": l, "from": n["id"], "depth": n["depth"] + 1, "topic": n["topic"]})
+                out.append({"lead": l, "from": n["id"], "depth": n["depth"] + 1, "topic": n["topic"],
+                            "kind": n["kind"]})
     return sorted(out, key=lambda x: (x["depth"], x["from"]))
+
+
+def screen(idx: "Index", kinds: tuple[str, ...] | None, k: int = 3) -> list[dict]:
+    """Decompose open leads against the graph: likely answers already in the notes.
+    A score above ~0.6 is often a real answer, below ~0.4 the lead is new ground; read the
+    candidate before linking it, since similar words are not the same as an answer."""
+    out = []
+    for lead in frontier(idx.notes):
+        if kinds and lead["kind"] not in kinds:
+            continue
+        # Artifacts describe what we built; they don't answer research questions, so
+        # only research and discovery notes count as candidate answers.
+        hits = [(i, s) for i, s in idx.vector(lead["lead"], len(idx.notes))
+                if idx.notes[i]["id"] != lead["from"] and idx.notes[i]["kind"] != "artifact"][:k]
+        best = hits[0][1] if hits else 0.0
+        out.append({**lead, "verdict": "likely covered" if best >= 0.6 else "partly" if best >= 0.4 else "new",
+                    "candidates": [{"id": idx.notes[i]["id"], "title": idx.notes[i]["title"],
+                                    "score": round(s, 3)} for i, s in hits]})
+    return out
 
 
 def check(notes: list[dict]) -> list[str]:
@@ -580,6 +614,20 @@ def check(notes: list[dict]) -> list[str]:
             problems.append(f"{n['id']}: no sources")
         if len(n["text"]) < 120:
             problems.append(f"{n['id']}: very short text")
+        if n["kind"] not in KINDS:
+            problems.append(f"{n['id']}: unknown kind {n['kind']}")
+        if n["kind"] == "artifact":
+            if not n["path"]:
+                problems.append(f"{n['id']}: artifact without path")
+            for p in n["path"]:
+                if not (ROOT.parent / p).exists():
+                    problems.append(f"{n['id']}: path {p} does not exist")
+        for b in n["based_on"]:
+            if b not in by_id:
+                problems.append(f"{n['id']}: based_on {b} missing")
+        for l in n["answers"]:
+            if norm_lead(l) not in all_leads:
+                problems.append(f"{n['id']}: answers a lead no note lists: {l}")
     return problems
 
 
@@ -659,6 +707,9 @@ def main() -> None:
     f = sub.add_parser("frontier")
     f.add_argument("--json", action="store_true")
     sub.add_parser("check")
+    sc = sub.add_parser("screen", help="match open leads against existing notes")
+    sc.add_argument("--kind", action="append", choices=KINDS, help="only leads from notes of this kind")
+    sc.add_argument("--json", action="store_true")
     r = sub.add_parser("refine", help="e-means topic report: merges, splits, thin topics, bridges")
     r.add_argument("--k", type=int, help="diagnose at this topic count instead of the built one")
     v = sub.add_parser("validate")
@@ -703,6 +754,15 @@ def main() -> None:
                           "bridges": ref["bridges"]})
         else:
             print_refine(json.loads(GRAPH.read_text()) if GRAPH.exists() else build())
+    elif a.cmd == "screen":
+        res = screen(Index(), tuple(a.kind) if a.kind else None)
+        if a.json:
+            print(json.dumps(res, indent=1))
+        else:
+            for r in res:
+                c = r["candidates"][0] if r["candidates"] else {"id": "-", "score": 0}
+                print(f"{r['verdict']:<15} d{r['depth']} {r['from']:<22} {r['lead']}\n"
+                      f"{'':16}best: {c['id']} ({c['score']})")
     elif a.cmd == "check":
         probs = check(parse_corpus())
         print("\n".join(probs) if probs else "no problems")

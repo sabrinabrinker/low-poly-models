@@ -62,9 +62,20 @@ def export(obj_or_name, force=False):
         "size_class": report["size_class"],
         # Blender (x, y, z) studs -> Roblox (X, Y up, Z)
         "expected_size_studs": {"x": report["size_studs"][0], "y": report["size_studs"][2], "z": report["size_studs"][1]},
+        # Pivot as an offset from the MeshPart's bounding-box center, Roblox axes
+        # (Blender x, z, -y). None: Studio's default center pivot.
+        "pivot_offset_studs": _roblox_offset(obj.get("lp_pivot")),
+        "outline_studs": obj.get("lp_outline", 0),
         "recipe": obj.get("lp_recipe"),
         "seed": obj.get("lp_seed"),
     }
     with open(path[:-4] + ".json", "w", encoding="utf-8") as f:
         json.dump(sidecar, f, indent=2)
     return {"exported": True, "path": path, **report}
+
+
+def _roblox_offset(p):
+    if p is None:
+        return None
+    x, y, z = (float(c) for c in p)
+    return {"x": round(x, 3), "y": round(z, 3), "z": round(-y, 3)}

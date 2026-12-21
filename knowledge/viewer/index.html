@@ -102,7 +102,7 @@ code{overflow-wrap:anywhere;font-size:14px}
 <div class="tools">
 <input id="q" type="search" placeholder="Search notes: vertex colours, collision, Rojo…" aria-label="Search notes">
 <div class="seg" role="group" aria-label="Shape"><span>Shape</span><button id="l-web" data-layout="web" aria-pressed="true">Web</button><button id="l-clusters" data-layout="clusters" aria-pressed="false">Clusters</button><button id="l-depth" data-layout="depth" aria-pressed="false">Depth</button></div>
-<div class="seg" role="group" aria-label="Colour"><span>Colour</span><button id="c-community" data-colour="community" aria-pressed="true">Community</button><button id="c-emeans" data-colour="emeans_topic" aria-pressed="false">e-means</button><button id="c-depth" data-colour="depth" aria-pressed="false">Depth</button></div>
+<div class="seg" role="group" aria-label="Colour"><span>Colour</span><button id="c-community" data-colour="community" aria-pressed="true">Community</button><button id="c-emeans" data-colour="emeans_topic" aria-pressed="false">e-means</button><button id="c-depth" data-colour="depth" aria-pressed="false">Depth</button><button id="c-kind" data-colour="kind" aria-pressed="false">Kind</button></div>
 <div class="seg" role="group" aria-label="Links"><span>Links</span><button id="e-similar" data-edges="similar" aria-pressed="true">Similar</button><button id="e-tree" data-edges="tree" aria-pressed="false">Research</button><button id="e-consensus" data-edges="consensus" aria-pressed="false">Consensus</button><button id="e-none" data-edges="none" aria-pressed="false">Off</button></div>
 </div>
 <div class="stage">
@@ -150,7 +150,7 @@ code{overflow-wrap:anywhere;font-size:14px}
 <li>Consensus edges helped community-level retrieval but slightly lowered local recall, so local search keeps the original graph.</li>
 <li>Modularity on the original graph fell from about 0.60 to 0.55 after refinement: communities now follow the e-means topics (agreement 0.31 to 0.90) rather than the raw similarity edges.</li>
 <li>blender.org pages refused automated fetches, so Blender MCP notes come from the installed add-on and extension files.</li>
-<li>The deepest research chain reached depth 9 of the allowed 10; every recorded lead is answered by a note.</li>
+<li>The deepest research chain reached depth 9 of the allowed 10. Everything built in the repository (scripts, skills, hooks, recipes, the style guide) and every discovery is a note too, colour them with Kind; their leads are screened against the graph, and the ones still open are listed as open leads.</li>
 </ul>
 <p class="note">Rebuild with <code>python3 knowledge/kg.py build</code> using Blender's bundled Python; query with <code>kg.py query</code>, <code>-g</code> or <code>-r</code>.</p>
 </div></section>
@@ -227,7 +227,8 @@ function setLayout(name){
   if(st.sel)cam.gt=[...byId[st.sel].to];
   pressed('layout',name);
 }
-function colourOf(n){return hex(st.colour==='depth'?DEP[Math.min(n.depth,10)]:PAL[n[st.colour]%PAL.length])}
+const KINDC={research:'#7fb4ff',artifact:'#ffd479',discovery:'#ff8fb1'};
+function colourOf(n){return hex(st.colour==='depth'?DEP[Math.min(n.depth,10)]:st.colour==='kind'?(KINDC[n.kind]||KINDC.research):PAL[n[st.colour]%PAL.length])}
 function setColour(c){
   st.colour=c;N.forEach(n=>{n.cf=[...n.c];n.ct=colourOf(n)});ct0=performance.now();
   st.group=null;if(!$('q').value)st.hits=null;
@@ -237,7 +238,7 @@ function setColour(c){
 function pressed(attr,v){document.querySelectorAll(`[data-${attr}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===v))}
 
 // ---------- frame
-function edgeWant(e){const m=st.edges;if(!st.ready)return 0;return m==='similar'?+(e.kind==='similar'):m==='tree'?+(e.kind==='parent'||e.kind==='answers'):m==='consensus'?+(e.kind==='consensus'||(e.consensus||0)>=.7):0}
+function edgeWant(e){const m=st.edges;if(!st.ready)return 0;return m==='similar'?+(e.kind==='similar'):m==='tree'?+(e.kind==='parent'||e.kind==='answers'||e.kind==='implements'):m==='consensus'?+(e.kind==='consensus'||(e.consensus||0)>=.7):0}
 function circle(x,y,r){g.beginPath();g.arc(x,y,r,0,6.2832);g.fill()}
 let boxes=[];
 function label(n,txt,sub,al,force){
@@ -282,12 +283,12 @@ function frame(now){
   const hot=[];
   for(const e of E){
     const a=N[e.a],b=N[e.b],isHot=hotIds.has(a.id)||hotIds.has(b.id);
-    const want=isHot&&(e.kind==='similar'||e.kind==='parent'||e.kind==='answers')&&st.ready?1:edgeWant(e);
+    const want=isHot&&(e.kind==='similar'||e.kind==='parent'||e.kind==='answers'||e.kind==='implements')&&st.ready?1:edgeWant(e);
     e.v+=(want-e.v)*sm(dt,5);
     if(e.v<.01||!a.vis||!b.vis)continue;
     if(isHot&&want)hot.push(e);
     g.globalAlpha=e.v*Math.min(a.a,b.a)*Math.min(a.fog,b.fog)*(isHot?.95:.3);
-    g.strokeStyle=isHot?'#ffb27a':e.kind==='consensus'?'#c9a7ff':(e.kind==='parent'||e.kind==='answers')?'#8ff0d8':'#9cc9ee';
+    g.strokeStyle=isHot?'#ffb27a':e.kind==='consensus'?'#c9a7ff':e.kind==='implements'?'#ffd479':(e.kind==='parent'||e.kind==='answers')?'#8ff0d8':'#9cc9ee';
     g.lineWidth=isHot?1.8:.8;
     g.beginPath();g.moveTo(a.sx,a.sy);g.lineTo(b.sx,b.sy);g.stroke();
   }
@@ -330,8 +331,10 @@ function select(id){
   cam.gt=[...n.to];cam.gd=Math.min(cam.gd,1.6);
   const src=(n.sources||[]).map(s=>/^https?:\/\//.test(s)?`<li><a href="${esc(s)}">${esc(s.replace(/^https?:\/\//,''))}</a></li>`:`<li>${esc(s)}</li>`).join('');
   const chip=ids=>ids.map(i=>byId[i]?`<button class="chip" data-go="${esc(i)}">${esc(byId[i].title)}</button>`:'').join('');
-  panel(`<h3>${esc(n.title)}</h3><div class="meta">${esc(n.id)} · ${esc(n.topic)} · depth ${esc(n.depth)} · community ${esc(n.community)} · e-means t${esc(n.emeans_topic)}</div>
+  panel(`<h3>${esc(n.title)}</h3><div class="meta">${esc(n.id)} · ${esc(n.kind||'research')} · ${esc(n.topic)} · depth ${esc(n.depth)} · community ${esc(n.community)} · e-means t${esc(n.emeans_topic)}</div>
   <p>${esc(n.text)}</p>
+  ${(n.path||[]).length?`<p class="note">Files: ${n.path.map(esc).join(', ')}</p>`:''}
+  ${(n.based_on||[]).length?`<h3>Built on</h3><div class="chips">${chip(n.based_on)}</div>`:''}
   ${n.from_lead&&n.from_lead!=='-'?`<p class="note">Answers the lead: ${esc(n.from_lead)}</p>`:''}
   ${byId[n.parent]?`<h3>Parent</h3><div class="chips">${chip([n.parent])}</div>`:''}
   ${kids.length?`<h3>Followed up by</h3><div class="chips">${chip(kids)}</div>`:''}
@@ -402,6 +405,7 @@ function legend(){
   const m=st.colour;let items;
   if(m==='community')items=G.communities.map(c=>[c.id,PAL[c.id%PAL.length],c.terms.slice(0,2).join(', ')]);
   else if(m==='emeans_topic')items=G.emeans_topics.map(t=>[t.id,PAL[t.id%PAL.length],'t'+t.id+' '+t.terms.slice(0,2).join(', ')]);
+  else if(m==='kind')items=Object.keys(KINDC).filter(k=>N.some(n=>(n.kind||'research')===k)).map(k=>[k,KINDC[k],k+' ('+N.filter(n=>(n.kind||'research')===k).length+')']);
   else items=[...new Set(N.map(n=>n.depth))].sort((a,b)=>a-b).map(d=>[d,DEP[Math.min(d,10)],'depth '+d]);
   $('legend').innerHTML=items.map(([v,c,l])=>`<button data-group="${esc(v)}" aria-pressed="${String(st.group)===String(v)}"><i style="background:${c};color:${c}"></i>${esc(l)}</button>`).join('');
 }
@@ -417,7 +421,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!
 const rows=(el,data,max,fmt)=>{el.innerHTML=data.map((d,i)=>`<div class="row"><span>${esc(d.l)}</span><div class="bar"><i class="${d.hot?'hot':''}" style="width:${Math.max(2,d.v/max*100)}%;animation-delay:${i*.05}s"></i></div><span class="v">${esc(fmt(d.v))}</span></div>`).join('')};
 function render(){
   const m=G.metrics,dmax=Math.max(...N.map(x=>x.depth));
-  $('figs').innerHTML=[[N.length,'research notes'],[G.communities.length,'communities'],[G.edges.length,'edges'],[dmax,'deepest research level'],[G.frontier.length,'open leads'],[pct(V.global_communities.recall),'community recall, up from '+pct(V.global_communities_unrefined.recall),1]].map(([b,s,h])=>`<div class="${h?'hot':''}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  $('figs').innerHTML=[[N.length,'notes'],[G.communities.length,'communities'],[G.edges.length,'edges'],[dmax,'deepest research level'],[G.frontier.length,'open leads'],[pct(V.global_communities.recall),'community recall, up from '+pct(V.global_communities_unrefined.recall),1]].map(([b,s,h])=>`<div class="${h?'hot':''}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
   $('comms').innerHTML=G.communities.map(c=>`<div class="card"><h3><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${PAL[c.id%PAL.length]};margin-right:8px"></i>${esc(c.terms.slice(0,3).join(', '))}</h3><p>${esc(c.size)} notes · ${esc(c.topics.slice(0,3).map(t=>t[0]).join(', '))}</p><div class="chips">${c.representatives.map(r=>`<button class="chip" data-go="${esc(r)}">${esc(byId[r]?.title||r)}</button>`).join('')}</div></div>`).join('');
   $('kv').innerHTML=[['Topics chosen',G.emeans_topics.length],['Seed stability',m.seed_stability_ari],['Consensus edges',m.consensus_edges],['Agreement with e-means',m.ari_louvain_vs_emeans_before+' → '+m.ari_louvain_vs_emeans_after],['Communities',m.communities_before+' → '+m.communities_after]].map(([k,v])=>`<div><span>${esc(k)}</span><b class="big">${esc(v)}</b></div>`).join('');
   const best=G.emeans_topics.length;

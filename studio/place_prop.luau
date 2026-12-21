@@ -24,6 +24,7 @@ local CONFIG = {
 	seed = 0,
 	tris = 0,
 	yawCorrection = 0, -- degrees around Y if the importer turns props; measured once, see SKILL.md
+	pivotOffset = nil :: { x: number, y: number, z: number }?, -- sidecar pivot_offset_studs (a grip, hinge or wall bracket); nil = bottom center
 	placeCopy = true,
 }
 
@@ -123,9 +124,17 @@ if math.abs(factor - 1) > 0.02 then
 	lo, hi = worldBounds()
 end
 
--- Pivot at bottom center, unrotated.
+-- Pivot at bottom center, unrotated, or at the authored grip/hinge/bracket.
 local center = (lo + hi) / 2
-model.WorldPivot = CFrame.new(center.X, lo.Y, center.Z)
+local pivotOffset = CONFIG.pivotOffset
+if pivotOffset then
+	local o = CFrame.Angles(0, math.rad(CONFIG.yawCorrection), 0)
+		* Vector3.new(pivotOffset.x, pivotOffset.y, pivotOffset.z)
+	model.WorldPivot = CFrame.new(center + o)
+else
+	model.WorldPivot = CFrame.new(center.X, lo.Y, center.Z)
+end
+local pivotAboveBottom = model.WorldPivot.Position.Y - lo.Y
 local biggest = parts[1]
 for _, p in parts do
 	if p.Size.Magnitude > biggest.Size.Magnitude then
@@ -168,7 +177,7 @@ if CONFIG.placeCopy then
 	params.FilterDescendantsInstances = { model, copy }
 	local hit = workspace:Raycast(target + Vector3.new(0, 500, 0), Vector3.new(0, -1000, 0), params)
 	local groundY = if hit then hit.Position.Y else 0
-	copy:PivotTo(CFrame.new(target.X, groundY, target.Z))
+	copy:PivotTo(CFrame.new(target.X, groundY + pivotAboveBottom, target.Z))
 	copy.Parent = workspace
 	placedAt = copy:GetPivot().Position
 end
@@ -180,7 +189,11 @@ ChangeHistoryService:SetWaypoint("Insert low-poly prop " .. CONFIG.name)
 return {
 	name = CONFIG.name,
 	parts = #parts,
-	sizeStuds = { x = math.round((hi - lo).X * 100) / 100, y = math.round((hi - lo).Y * 100) / 100, z = math.round((hi - lo).Z * 100) / 100 },
+	sizeStuds = {
+		x = math.round((hi - lo).X * 100) / 100,
+		y = math.round((hi - lo).Y * 100) / 100,
+		z = math.round((hi - lo).Z * 100) / 100,
+	},
 	scaleFactorApplied = if math.abs(factor - 1) > 0.02 then factor else 1,
 	master = model:GetFullName(),
 	replacedOldMaster = replaced,

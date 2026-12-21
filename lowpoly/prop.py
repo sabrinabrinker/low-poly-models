@@ -8,6 +8,15 @@ Units are studs (1 Blender unit = 1 stud). Z is up, and the front of a prop
 faces -Y (Blender's front view). Positions given as `at` are the BASE center
 of boxes, cylinders and cones, and the CENTER of spheres.
 
+Style (games/<game>/game.json "style", see references/STYLE.md):
+  gradient  0..0.4  swatches shade light (top) to dark (bottom); each face's
+                    shade follows its height within its piece (or the whole
+                    prop with gradient_span "prop")
+  outline   studs   a black cartoon outline built into the mesh (inverted
+                    hull); doubles the triangle count, so budget for it
+Held and wall-mounted props set where Studio should put their pivot with
+p.pivot(at) (a grip, a hinge, a wall bracket); geometry still sits on z=0.
+
     import lowpoly as lp
     p = lp.Prop("PineTree")
     p.cylinder(r=0.5, h=4, sides=6, color="bark")
@@ -29,6 +38,7 @@ from .palette import Palette
 COLLECTION = "LowPoly"
 MATERIAL = "LP_Palette"
 COLOR_LAYER = "lp_color"
+PIECE_LAYER = "lp_piece"
 
 
 def _matrix(at=(0, 0, 0), rot=(0, 0, 0), scale=(1, 1, 1)):
@@ -43,16 +53,22 @@ class Prop:
         self.palette = Palette(game)
         self.bm = bmesh.new()
         self.color_layer = self.bm.faces.layers.int.new(COLOR_LAYER)
+        self.piece_layer = self.bm.faces.layers.int.new(PIECE_LAYER)
+        self.pieces = 0
         self.last = []  # faces of the most recent piece
         self.meta = {}
+        self._pivot = None
+        self.style = dict(self.palette.cfg.get("style", {}))
 
     # ---- pieces -------------------------------------------------------
 
     def _piece(self, verts, color):
         faces = list({f for v in verts for f in v.link_faces})
         idx = self.palette.idx(color)
+        self.pieces += 1
         for f in faces:
             f[self.color_layer] = idx
+            f[self.piece_layer] = self.pieces
         self.last = faces
         return self
 
@@ -112,6 +128,7 @@ class Prop:
         if not faces:
             return self
         idx = faces[0][self.color_layer]  # read before bevel replaces faces
+        piece_id = faces[0][self.piece_layer]
         edges = list({e for f in faces for e in f.edges})
         res = bmesh.ops.bevel(
             self.bm, geom=edges, offset=width, offset_type="OFFSET", segments=1, profile=0.5, affect="EDGES",
@@ -120,6 +137,7 @@ class Prop:
         new_faces = [f for f in res.get("faces", []) if f.is_valid]
         for f in new_faces:
             f[self.color_layer] = idx
+            f[self.piece_layer] = piece_id
         self.last = [f for f in faces if f.is_valid] + new_faces
         return self
 
@@ -153,7 +171,51 @@ class Prop:
                         verts=self._verts(None if piece == "last" else piece))
         return self
 
+    def pivot(self, at):
+        """Where Studio should put this prop's pivot, in the same coordinates
+        as the pieces (for example the grip of a sword or a sign's wall
+        bracket). Recorded in the export sidecar; place_prop.luau applies it."""
+        self._pivot = Vector(at)
+        return self
+
     # ---- output -------------------------------------------------------
+
+    def _gradient_uvs(self, uv_layer):
+        span = self.style.get("gradient_span", "piece")
+        ranges = {}
+        for f in self.bm.faces:
+            key = f[self.piece_layer] if span == "piece" else 0
+            lo, hi = ranges.get(key, (math.inf, -math.inf))
+            for v in f.verts:
+                lo, hi = min(lo, v.co.z), max(hi, v.co.z)
+            ranges[key] = (lo, hi)
+        for f in self.bm.faces:
+            lo, hi = ranges[f[self.piece_layer] if span == "piece" else 0]
+            h = hi - lo
+            for loop in f.loops:
+                t = (loop.vert.co.z - lo) / h if h > 1e-6 else 0.5
+                loop[uv_layer].uv = self.palette.uv(f[self.color_layer], t)
+
+    def _outline(self, width, color):
+        """Inverted hull: a copy of every piece pushed out along its vertex
+        normals with flipped faces. Back-face culling hides the copy except
+        where it shows past the silhouette, which reads as a drawn outline."""
+        idx = self.palette.idx(color)
+        src = list(self.bm.faces)
+        floor = min((v.co.z for v in self.bm.verts), default=0.0)
+        dup = bmesh.ops.duplicate(self.bm, geom=src)
+        new_faces = [g for g in dup["geom"] if isinstance(g, bmesh.types.BMFace)]
+        new_verts = [g for g in dup["geom"] if isinstance(g, bmesh.types.BMVert)]
+        self.bm.normal_update()
+        for v in new_verts:
+            v.co += v.normal * width
+            v.co.z = max(v.co.z, floor)  # no outline under the base: it stays on the ground
+        bmesh.ops.reverse_faces(self.bm, faces=new_faces)
+        for f in new_faces:
+            f[self.color_layer] = idx
+            f[self.piece_layer] = -1
+        return new_faces
+
 
     def finish(self, recipe=None, seed=None, params=None):
         """Build the Blender object (replacing one with the same name) and check it.
@@ -161,20 +223,35 @@ class Prop:
         bm = self.bm
         bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
 
+        # Palette UVs: flat swatch centers, or a light-to-dark gradient by height.
+        uv_layer = bm.loops.layers.uv.verify()
+        if self.palette.gradient > 0:
+            self._gradient_uvs(uv_layer)
+        else:
+            for f in bm.faces:
+                uv = self.palette.uv(f[self.color_layer])
+                for loop in f.loops:
+                    loop[uv_layer].uv = uv
+
+        outline = float(self.style.get("outline", 0.0))
+        if outline > 0:
+            hull = self._outline(outline, self.style.get("outline_color", "black"))
+            uv = None
+            for f in hull:
+                uv = uv or self.palette.uv(f[self.color_layer])
+                for loop in f.loops:
+                    loop[uv_layer].uv = uv
+
         # Origin at bottom center.
+        offset = Vector((0, 0, 0))
+        height = 0.0
         if bm.verts:
             xs = [v.co.x for v in bm.verts]
             ys = [v.co.y for v in bm.verts]
             zs = [v.co.z for v in bm.verts]
             offset = Vector((-(min(xs) + max(xs)) / 2, -(min(ys) + max(ys)) / 2, -min(zs)))
             bmesh.ops.translate(bm, vec=offset, verts=list(bm.verts))
-
-        # Palette UVs: every loop of a face sits on its swatch center.
-        uv_layer = bm.loops.layers.uv.verify()
-        for f in bm.faces:
-            u, v = self.palette.uv(f[self.color_layer])
-            for loop in f.loops:
-                loop[uv_layer].uv = (u, v)
+            height = max(zs) - min(zs)
 
         mesh_name = self.name
         old = bpy.data.objects.get(self.name)
@@ -193,6 +270,12 @@ class Prop:
         obj = bpy.data.objects.new(self.name, mesh)
         _collection().objects.link(obj)
         obj["lp_game"] = self.game
+        if self._pivot is not None:
+            p = self._pivot + offset
+            # Offset from the bounding-box center, which is where Roblox puts a MeshPart.
+            obj["lp_pivot"] = [p.x, p.y, p.z - height / 2]
+        if outline > 0:
+            obj["lp_outline"] = outline
         if recipe:
             obj["lp_recipe"] = recipe
         if seed is not None:

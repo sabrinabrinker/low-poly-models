@@ -39,6 +39,7 @@ parent: perf.variants
 from_lead: How many variants does a scene need before repetition shows?
 sources: general environment-art practice (modular kits, set dressing)
 tags: environment art, variety, set dressing
+answers: How many seeded variants of a prop does a scene need before repetition stops being noticed?
 
 Environment artists hide repetition with placement rather than unique meshes: random yaw rotation, small uniform scale changes (roughly 0.8 to 1.2), clustering in odd-numbered groups, mixing two or three variants, and breaking silhouettes with secondary props. Three to five variants per common prop type is a frequent working number; repetition is most visible in regular grids and at the same distance from the camera.
 

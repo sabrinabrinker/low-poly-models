@@ -48,7 +48,7 @@ Work one phase at a time. Each ends with its exit gate and a Git commit.
 | 4 Vertical slice | One area at final quality; asset rules fixed | Gates passed; draw calls flat as copies are added; memory and frame time within budget | Phase 4, 5.2, 5.3 |
 | 5 Production | Features and content at scale | Per feature: tests, scripted playtest, commit | Phase 5 |
 | 6 QA | Unit tests, playtest agents, profiling | No regressions against the last build | Phase 6 |
-| 7 Polish | Lighting, animation, audio, UI | Budgets still met | Phase 7 |
+| 7 Polish | Lighting, animation, audio, UI and effects to `references/STYLE.md` (native Frames, one menu manager, client-only effects with a stop function) | Budgets still met | Phase 7 |
 | 8 Launch and live ops | Publish checklist, analytics, weekly updates | User publishes | Phase 8 |
 
 ## 2. Start a game
@@ -182,4 +182,7 @@ At the end of each phase or task, report:
 - what now works and how it was verified (which rung);
 - what was committed;
 - any assets created, with their IDs;
-- anything that still needs the user: approvals, fun judgements, Studio-only settings.
+- anything that still needs the user: approvals, fun judgements, Studio-only settings;
+- anything learned by experiment (Studio behaving differently from the docs, a tool quirk), logged in
+  the game's `.roblox/discoveries.md` with the Studio version and date, so it can be cataloged in the
+  toolkit's knowledge graph and screened for leads (`knowledge/MODEL.md` 5.6).

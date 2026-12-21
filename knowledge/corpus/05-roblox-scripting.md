@@ -51,6 +51,7 @@ from_lead: How does CollectionService tagging replace per-instance scripts?
 sources: https://create.roblox.com/docs/en-us/scripting/locations.md
 tags: collectionservice, tags, assets, attributes
 leads: What are attribute replication limits?
+answers: Does instance streaming fire CollectionService instance-removed signals when tagged instances stream out?
 
 CollectionService:GetTagged(tag) returns tagged instances; GetInstanceAddedSignal and GetInstanceRemovedSignal fire as tagged instances appear or disappear (including through streaming). A module calls setup for existing tagged instances, then connects the signals. For an asset pipeline, this means imported props stay script-free: the pipeline adds tags (for example Harvestable or Breakable) and attributes (HP, loot table) at insert time, and one gameplay module gives every tagged prop its behaviour. Script-free props also stay SLIM-eligible and safe to share.
 

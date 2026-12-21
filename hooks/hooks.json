@@ -1,5 +1,5 @@
 {
-  "description": "Roblox game-dev automations: check Luau after every edit, ask before permanent Roblox actions, brief each session from GAME.md.",
+  "description": "Roblox game-dev automations: check Luau after every edit, ask before permanent Roblox actions, brief each session from GAME.md, and keep the knowledge graph's catalog complete before stopping in this repository.",
   "hooks": {
     "PostToolUse": [
       {
@@ -14,6 +14,13 @@
         "matcher": "mcp__Roblox_Studio__.*",
         "hooks": [
           { "type": "command", "command": "/usr/bin/python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/roblox_guard.py\"", "timeout": 10 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "/usr/bin/python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/catalog_check.py\"", "timeout": 40 }
         ]
       }
     ],

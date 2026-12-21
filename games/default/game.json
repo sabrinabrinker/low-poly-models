@@ -1,9 +1,23 @@
 {
   "palette": "palette.json",
   "budgets": {
-    "small": {"max_size": 4, "tris": 200},
-    "medium": {"max_size": 16, "tris": 800},
-    "large": {"tris": 2500}
+    "small": {
+      "max_size": 4,
+      "tris": 200
+    },
+    "medium": {
+      "max_size": 16,
+      "tris": 800
+    },
+    "large": {
+      "tris": 2500
+    }
   },
-  "roblox": {}
+  "roblox": {},
+  "style": {
+    "gradient": 0.18,
+    "gradient_span": "piece",
+    "outline": 0,
+    "outline_color": "black"
+  }
 }
