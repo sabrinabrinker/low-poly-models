@@ -1,0 +1,1700 @@
+{
+ "package": "plushie-factory",
+ "scope": "cozy_bakery",
+ "ingested_on": "2026-12-21",
+ "sources": {
+  "AD": {
+   "title": "Build a Plushie Factory: Permanent Art Direction Addendum",
+   "type": "package_document",
+   "where": "repo:knowledge/sources/plushie-factory/supplement.md",
+   "retrieved_on": null
+  },
+  "U4": {
+   "title": "The user's request that came with the addendum",
+   "type": "session_request",
+   "where": "user:request with the art direction addendum in chat, 2026-12-21",
+   "retrieved_on": null
+  },
+  "AC-S1": {
+   "title": "Nintendo job site: furniture designer's article",
+   "type": "primary_article",
+   "where": "https://www.nintendo.co.jp/jobs/keyword/90.html",
+   "retrieved_on": "2026-12-21"
+  },
+  "AC-S2": {
+   "title": "CEDEC 2020 session listing",
+   "type": "primary_listing",
+   "where": "https://cedec.cesa.or.jp/2020/session/detail/s5e83d23ea16ad.html",
+   "retrieved_on": "2026-12-21"
+  },
+  "AC-S3": {
+   "title": "4Gamer report of the CEDEC 2020 talk",
+   "type": "press_report",
+   "where": "https://www.4gamer.net/games/433/G043370/20200905003/",
+   "retrieved_on": "2026-12-21"
+  },
+  "AC-S4": {
+   "title": "Nintendo Everything: translation of the furniture article",
+   "type": "press_report",
+   "where": "https://nintendoeverything.com/animal-crossing-new-horizons-dev-on-how-the-furniture-was-made/",
+   "retrieved_on": "2026-12-21"
+  },
+  "AC-S5": {
+   "title": "VGC summary of the CEDEC talk",
+   "type": "press_report",
+   "where": "https://www.videogameschronicle.com/news/animal-crossings-developers-say-the-series-must-continue-to-evolve/",
+   "retrieved_on": "2026-12-21"
+  },
+  "AC-S6": {
+   "title": "Nintendo: decorating tips",
+   "type": "primary_article",
+   "where": "https://play.nintendo.com/news-tips/tips-tricks/animal-crossing-new-horizons-discover-tips/",
+   "retrieved_on": "2026-12-21"
+  },
+  "AC-S8": {
+   "title": "Roblox docs: CollisionFidelity and mesh collisions",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/workspace/collisions.md",
+   "retrieved_on": "2026-12-21"
+  },
+  "AC-S9": {
+   "title": "Roblox docs: pathfinding",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/characters/pathfinding.md",
+   "retrieved_on": "2026-12-21"
+  },
+  "AC-S10": {
+   "title": "Roblox docs: BasePart",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/reference/engine/classes/BasePart.md",
+   "retrieved_on": "2026-12-21"
+  },
+  "AX1": {
+   "title": "Famitsu report of the CEDEC 2020 talk",
+   "type": "press_report",
+   "where": "https://www.famitsu.com/news/202009/05205296.html",
+   "retrieved_on": "2026-12-21"
+  },
+  "AX2": {
+   "title": "Denfaminico Gamer report of the CEDEC 2020 talk",
+   "type": "press_report",
+   "where": "https://news.denfaminicogamer.jp/kikakuthetower/200905b",
+   "retrieved_on": "2026-12-21"
+  },
+  "AX3": {
+   "title": "GAME Watch report of the CEDEC 2020 talk",
+   "type": "press_report",
+   "where": "https://game.watch.impress.co.jp/docs/news/1275222.html",
+   "retrieved_on": "2026-12-21"
+  },
+  "AX4": {
+   "title": "Houzz: how to choose the right sofa back",
+   "type": "press_report",
+   "where": "https://www.houzz.com/magazine/sofa-secrets-how-to-choose-the-right-sofa-back-stsetivw-vs~74354788",
+   "retrieved_on": "2026-12-21"
+  }
+ },
+ "entities": {
+  "plushie_factory": {
+   "note": "bakery.plushie_factory",
+   "merged": false,
+   "name": "Build a Plushie Factory",
+   "type": "GameIdentity",
+   "recipe": null,
+   "aliases": [
+    "plushie factory",
+    "bpf"
+   ]
+  },
+  "acnh": {
+   "note": "bakery.acnh",
+   "merged": false,
+   "name": "Animal Crossing: New Horizons as an art reference",
+   "type": "StyleReference",
+   "recipe": null,
+   "aliases": [
+    "animal crossing",
+    "acnh",
+    "new horizons",
+    "nintendo furniture"
+   ]
+  },
+  "everyday_design": {
+   "note": "bakery.everyday_design",
+   "merged": false,
+   "name": "Symbolic everyday design",
+   "type": "ArtConcept",
+   "recipe": null,
+   "aliases": [
+    "everyday object",
+    "recognisable object",
+    "symbolic design"
+   ]
+  },
+  "detail_by_role": {
+   "note": "bakery.detail_by_role",
+   "merged": false,
+   "name": "Detail by role in play",
+   "type": "ArtConcept",
+   "recipe": null,
+   "aliases": [
+    "detail budget",
+    "detail density"
+   ]
+  },
+  "object_identity": {
+   "note": "bakery.object_identity",
+   "merged": false,
+   "name": "Object personality within one world",
+   "type": "ArtConcept",
+   "recipe": null,
+   "aliases": [
+    "object personality",
+    "furniture family"
+   ]
+  },
+  "material_grammar": {
+   "note": "bakery.material_grammar",
+   "merged": false,
+   "name": "Material grammar: each material has its own edges and paint",
+   "type": "ArtConcept",
+   "recipe": null,
+   "aliases": [
+    "material grammar",
+    "upholstery",
+    "painted wood",
+    "ceramic",
+    "metal",
+    "wicker"
+   ]
+  },
+  "scale_anchor": {
+   "note": "bakery.scale_anchor",
+   "merged": false,
+   "name": "Size anchors and furniture grid",
+   "type": "ArtConcept",
+   "recipe": null,
+   "aliases": [
+    "size anchor",
+    "furniture grid",
+    "furniture scale"
+   ]
+  },
+  "furniture_layers": {
+   "note": "bakery.furniture_layers",
+   "merged": false,
+   "name": "Four layers of a furniture piece: look, collision, footprint, surfaces",
+   "type": "ProductionSystem",
+   "recipe": null,
+   "aliases": [
+    "furniture placement",
+    "collision proxy",
+    "placement bounds",
+    "decorative surface"
+   ]
+  },
+  "environment": {
+   "note": "bakery.environment",
+   "merged": false,
+   "name": "Shop walls, floors and windows",
+   "type": "AssetFamily",
+   "recipe": null,
+   "aliases": [
+    "wall",
+    "floor",
+    "wallpaper",
+    "window",
+    "door",
+    "shop interior",
+    "environment"
+   ]
+  },
+  "machinery": {
+   "note": "bakery.machinery",
+   "merged": false,
+   "name": "Plushie-making machinery",
+   "type": "AssetFamily",
+   "recipe": null,
+   "aliases": [
+    "machinery",
+    "machine",
+    "sewing machine",
+    "sewing workbench",
+    "stuffing machine",
+    "cutting table",
+    "conveyor",
+    "workbench"
+   ]
+  },
+  "asset_gate": {
+   "note": "bakery.asset_gate",
+   "merged": false,
+   "name": "Production review gate for furniture",
+   "type": "QualityConcept",
+   "recipe": null,
+   "aliases": [
+    "review gate",
+    "acceptance"
+   ]
+  },
+  "style": {
+   "note": "bakery.style",
+   "merged": true,
+   "name": "Cozy bakery style",
+   "type": "ArtStyle",
+   "recipe": null,
+   "aliases": []
+  },
+  "furniture": {
+   "note": "bakery.furniture",
+   "merged": true,
+   "name": "Furniture",
+   "type": "AssetFamily",
+   "recipe": null,
+   "aliases": []
+  },
+  "plush": {
+   "note": "bakery.plush",
+   "merged": true,
+   "name": "Plush collection",
+   "type": "AssetFamily",
+   "recipe": null,
+   "aliases": []
+  },
+  "plush_decor": {
+   "note": "bakery.plush_decor",
+   "merged": true,
+   "name": "Decorative plush",
+   "type": "AssetFamily",
+   "recipe": null,
+   "aliases": []
+  },
+  "food": {
+   "note": "bakery.food",
+   "merged": true,
+   "name": "Baked goods",
+   "type": "AssetFamily",
+   "recipe": null,
+   "aliases": []
+  },
+  "furniture_brief": {
+   "note": "bakery.furniture_brief",
+   "merged": true,
+   "name": "Two-colour furniture library",
+   "type": "ProductionSystem",
+   "recipe": null,
+   "aliases": []
+  },
+  "round": {
+   "note": "bakery.round",
+   "merged": true,
+   "name": "Material-dependent edge softness",
+   "type": "ArtConcept",
+   "recipe": null,
+   "aliases": []
+  },
+  "texture": {
+   "note": "bakery.texture",
+   "merged": true,
+   "name": "Painterly surface variation",
+   "type": "ArtConcept",
+   "recipe": null,
+   "aliases": []
+  },
+  "priority": {
+   "note": "bakery.priority",
+   "merged": true,
+   "name": "Style constraint precedence",
+   "type": "ArtConcept",
+   "recipe": null,
+   "aliases": []
+  }
+ },
+ "claims": {
+  "AD01": {
+   "subject": "style",
+   "predicate": "REFINED_BY",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "The project is officially named Build a Plushie Factory. Useful Cozy Bakery knowledge stays; where the two differ, the newer direction wins.",
+   "sources": [
+    "AD",
+    "U4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD02": {
+   "subject": "plushie_factory",
+   "predicate": "INSPIRED_BY",
+   "object": "acnh",
+   "kind": "user_decision",
+   "statement": "Animal Crossing: New Horizons is a major permanent reference for furniture, rooms, materials, everyday objects and decorating freedom. Principles only: never rebuild its furniture, characters or assets, and add none of its game systems.",
+   "sources": [
+    "AD",
+    "U4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD03": {
+   "subject": "plushie_factory",
+   "predicate": "PRESERVES",
+   "object": "furniture_brief",
+   "kind": "user_decision",
+   "statement": "The furniture collection is approved with one correction, the armchair. Approved furniture and plushies are not redesigned or smoothed because the direction grew.",
+   "sources": [
+    "AD",
+    "U4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD04": {
+   "subject": "plushie_factory",
+   "predicate": "PRESERVES",
+   "object": "plush",
+   "kind": "user_decision",
+   "statement": "Keep integrated plush faces, no eyebrows, no visible stitching, two furniture colour channels and restrained illustrative texture.",
+   "sources": [
+    "AD",
+    "U4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD05": {
+   "subject": "plushie_factory",
+   "predicate": "INCLUDES",
+   "object": "plush",
+   "kind": "project_rule",
+   "statement": "Attention goes to the original plushies first. They stay the character reference; the reference game's villagers do not replace them.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD06": {
+   "subject": "plushie_factory",
+   "predicate": "INCLUDES",
+   "object": "food",
+   "kind": "project_rule",
+   "statement": "Baked goods keep their approved look as decorations and are no longer the focus of the game.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD07": {
+   "subject": "plushie_factory",
+   "predicate": "LIMITS",
+   "object": "style",
+   "kind": "project_rule",
+   "statement": "Cute is a result of proportion, warmth, clean outline and composition. Hearts, bows, faces, extreme pastels and very soft shapes are options, not requirements.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD08": {
+   "subject": "plushie_factory",
+   "predicate": "REQUIRES",
+   "object": "everyday_design",
+   "kind": "project_rule",
+   "statement": "Work in this order: outline, then the parts that show how it works, then a few material details. Start from real objects, not from the words cozy low-poly.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD09": {
+   "subject": "plushie_factory",
+   "predicate": "REVIEWED_IN",
+   "object": "asset_gate",
+   "kind": "project_rule",
+   "statement": "A render proves nothing about Studio. Say what was tested in the engine and what was not, and ask the user to check what could not be tested.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD10": {
+   "subject": "acnh",
+   "predicate": "LIMITS",
+   "object": "material_grammar",
+   "kind": "project_rule",
+   "statement": "Never credit Nintendo with a topology, triangle count, texture size, UV layout, shader, collision method or exact ratio: the sources do not state any.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD11": {
+   "subject": "acnh",
+   "predicate": "SUPPORTS",
+   "object": "object_identity",
+   "kind": "source_claim",
+   "statement": "The furniture lead writes that each piece keeps its own personality while fitting the world, and that plain realism was not the goal.",
+   "sources": [
+    "AC-S1",
+    "AC-S4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD12": {
+   "subject": "acnh",
+   "predicate": "SUPPORTS",
+   "object": "asset_gate",
+   "kind": "source_claim",
+   "statement": "Outside studios got a written art guideline and specifications with many pictures, modelled from real objects on their desks, and still needed group discussions and regular reviews of finished pieces, because documents alone could not cover everything.",
+   "sources": [
+    "AC-S1"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD13": {
+   "subject": "acnh",
+   "predicate": "SUPPORTS",
+   "object": "plushie_factory",
+   "kind": "source_claim",
+   "statement": "The 2020 talk was titled around symbolic design that widens the imagination. The art concept for the first HD entry was rebuilt after going through the history of the series.",
+   "sources": [
+    "AC-S2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD14": {
+   "subject": "everyday_design",
+   "predicate": "INSPIRED_BY",
+   "object": "acnh",
+   "kind": "source_claim",
+   "statement": "Symbolic design means catching what makes a thing itself, keeping only what its role in the game needs, and leaving a gap for the player's imagination.",
+   "sources": [
+    "AC-S3",
+    "AX1",
+    "AX2",
+    "AX3"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD15": {
+   "subject": "everyday_design",
+   "predicate": "CONSTRAINED_BY",
+   "object": "acnh",
+   "kind": "source_claim",
+   "statement": "Too much information makes the player passive and too little is tiring. High resolution tempts artists to keep too much, and the team kept asking whether the screen said too much.",
+   "sources": [
+    "AC-S3",
+    "AX1",
+    "AX2",
+    "AX3"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD16": {
+   "subject": "everyday_design",
+   "predicate": "CALIBRATES",
+   "object": "scale_anchor",
+   "kind": "source_claim",
+   "statement": "The electric fan: real fans were studied, then guard, swivel and the dented button were kept, the stand was lengthened to suit the character, and the blades became the face through colour and a sticker because the guard caught the eye first.",
+   "sources": [
+    "AC-S3",
+    "AX1",
+    "AX3"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD17": {
+   "subject": "everyday_design",
+   "predicate": "REQUIRES",
+   "object": "material_grammar",
+   "kind": "project_rule",
+   "statement": "Keep the construction that makes an object work: chair frame and back, cushion contact, cabinet divisions, handles, table supports, a sewing machine's needle. Drop hardware nobody sees at game distance.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD18": {
+   "subject": "everyday_design",
+   "predicate": "DIFFERS_FROM",
+   "object": "round",
+   "kind": "project_rule",
+   "statement": "Simplify a familiar thing, don't abstract it. Neither spindly parts nor plain giant boxes.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD19": {
+   "subject": "detail_by_role",
+   "predicate": "INSPIRED_BY",
+   "object": "acnh",
+   "kind": "source_claim",
+   "statement": "Detail follows the role in play. Fish and insects are drawn closer to life because players collect and show them; grass, flowers and trees are simpler because many copies stand side by side; the player character sits between.",
+   "sources": [
+    "AC-S3",
+    "AC-S5",
+    "AX1",
+    "AX2",
+    "AX3"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD20": {
+   "subject": "detail_by_role",
+   "predicate": "MATCHED_TO",
+   "object": "scale_anchor",
+   "kind": "source_claim",
+   "statement": "Large things drop parts (fewer railings, simpler doors) and small things keep a convincing structure, so that a pool and a cup look like one set.",
+   "sources": [
+    "AC-S3",
+    "AX1",
+    "AX2",
+    "AX3"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD21": {
+   "subject": "detail_by_role",
+   "predicate": "PRIORITIZES",
+   "object": "plush",
+   "kind": "project_rule",
+   "statement": "Products, furniture and machines the player uses get the richer close view; floors and walls support them.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD22": {
+   "subject": "detail_by_role",
+   "predicate": "MEASURED_BY",
+   "object": "asset_gate",
+   "kind": "heuristic",
+   "statement": "Compare a small and a large piece side by side at one camera distance: if the small one looks busier for each square stud on screen, take detail off it, or give the large one a division. No number is known for this yet.",
+   "sources": [
+    "AD",
+    "U4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD23": {
+   "subject": "object_identity",
+   "predicate": "CONSTRAINED_BY",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "Each piece must appeal from every side, as an icon, alone and beside unrelated pieces. Each furniture family gets its own outline; cottage, simple painted wood, modern and craft workshop may follow over time.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD24": {
+   "subject": "object_identity",
+   "predicate": "SUPPORTED_BY",
+   "object": "acnh",
+   "kind": "source_claim",
+   "statement": "One model with other textures can belong to very different rooms: a washbasin in several home styles, a whiteboard for an office, a team or the police. Variants were planned piece by piece.",
+   "sources": [
+    "AC-S3",
+    "AX1",
+    "AX3"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD25": {
+   "subject": "object_identity",
+   "predicate": "SUPPORTS",
+   "object": "furniture_brief",
+   "kind": "project_rule",
+   "statement": "The player brings the style. Offer versatile pieces and wide colour choice instead of deciding the room's theme in the model.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD26": {
+   "subject": "object_identity",
+   "predicate": "SUPPORTS",
+   "object": "furniture_layers",
+   "kind": "source_claim",
+   "statement": "Furniture turns all the way round in the game, so backs and sides are modelled too; and players use pieces in ways nobody planned, so designers should imagine how it will be played with.",
+   "sources": [
+    "AC-S1",
+    "AC-S3"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD27": {
+   "subject": "material_grammar",
+   "predicate": "REQUIRES",
+   "object": "round",
+   "kind": "project_rule",
+   "statement": "Softness depends on the material: narrow bevels and straight parallel edges on wood, plump and yielding cloth, smooth profiles on ceramics, firm metal.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD28": {
+   "subject": "material_grammar",
+   "predicate": "USES",
+   "object": "furniture",
+   "kind": "project_rule",
+   "statement": "Wood: broad warm variation, soft readable grain along the plank, a restrained edge light, joints where they help. No photo scans, hard black grain, many knots or a flat beige.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD29": {
+   "subject": "material_grammar",
+   "predicate": "REQUIRES",
+   "object": "furniture",
+   "kind": "project_rule",
+   "statement": "Upholstery touches and presses into its frame, with broad matte tone and a readable pattern. No pillow on pillow, gaps, floating cushions, gloss or dense fibres.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD30": {
+   "subject": "material_grammar",
+   "predicate": "INCLUDES",
+   "object": "furniture",
+   "kind": "project_rule",
+   "statement": "Wicker is broad woven segments, not every strand. Painted wood is opaque colour with faint tone and crisp shape, not shiny plastic. Ceramic, glass and metal each get their own surface response.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD31": {
+   "subject": "material_grammar",
+   "predicate": "LIMITS",
+   "object": "texture",
+   "kind": "project_rule",
+   "statement": "Paint no harsh sun direction and no large cast shadow. Paint cannot replace missing structure, and flat texture is not cured by noise.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD32": {
+   "subject": "material_grammar",
+   "predicate": "RELATES_TO",
+   "object": "acnh",
+   "kind": "project_rule",
+   "statement": "The reports say nothing about how the reference game renders wood, cloth or metal. These material rules come from the user's addendum and our approved pieces.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD33": {
+   "subject": "scale_anchor",
+   "predicate": "INSPIRED_BY",
+   "object": "acnh",
+   "kind": "source_claim",
+   "statement": "Rooms sit on an invisible square grid. The two-tile bed, matched to the character, was the first size reference, and each piece that came out right became a reference for the next. Small things take one tile, the largest nine, and height stops at four.",
+   "sources": [
+    "AC-S1",
+    "AC-S3",
+    "AX1",
+    "AX2",
+    "AX3"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD34": {
+   "subject": "scale_anchor",
+   "predicate": "CONSTRAINS",
+   "object": "furniture",
+   "kind": "project_rule",
+   "statement": "Seats, tables and shelves share the anchors above. Compare each new piece with an approved one before finishing it.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD35": {
+   "subject": "furniture_brief",
+   "predicate": "SUPPORTS",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "PrimaryColor is the main structure and AccentColor the second material. No accent is added for its own sake, and there is no mandatory third colour. Cream inside a pattern, glass and hardware may stay neutral.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD36": {
+   "subject": "furniture_brief",
+   "predicate": "CONSTRAINS",
+   "object": "furniture_layers",
+   "kind": "project_rule",
+   "statement": "Colour channels are named by meaning, not by Blender material, and collision boxes are never recoloured.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD37": {
+   "subject": "furniture_brief",
+   "predicate": "TESTED_BY",
+   "object": "asset_gate",
+   "kind": "project_rule",
+   "statement": "Test light and dark woods and strong and muted accents on the same mesh. A pretty pastel preset is no approval.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD38": {
+   "subject": "furniture_layers",
+   "predicate": "SEPARATES",
+   "object": "furniture",
+   "kind": "user_decision",
+   "statement": "Visible geometry, physical collision, furniture footprint and decoration surfaces are separate, and proven by tests in Studio.",
+   "sources": [
+    "AD",
+    "U4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD39": {
+   "subject": "furniture_layers",
+   "predicate": "REQUIRES",
+   "object": "furniture",
+   "kind": "project_rule",
+   "statement": "Use simple boxes for open furniture: table as top and supports, shelf as boards and sides, chair as base, back and arms. Neither one bounding box for everything nor the most expensive precision.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD40": {
+   "subject": "furniture_layers",
+   "predicate": "CONSTRAINS",
+   "object": "plush_decor",
+   "kind": "project_rule",
+   "statement": "Small display plushies don't collide but can still be picked.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD41": {
+   "subject": "furniture_layers",
+   "predicate": "REQUIRES",
+   "object": "asset_gate",
+   "kind": "project_rule",
+   "statement": "Proxies turn with the model and set CanCollide, CanTouch, CanQuery and collision group on purpose. No double collision, and no unpickable look unless the picking was checked.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD42": {
+   "subject": "furniture_layers",
+   "predicate": "SUPPORTED_BY",
+   "object": "asset_gate",
+   "kind": "official_fact",
+   "statement": "Collision shapes rank Box, Hull, Default, PreciseConvexDecomposition from cheapest to dearest. A Hull wraps the whole mesh, so it suits things without notable hollows.",
+   "sources": [
+    "AC-S8"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current",
+   "checked_on": "2026-12-21"
+  },
+  "AD43": {
+   "subject": "furniture_layers",
+   "predicate": "CONSTRAINED_BY",
+   "object": "furniture",
+   "kind": "official_fact",
+   "statement": "CanQuery only takes effect while CanCollide is off; spatial queries never return a part whose CanQuery is false.",
+   "sources": [
+    "AC-S10"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current",
+   "checked_on": "2026-12-21"
+  },
+  "AD44": {
+   "subject": "furniture_layers",
+   "predicate": "MEASURED_BY",
+   "object": "scale_anchor",
+   "kind": "official_fact",
+   "statement": "A path is computed for an agent radius of 2 and a height of 5 studs unless you set others, and a part marked as a pathfinding modifier must have CanCollide off.",
+   "sources": [
+    "AC-S9"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current",
+   "checked_on": "2026-12-21"
+  },
+  "AD45": {
+   "subject": "environment",
+   "predicate": "SUPPORTS",
+   "object": "plush",
+   "kind": "project_rule",
+   "statement": "Walls and floors are warm, simple in outline and quiet in texture, so plushies and furniture stand out; the player may still make the shop bright or muted.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD46": {
+   "subject": "environment",
+   "predicate": "INSPIRED_BY",
+   "object": "acnh",
+   "kind": "source_claim",
+   "statement": "Walls and floors may run from symbolic to realistic, but their brightness and grain are set so that they carry the furniture and characters in front of them.",
+   "sources": [
+    "AC-S3",
+    "AX1"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD47": {
+   "subject": "environment",
+   "predicate": "USES",
+   "object": "detail_by_role",
+   "kind": "source_claim",
+   "statement": "Modelled grass over the ground pattern hid the weeds players should pick, so the ground became a pattern with real blades only beside objects.",
+   "sources": [
+    "AX1",
+    "AX3"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD48": {
+   "subject": "environment",
+   "predicate": "USES",
+   "object": "material_grammar",
+   "kind": "project_rule",
+   "statement": "Light is broad and pleasant with soft contact shadows and natural warmth. Judge materials in Studio's own lighting.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD49": {
+   "subject": "machinery",
+   "predicate": "REQUIRES",
+   "object": "everyday_design",
+   "kind": "project_rule",
+   "statement": "The sewing workbench and the sewing machine must show their different jobs at a glance. Use real working parts, matte painted bodies and neat contrasting controls; no meaningless gears or greebles.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD50": {
+   "subject": "machinery",
+   "predicate": "USES",
+   "object": "furniture_layers",
+   "kind": "project_rule",
+   "statement": "A machine's collision follows its reachable outside, with separate interaction attachments.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD51": {
+   "subject": "priority",
+   "predicate": "REFINED_BY",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "Order when rules differ: the user's newest words, then this addendum, then the approved models, then the older bakery and plush rules. Platform limits always hold.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD52": {
+   "subject": "plush_decor",
+   "predicate": "SHAPED_BY",
+   "object": "everyday_design",
+   "kind": "project_rule",
+   "statement": "Shelf toys: a compressed stable base, small limbs, sparing blush, small shifts of tone, and a deliberate outline: defined fins and horn, recognisable feet and wings, a readable head and curled tail. Never melted.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD53": {
+   "subject": "asset_gate",
+   "predicate": "TESTS",
+   "object": "furniture",
+   "kind": "project_rule",
+   "statement": "Record for each piece: the real object and its landmarks; five views in grey, then textured; a small icon; several colour pairs; a room with approved plushies and mixed furniture; size, pivot, slots, triangles, textures and proxies; engine tests with evidence; a comparison with approved pieces.",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD54": {
+   "subject": "asset_gate",
+   "predicate": "GATES",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "Ask: is it recognised at once, does its form show how it is built, is the material rich without noise, does it suit many colour themes, does it support the plushies, and do placement and collision work on their own?",
+   "sources": [
+    "AD"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "AD55": {
+   "subject": "furniture",
+   "predicate": "REFINED_BY",
+   "object": "material_grammar",
+   "kind": "diagnostic",
+   "statement": "The pilot armchair's small square back pillow looked bolted on and its striped seat too thick and lifted. Cure: one padded inner back that follows the outer curve, and a seat that fills the gap between the arms and rests on its base.",
+   "sources": [
+    "AD",
+    "U4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "implemented",
+   "by": "disc.armchair-refit",
+   "note": "Refitted on 2026-12-21; the user has not seen it yet."
+  },
+  "AD56": {
+   "subject": "furniture",
+   "predicate": "CONSTRAINED_BY",
+   "object": "furniture_layers",
+   "kind": "diagnostic",
+   "statement": "Collisions of the imported furniture felt wonky in Studio. The cause was unknown when the user reported it.",
+   "sources": [
+    "AD",
+    "U4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "implemented",
+   "by": "disc.furniture-collision",
+   "note": "Cause found and fixed in the open place on 2026-12-21: one convex hull per mesh filled every hollow."
+  }
+ },
+ "leads": {
+  "AL1": {
+   "question": "Do the four pilot pieces and the refitted armchair behave the same with their real imported meshes as their collision boxes did alone?",
+   "steps": "Upload, build the physics from the sidecar, repeat the walking, picking and rotation checks.",
+   "done_when": "a repeat of disc.furniture-collision with real meshes",
+   "priority": "high",
+   "entities": [
+    "furniture_layers",
+    "furniture"
+   ],
+   "sources": [
+    "AD",
+    "AC-S8"
+   ]
+  },
+  "AL2": {
+   "question": "How much detail per area should a cup, a chair and a tall cabinet carry so that they look like one set?",
+   "steps": "Measure edges or tone changes per square stud on screen for the approved pieces; compare small and large ones.",
+   "done_when": "a number or a side-by-side rule that the furniture script can check",
+   "priority": "medium",
+   "entities": [
+    "detail_by_role"
+   ],
+   "sources": [
+    "AD",
+    "AC-S3"
+   ]
+  },
+  "AL3": {
+   "question": "How calm must walls and floors be before every plushie stands out in every colour theme?",
+   "steps": "Stage bright, muted and dark rooms; compare the contrast of toy and wall in grey.",
+   "done_when": "a contrast rule tested on six rooms",
+   "priority": "medium",
+   "entities": [
+    "environment"
+   ],
+   "sources": [
+    "AD",
+    "AX1"
+   ]
+  },
+  "AL4": {
+   "question": "Which few parts make a sewing machine, a stuffing machine and a cutting table recognisable at 128 pixels?",
+   "steps": "Study real machines; draw outlines; test icons in grey.",
+   "done_when": "landmark lists and three grey icons that people name correctly",
+   "priority": "high",
+   "entities": [
+    "machinery"
+   ],
+   "sources": [
+    "AD"
+   ]
+  },
+  "AL5": {
+   "question": "How should a second furniture family (painted, modern or workshop) differ in outline while keeping size anchors and paint?",
+   "steps": "Design one chair and one table per family beside the cottage pair.",
+   "done_when": "one approved pair per family",
+   "priority": "low",
+   "entities": [
+    "object_identity"
+   ],
+   "sources": [
+    "AD"
+   ]
+  }
+ },
+ "relations": [
+  {
+   "source": "bakery.style",
+   "predicate": "REFINED_BY",
+   "target": "bakery.plushie_factory",
+   "claim": "AD01"
+  },
+  {
+   "source": "bakery.plushie_factory",
+   "predicate": "INSPIRED_BY",
+   "target": "bakery.acnh",
+   "claim": "AD02"
+  },
+  {
+   "source": "bakery.plushie_factory",
+   "predicate": "PRESERVES",
+   "target": "bakery.furniture_brief",
+   "claim": "AD03"
+  },
+  {
+   "source": "bakery.plushie_factory",
+   "predicate": "PRESERVES",
+   "target": "bakery.plush",
+   "claim": "AD04"
+  },
+  {
+   "source": "bakery.plushie_factory",
+   "predicate": "INCLUDES",
+   "target": "bakery.plush",
+   "claim": "AD05"
+  },
+  {
+   "source": "bakery.plushie_factory",
+   "predicate": "INCLUDES",
+   "target": "bakery.food",
+   "claim": "AD06"
+  },
+  {
+   "source": "bakery.plushie_factory",
+   "predicate": "LIMITS",
+   "target": "bakery.style",
+   "claim": "AD07"
+  },
+  {
+   "source": "bakery.plushie_factory",
+   "predicate": "REQUIRES",
+   "target": "bakery.everyday_design",
+   "claim": "AD08"
+  },
+  {
+   "source": "bakery.plushie_factory",
+   "predicate": "REVIEWED_IN",
+   "target": "bakery.asset_gate",
+   "claim": "AD09"
+  },
+  {
+   "source": "bakery.acnh",
+   "predicate": "LIMITS",
+   "target": "bakery.material_grammar",
+   "claim": "AD10"
+  },
+  {
+   "source": "bakery.acnh",
+   "predicate": "SUPPORTS",
+   "target": "bakery.object_identity",
+   "claim": "AD11"
+  },
+  {
+   "source": "bakery.acnh",
+   "predicate": "SUPPORTS",
+   "target": "bakery.asset_gate",
+   "claim": "AD12"
+  },
+  {
+   "source": "bakery.acnh",
+   "predicate": "SUPPORTS",
+   "target": "bakery.plushie_factory",
+   "claim": "AD13"
+  },
+  {
+   "source": "bakery.everyday_design",
+   "predicate": "INSPIRED_BY",
+   "target": "bakery.acnh",
+   "claim": "AD14"
+  },
+  {
+   "source": "bakery.everyday_design",
+   "predicate": "CONSTRAINED_BY",
+   "target": "bakery.acnh",
+   "claim": "AD15"
+  },
+  {
+   "source": "bakery.everyday_design",
+   "predicate": "CALIBRATES",
+   "target": "bakery.scale_anchor",
+   "claim": "AD16"
+  },
+  {
+   "source": "bakery.everyday_design",
+   "predicate": "REQUIRES",
+   "target": "bakery.material_grammar",
+   "claim": "AD17"
+  },
+  {
+   "source": "bakery.everyday_design",
+   "predicate": "DIFFERS_FROM",
+   "target": "bakery.round",
+   "claim": "AD18"
+  },
+  {
+   "source": "bakery.detail_by_role",
+   "predicate": "INSPIRED_BY",
+   "target": "bakery.acnh",
+   "claim": "AD19"
+  },
+  {
+   "source": "bakery.detail_by_role",
+   "predicate": "MATCHED_TO",
+   "target": "bakery.scale_anchor",
+   "claim": "AD20"
+  },
+  {
+   "source": "bakery.detail_by_role",
+   "predicate": "PRIORITIZES",
+   "target": "bakery.plush",
+   "claim": "AD21"
+  },
+  {
+   "source": "bakery.detail_by_role",
+   "predicate": "MEASURED_BY",
+   "target": "bakery.asset_gate",
+   "claim": "AD22"
+  },
+  {
+   "source": "bakery.object_identity",
+   "predicate": "CONSTRAINED_BY",
+   "target": "bakery.plushie_factory",
+   "claim": "AD23"
+  },
+  {
+   "source": "bakery.object_identity",
+   "predicate": "SUPPORTED_BY",
+   "target": "bakery.acnh",
+   "claim": "AD24"
+  },
+  {
+   "source": "bakery.object_identity",
+   "predicate": "SUPPORTS",
+   "target": "bakery.furniture_brief",
+   "claim": "AD25"
+  },
+  {
+   "source": "bakery.object_identity",
+   "predicate": "SUPPORTS",
+   "target": "bakery.furniture_layers",
+   "claim": "AD26"
+  },
+  {
+   "source": "bakery.material_grammar",
+   "predicate": "REQUIRES",
+   "target": "bakery.round",
+   "claim": "AD27"
+  },
+  {
+   "source": "bakery.material_grammar",
+   "predicate": "USES",
+   "target": "bakery.furniture",
+   "claim": "AD28"
+  },
+  {
+   "source": "bakery.material_grammar",
+   "predicate": "REQUIRES",
+   "target": "bakery.furniture",
+   "claim": "AD29"
+  },
+  {
+   "source": "bakery.material_grammar",
+   "predicate": "INCLUDES",
+   "target": "bakery.furniture",
+   "claim": "AD30"
+  },
+  {
+   "source": "bakery.material_grammar",
+   "predicate": "LIMITS",
+   "target": "bakery.texture",
+   "claim": "AD31"
+  },
+  {
+   "source": "bakery.material_grammar",
+   "predicate": "RELATES_TO",
+   "target": "bakery.acnh",
+   "claim": "AD32"
+  },
+  {
+   "source": "bakery.scale_anchor",
+   "predicate": "INSPIRED_BY",
+   "target": "bakery.acnh",
+   "claim": "AD33"
+  },
+  {
+   "source": "bakery.scale_anchor",
+   "predicate": "CONSTRAINS",
+   "target": "bakery.furniture",
+   "claim": "AD34"
+  },
+  {
+   "source": "bakery.furniture_brief",
+   "predicate": "SUPPORTS",
+   "target": "bakery.plushie_factory",
+   "claim": "AD35"
+  },
+  {
+   "source": "bakery.furniture_brief",
+   "predicate": "CONSTRAINS",
+   "target": "bakery.furniture_layers",
+   "claim": "AD36"
+  },
+  {
+   "source": "bakery.furniture_brief",
+   "predicate": "TESTED_BY",
+   "target": "bakery.asset_gate",
+   "claim": "AD37"
+  },
+  {
+   "source": "bakery.furniture_layers",
+   "predicate": "SEPARATES",
+   "target": "bakery.furniture",
+   "claim": "AD38"
+  },
+  {
+   "source": "bakery.furniture_layers",
+   "predicate": "REQUIRES",
+   "target": "bakery.furniture",
+   "claim": "AD39"
+  },
+  {
+   "source": "bakery.furniture_layers",
+   "predicate": "CONSTRAINS",
+   "target": "bakery.plush_decor",
+   "claim": "AD40"
+  },
+  {
+   "source": "bakery.furniture_layers",
+   "predicate": "REQUIRES",
+   "target": "bakery.asset_gate",
+   "claim": "AD41"
+  },
+  {
+   "source": "bakery.furniture_layers",
+   "predicate": "SUPPORTED_BY",
+   "target": "bakery.asset_gate",
+   "claim": "AD42"
+  },
+  {
+   "source": "bakery.furniture_layers",
+   "predicate": "CONSTRAINED_BY",
+   "target": "bakery.furniture",
+   "claim": "AD43"
+  },
+  {
+   "source": "bakery.furniture_layers",
+   "predicate": "MEASURED_BY",
+   "target": "bakery.scale_anchor",
+   "claim": "AD44"
+  },
+  {
+   "source": "bakery.environment",
+   "predicate": "SUPPORTS",
+   "target": "bakery.plush",
+   "claim": "AD45"
+  },
+  {
+   "source": "bakery.environment",
+   "predicate": "INSPIRED_BY",
+   "target": "bakery.acnh",
+   "claim": "AD46"
+  },
+  {
+   "source": "bakery.environment",
+   "predicate": "USES",
+   "target": "bakery.detail_by_role",
+   "claim": "AD47"
+  },
+  {
+   "source": "bakery.environment",
+   "predicate": "USES",
+   "target": "bakery.material_grammar",
+   "claim": "AD48"
+  },
+  {
+   "source": "bakery.machinery",
+   "predicate": "REQUIRES",
+   "target": "bakery.everyday_design",
+   "claim": "AD49"
+  },
+  {
+   "source": "bakery.machinery",
+   "predicate": "USES",
+   "target": "bakery.furniture_layers",
+   "claim": "AD50"
+  },
+  {
+   "source": "bakery.priority",
+   "predicate": "REFINED_BY",
+   "target": "bakery.plushie_factory",
+   "claim": "AD51"
+  },
+  {
+   "source": "bakery.plush_decor",
+   "predicate": "SHAPED_BY",
+   "target": "bakery.everyday_design",
+   "claim": "AD52"
+  },
+  {
+   "source": "bakery.asset_gate",
+   "predicate": "TESTS",
+   "target": "bakery.furniture",
+   "claim": "AD53"
+  },
+  {
+   "source": "bakery.asset_gate",
+   "predicate": "GATES",
+   "target": "bakery.plushie_factory",
+   "claim": "AD54"
+  },
+  {
+   "source": "bakery.furniture",
+   "predicate": "REFINED_BY",
+   "target": "bakery.material_grammar",
+   "claim": "AD55"
+  },
+  {
+   "source": "bakery.furniture",
+   "predicate": "CONSTRAINED_BY",
+   "target": "bakery.furniture_layers",
+   "claim": "AD56"
+  },
+  {
+   "source": "bakery.plushie_factory",
+   "predicate": "INSPIRED_BY",
+   "target": "bakery.acnh"
+  },
+  {
+   "source": "bakery.plushie_factory",
+   "predicate": "SUPPORTED_BY",
+   "target": "disc.decision-index"
+  },
+  {
+   "source": "bakery.plushie_factory",
+   "predicate": "RELATES_TO",
+   "target": "art.asset-brief"
+  },
+  {
+   "source": "bakery.acnh",
+   "predicate": "RELATES_TO",
+   "target": "ref.traits"
+  },
+  {
+   "source": "bakery.acnh",
+   "predicate": "RELATES_TO",
+   "target": "ref.paint-light"
+  },
+  {
+   "source": "bakery.everyday_design",
+   "predicate": "DIFFERS_FROM",
+   "target": "bakery.generic"
+  },
+  {
+   "source": "bakery.everyday_design",
+   "predicate": "DIFFERS_FROM",
+   "target": "bakery.realism"
+  },
+  {
+   "source": "bakery.everyday_design",
+   "predicate": "RELATES_TO",
+   "target": "disc.plush-balance"
+  },
+  {
+   "source": "bakery.detail_by_role",
+   "predicate": "RELATES_TO",
+   "target": "disc.bakery-reuse"
+  },
+  {
+   "source": "bakery.detail_by_role",
+   "predicate": "RELATES_TO",
+   "target": "bakery.benchmark"
+  },
+  {
+   "source": "bakery.object_identity",
+   "predicate": "RELATES_TO",
+   "target": "art.furniture.pilot"
+  },
+  {
+   "source": "bakery.object_identity",
+   "predicate": "CHECKED_BY",
+   "target": "art.style-check"
+  },
+  {
+   "source": "bakery.material_grammar",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.lowpoly.furnish"
+  },
+  {
+   "source": "bakery.material_grammar",
+   "predicate": "RELATES_TO",
+   "target": "disc.shape-vs-paint"
+  },
+  {
+   "source": "bakery.material_grammar",
+   "predicate": "TESTED_BY",
+   "target": "disc.furniture-recolor"
+  },
+  {
+   "source": "bakery.scale_anchor",
+   "predicate": "TESTED_BY",
+   "target": "disc.furniture-collision"
+  },
+  {
+   "source": "bakery.scale_anchor",
+   "predicate": "RELATES_TO",
+   "target": "disc.furniture-studio"
+  },
+  {
+   "source": "bakery.furniture_layers",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.furniture-physics"
+  },
+  {
+   "source": "bakery.furniture_layers",
+   "predicate": "TESTED_BY",
+   "target": "disc.furniture-collision"
+  },
+  {
+   "source": "bakery.furniture_layers",
+   "predicate": "CONSTRAINED_BY",
+   "target": "disc.ladder-climb"
+  },
+  {
+   "source": "bakery.furniture_layers",
+   "predicate": "RELATES_TO",
+   "target": "perf.collision"
+  },
+  {
+   "source": "bakery.furniture_layers",
+   "predicate": "RELATES_TO",
+   "target": "asset.collision"
+  },
+  {
+   "source": "bakery.furniture_layers",
+   "predicate": "SUPPORTED_BY",
+   "target": "rbx.collision-filter"
+  },
+  {
+   "source": "bakery.environment",
+   "predicate": "RELATES_TO",
+   "target": "bakery.benchmark"
+  },
+  {
+   "source": "bakery.environment",
+   "predicate": "RELATES_TO",
+   "target": "gd.style"
+  },
+  {
+   "source": "bakery.machinery",
+   "predicate": "RELATES_TO",
+   "target": "bakery.appliance"
+  },
+  {
+   "source": "bakery.machinery",
+   "predicate": "RELATES_TO",
+   "target": "art.lowpoly.furnish"
+  },
+  {
+   "source": "bakery.asset_gate",
+   "predicate": "RELATES_TO",
+   "target": "bakery.qc"
+  },
+  {
+   "source": "bakery.asset_gate",
+   "predicate": "CHECKED_BY",
+   "target": "art.furniture.script"
+  },
+  {
+   "source": "bakery.furniture",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "disc.armchair-refit",
+   "claim": "AD55"
+  },
+  {
+   "source": "bakery.furniture",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "disc.furniture-collision",
+   "claim": "AD56"
+  }
+ ]
+}

@@ -321,6 +321,10 @@ This graph is a dated snapshot.
 - Run `kg.py refine` to find redundant topics to merge and thin or long-axis topics that need research [llm.emeans] [llm.emeans-kg] [llm.communities].
 - Search locally with `kg.py query`; use `-g` for broad questions that need one note per community [llm.coverage].
 
+**Imported packages.** A package of claims from outside goes in `knowledge/sources/<name>/` and is imported with `ingest_seed.py`, never pasted into notes: its ids, sources and claim kinds stay attached, and later corrections go in `crosswalk.json` [art.ingest]. A note with a `scope` applies to that game only.
+
+**Before building an asset**, run `brief.py "<asset>" --game <game>`; after changing it or the graph, run `brief.py --test` [art.asset-brief].
+
 **Cataloging.** Every discovery, invention, script, skill and protocol goes into the graph, then gets screened for leads [art.catalog] [lead.provenance] [lead.memory-staleness]:
 1. Anything built in the repository gets a `kind: artifact` note: `path` (the files), `based_on` (the research it applies), and one lead, the most useful open question it raises.
 2. Anything learned by experiment gets a `kind: discovery` note whose source says how it was observed (tool, Studio or Blender version, date). Game sessions log these in the game's `.roblox/discoveries.md` for later cataloging here.

@@ -1,0 +1,2973 @@
+{
+ "package": "cozy-bakery",
+ "scope": "cozy_bakery",
+ "ingested_on": "2026-12-21",
+ "sources": {
+  "R-MESH": {
+   "title": "Roblox Creator Hub — General specifications",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/art/modeling/specifications",
+   "retrieved_on": "2026-12-21"
+  },
+  "R-TEX": {
+   "title": "Roblox Creator Hub — Texture specifications",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/art/modeling/texture-specifications",
+   "retrieved_on": "2026-12-21"
+  },
+  "R-PBR": {
+   "title": "Roblox Creator Hub — PBR textures",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/art/modeling/surface-appearance",
+   "retrieved_on": "2026-12-21"
+  },
+  "R-PBR-API": {
+   "title": "Roblox Creator Hub — SurfaceAppearance",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/reference/engine/classes/SurfaceAppearance",
+   "retrieved_on": "2026-12-21"
+  },
+  "R-ASSIGN": {
+   "title": "Roblox Creator Hub — Blender and Maya texture settings",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/art/modeling/assign-textures",
+   "retrieved_on": "2026-12-21"
+  },
+  "R-IMPORT": {
+   "title": "Roblox Creator Hub — Importer",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/studio/importer",
+   "retrieved_on": "2026-12-21"
+  },
+  "R-EXPORT": {
+   "title": "Roblox Creator Hub — Export settings",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/art/modeling/export-requirements",
+   "retrieved_on": "2026-12-21"
+  },
+  "R-PART": {
+   "title": "Roblox Creator Hub — Meshes",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/parts/meshes",
+   "retrieved_on": "2026-12-21"
+  },
+  "R-PERF": {
+   "title": "Roblox Creator Hub — Design for performance",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/performance-optimization/design",
+   "retrieved_on": "2026-12-21"
+  },
+  "R-OPT": {
+   "title": "Roblox Creator Hub — Improve performance",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/performance-optimization/improve",
+   "retrieved_on": "2026-12-21"
+  },
+  "R-PROFILE": {
+   "title": "Roblox Creator Hub — MicroProfiler",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/performance-optimization/microprofiler",
+   "retrieved_on": "2026-12-21"
+  },
+  "R-COLL": {
+   "title": "Roblox Creator Hub — CollisionFidelity",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/reference/engine/enums/CollisionFidelity",
+   "retrieved_on": "2026-12-21"
+  },
+  "R-PIVOT": {
+   "title": "Roblox Creator Hub — PVInstance",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/reference/engine/classes/PVInstance",
+   "retrieved_on": "2026-12-21"
+  },
+  "R-ALPHA": {
+   "title": "Roblox Creator Hub — AlphaMode",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/reference/engine/enums/AlphaMode",
+   "retrieved_on": "2026-12-21"
+  },
+  "B-BEVEL": {
+   "title": "Blender Manual — Bevel Modifier",
+   "type": "official_docs",
+   "where": "https://docs.blender.org/manual/id/5.0/modeling/modifiers/generate/bevel.html",
+   "retrieved_on": "2026-12-21"
+  },
+  "B-SHADE": {
+   "title": "Blender Manual — Shading",
+   "type": "official_docs",
+   "where": "https://docs.blender.org/manual/en/latest/scene_layout/object/editing/shading.html",
+   "retrieved_on": "2026-12-21"
+  },
+  "B-CURVE": {
+   "title": "Blender Manual — Curve Geometry",
+   "type": "official_docs",
+   "where": "https://docs.blender.org/manual/en/5.0/modeling/curves/properties/geometry.html",
+   "retrieved_on": "2026-12-21"
+  },
+  "B-UV": {
+   "title": "Blender Manual — Editing UVs",
+   "type": "official_docs",
+   "where": "https://docs.blender.org/manual/en/3.3/modeling/meshes/uv/editing.html",
+   "retrieved_on": "2026-12-21"
+  },
+  "B-BAKE": {
+   "title": "Blender Manual — Render Baking",
+   "type": "official_docs",
+   "where": "https://docs.blender.org/manual/en/latest/render/cycles/baking.html",
+   "retrieved_on": "2026-12-21"
+  },
+  "B-EVAL": {
+   "title": "Blender Python API — Dependencies and evaluated meshes",
+   "type": "official_docs",
+   "where": "https://docs.blender.org/api/5.0/bpy.types.Depsgraph.html",
+   "retrieved_on": "2026-12-21"
+  },
+  "B-BMESH": {
+   "title": "Blender Python API — BMesh Module",
+   "type": "official_docs",
+   "where": "https://docs.blender.org/api/current/bmesh.html",
+   "retrieved_on": "2026-12-21"
+  },
+  "MCP-TOOLS": {
+   "title": "Model Context Protocol — Tools specification",
+   "type": "official_docs",
+   "where": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+   "retrieved_on": "2026-12-21"
+  },
+  "A-STYLE": {
+   "title": "80 Level — Advice for Stylized 3D Art Production",
+   "type": "practitioner",
+   "where": "https://80.lv/articles/advice-for-stylized-3d-art-production",
+   "retrieved_on": "2026-12-21"
+  },
+  "A-FLOWER": {
+   "title": "80 Level — Making a Stylized Hand-Painted Flower Shop",
+   "type": "practitioner",
+   "where": "https://80.lv/articles/making-a-stylized-hand-painted-flower-shop",
+   "retrieved_on": "2026-12-21"
+  },
+  "A-BAKED": {
+   "title": "Sketchfab Community Blog — Viking Shield: Creating Stylized Textures Using Baked Maps",
+   "type": "practitioner",
+   "where": "https://sketchfab.com/blogs/community/viking-shield-creating-stylized-textures-using-baked-maps/",
+   "retrieved_on": "2026-12-21"
+  },
+  "A-FOOD": {
+   "title": "80 Level — Watercolor-Style 3D Coffee & Cookies Illustration in Blender",
+   "type": "practitioner",
+   "where": "https://80.lv/articles/delicious-latte-cookies-recreated-in-3d-with-a-watercolor-style",
+   "retrieved_on": "2026-12-21"
+  },
+  "P-REF": {
+   "title": "User-provided reference screenshots (IMG_2063–2069.webp)",
+   "type": "user_reference",
+   "where": "user:IMG_2063-2069 gameplay screenshots, 2026-12-20 (style only, not stored here)",
+   "retrieved_on": null
+  },
+  "P-V1": {
+   "title": "First generated model sheet (image(9).webp)",
+   "type": "project_evidence",
+   "where": "repo:references/bakery-test-v1-scene.png (matched by description)",
+   "retrieved_on": null
+  },
+  "P-V2": {
+   "title": "Intermediate generated pie/tart sheet (image(10).webp)",
+   "type": "project_evidence",
+   "where": "repo:references/bakery-test-v2-tarts.png (matched by description)",
+   "retrieved_on": null
+  },
+  "P-V3": {
+   "title": "Refined tart sheet (image(20261221-211615).webp)",
+   "type": "project_evidence",
+   "where": "repo:references/bakery-test-tarts.png (matched by description)",
+   "retrieved_on": null
+  },
+  "P-V4": {
+   "title": "Latest eight-recipe sheet (image(20261221-212941).webp)",
+   "type": "project_evidence",
+   "where": "repo:references/bakery-goods-views.png (matched by description, and by its save time: 2026-12-21 21:29:41 UTC in both names)",
+   "retrieved_on": null
+  },
+  "P-GUIDE": {
+   "title": "Earlier Cozy Bakery - Roblox 3D Asset Style Guide.md",
+   "type": "project_evidence",
+   "where": "repo:references/cozy-bakery-guide.md",
+   "retrieved_on": null
+  }
+ },
+ "entities": {
+  "style": {
+   "note": "bakery.style",
+   "merged": false,
+   "name": "Cozy bakery cartoon low-poly",
+   "type": "StyleProfile",
+   "recipe": null,
+   "aliases": [
+    "cozy stylized",
+    "storybook bakery",
+    "tactile toy-like",
+    "cartoony low-poly"
+   ]
+  },
+  "food": {
+   "note": "bakery.food",
+   "merged": false,
+   "name": "Baked goods",
+   "type": "AssetFamily",
+   "recipe": null,
+   "aliases": [
+    "pastry",
+    "bakery food",
+    "food",
+    "baked good",
+    "pastry"
+   ]
+  },
+  "furniture": {
+   "note": "bakery.furniture",
+   "merged": false,
+   "name": "Cottage bakery furniture",
+   "type": "AssetFamily",
+   "recipe": null,
+   "aliases": [
+    "bakery props",
+    "café furniture",
+    "chair",
+    "table",
+    "bench",
+    "stool",
+    "counter",
+    "shelf unit",
+    "furniture set",
+    "furniture"
+   ]
+  },
+  "appliance": {
+   "note": "bakery.appliance",
+   "merged": false,
+   "name": "Bakery equipment",
+   "type": "AssetFamily",
+   "recipe": null,
+   "aliases": [
+    "oven",
+    "mixer",
+    "display case",
+    "display cabinet",
+    "display case",
+    "cabinet",
+    "oven",
+    "mixer",
+    "fridge",
+    "showcase",
+    "display",
+    "appliance"
+   ]
+  },
+  "silhouette": {
+   "note": "bakery.silhouette",
+   "merged": false,
+   "name": "Silhouette readability",
+   "type": "ArtConcept",
+   "recipe": null,
+   "aliases": [
+    "shape language",
+    "thumbnail readability"
+   ]
+  },
+  "chunk": {
+   "note": "bakery.chunk",
+   "merged": false,
+   "name": "Selective chunky exaggeration",
+   "type": "ArtConcept",
+   "recipe": null,
+   "aliases": [
+    "toy proportions",
+    "puffy"
+   ]
+  },
+  "hierarchy": {
+   "note": "bakery.hierarchy",
+   "merged": false,
+   "name": "Primary-secondary-tertiary detail hierarchy",
+   "type": "ArtConcept",
+   "recipe": null,
+   "aliases": [
+    "visual hierarchy"
+   ]
+  },
+  "round": {
+   "note": "bakery.round",
+   "merged": false,
+   "name": "Material-dependent edge softness",
+   "type": "Technique",
+   "recipe": null,
+   "aliases": [
+    "bevel",
+    "rounded profile"
+   ]
+  },
+  "smooth": {
+   "note": "ref.bakery.shading",
+   "merged": true,
+   "name": "Controlled normals and smoothing",
+   "type": "Technique",
+   "recipe": null,
+   "aliases": [
+    "shade smooth",
+    "sharp edges",
+    "weighted normal"
+   ]
+  },
+  "crust": {
+   "note": "bakery.crust",
+   "merged": false,
+   "name": "Golden baked crust",
+   "type": "MaterialRole",
+   "recipe": null,
+   "aliases": [
+    "toasted dough",
+    "pastry shell"
+   ]
+  },
+  "fill": {
+   "note": "bakery.fill",
+   "merged": false,
+   "name": "Differentiated filling",
+   "type": "MaterialRole",
+   "recipe": null,
+   "aliases": [
+    "custard",
+    "jam",
+    "cream"
+   ]
+  },
+  "fruit": {
+   "note": "bakery.fruit",
+   "merged": false,
+   "name": "Stylized fruit garnish",
+   "type": "MaterialRole",
+   "recipe": null,
+   "aliases": [
+    "berries",
+    "strawberries"
+   ]
+  },
+  "toast": {
+   "note": "bakery.toast",
+   "merged": false,
+   "name": "Broad baked coloration",
+   "type": "Technique",
+   "recipe": null,
+   "aliases": [
+    "painted gradient",
+    "caramelization",
+    "warm recess shading"
+   ]
+  },
+  "texture": {
+   "note": "bakery.texture",
+   "merged": false,
+   "name": "Low-frequency painterly surface variation",
+   "type": "Technique",
+   "recipe": null,
+   "aliases": [
+    "hand-painted textures",
+    "stylized albedo"
+   ]
+  },
+  "uv": {
+   "note": "bl.uv",
+   "merged": true,
+   "name": "UV layout and atlas",
+   "type": "Technique",
+   "recipe": null,
+   "aliases": [
+    "UV mapping",
+    "texel density",
+    "island padding"
+   ]
+  },
+  "bake": {
+   "note": "bl.tex.bake",
+   "merged": true,
+   "name": "Texture baking",
+   "type": "Technique",
+   "recipe": null,
+   "aliases": [
+    "Cycles render baking",
+    "procedural-to-image"
+   ]
+  },
+  "fabric": {
+   "note": "bakery.fabric",
+   "merged": false,
+   "name": "Patterned textile",
+   "type": "MaterialRole",
+   "recipe": null,
+   "aliases": [
+    "gingham",
+    "stripes",
+    "cushion",
+    "runner",
+    "tablecloth",
+    "gingham",
+    "cushion"
+   ]
+  },
+  "wood": {
+   "note": "bakery.wood",
+   "merged": false,
+   "name": "Matte warm wooden structure",
+   "type": "MaterialRole",
+   "recipe": null,
+   "aliases": [
+    "painted wood"
+   ]
+  },
+  "tart": {
+   "note": "bakery.tart",
+   "merged": false,
+   "name": "Open tart / pie",
+   "type": "Recipe",
+   "recipe": "berry_tart",
+   "aliases": [
+    "fruit tart",
+    "blueberry tart",
+    "tart",
+    "pie"
+   ]
+  },
+  "macaron": {
+   "note": "bakery.macaron",
+   "merged": false,
+   "name": "Macaron",
+   "type": "Recipe",
+   "recipe": "macaron",
+   "aliases": [
+    "shells",
+    "ruffled feet"
+   ]
+  },
+  "bun": {
+   "note": "bakery.bun",
+   "merged": false,
+   "name": "Cinnamon roll",
+   "type": "Recipe",
+   "recipe": "cinnamon_roll",
+   "aliases": [
+    "spiral bun",
+    "cinnamon roll",
+    "cinnamon bun"
+   ]
+  },
+  "croissant": {
+   "note": "bakery.croissant",
+   "merged": false,
+   "name": "Croissant",
+   "type": "Recipe",
+   "recipe": "croissant",
+   "aliases": [
+    "crescent pastry"
+   ]
+  },
+  "cake": {
+   "note": "bakery.cake",
+   "merged": false,
+   "name": "Layer cake slice",
+   "type": "Recipe",
+   "recipe": "cake_slice",
+   "aliases": [
+    "strawberry cake",
+    "cake slice",
+    "strawberry cake",
+    "cake"
+   ]
+  },
+  "muffin": {
+   "note": "bakery.muffin",
+   "merged": false,
+   "name": "Muffin",
+   "type": "Recipe",
+   "recipe": "blueberry_muffin",
+   "aliases": [
+    "blueberry muffin"
+   ]
+  },
+  "cookie": {
+   "note": "bakery.cookie",
+   "merged": false,
+   "name": "Chocolate chip cookie",
+   "type": "Recipe",
+   "recipe": "chocolate_chip_cookie",
+   "aliases": [
+    "cookie"
+   ]
+  },
+  "profile": {
+   "note": "bakery.profile",
+   "merged": false,
+   "name": "Radial profile mesh",
+   "type": "Technique",
+   "recipe": null,
+   "aliases": [
+    "lathe",
+    "ring mesh",
+    "radial scallop"
+   ]
+  },
+  "sweep": {
+   "note": "bakery.sweep",
+   "merged": false,
+   "name": "Variable-radius curve sweep",
+   "type": "Technique",
+   "recipe": null,
+   "aliases": [
+    "curve bevel",
+    "spiral",
+    "taper"
+   ]
+  },
+  "placement": {
+   "note": "bakery.placement",
+   "merged": false,
+   "name": "Surface-constrained garnish placement",
+   "type": "Technique",
+   "recipe": null,
+   "aliases": [
+    "seeded scatter",
+    "contact",
+    "shelf",
+    "tray",
+    "shelf slot"
+   ]
+  },
+  "variant": {
+   "note": "perf.variants",
+   "merged": true,
+   "name": "Shared meshes and palette variants",
+   "type": "PipelineConcept",
+   "recipe": null,
+   "aliases": [
+    "recipe family",
+    "recolor",
+    "reuse",
+    "repeated",
+    "reuse",
+    "many copies"
+   ]
+  },
+  "pbr": {
+   "note": "rbx.pbr",
+   "merged": true,
+   "name": "Roblox SurfaceAppearance",
+   "type": "PlatformConcept",
+   "recipe": null,
+   "aliases": [
+    "PBR",
+    "ColorMap",
+    "RoughnessMap",
+    "NormalMap",
+    "MetalnessMap"
+   ]
+  },
+  "mesh": {
+   "note": "asset.specs",
+   "merged": true,
+   "name": "Roblox MeshPart",
+   "type": "PlatformConcept",
+   "recipe": null,
+   "aliases": [
+    "mesh specifications"
+   ]
+  },
+  "import": {
+   "note": "asset.importer",
+   "merged": true,
+   "name": "Blender-to-Roblox import",
+   "type": "PipelineConcept",
+   "recipe": null,
+   "aliases": [
+    "FBX",
+    "3D Importer"
+   ]
+  },
+  "pivot": {
+   "note": "ref.bakery.function",
+   "merged": true,
+   "name": "Placement and articulation pivots",
+   "type": "Technique",
+   "recipe": null,
+   "aliases": [
+    "PivotTo",
+    "GetPivot",
+    "anchors"
+   ]
+  },
+  "collision": {
+   "note": "asset.collision",
+   "merged": true,
+   "name": "Simplified collision",
+   "type": "Technique",
+   "recipe": null,
+   "aliases": [
+    "CollisionFidelity",
+    "proxy"
+   ]
+  },
+  "performance": {
+   "note": "perf.instancing",
+   "merged": true,
+   "name": "Runtime performance",
+   "type": "QualityConcept",
+   "recipe": null,
+   "aliases": [
+    "draw calls",
+    "memory",
+    "frame time",
+    "performance",
+    "repeated"
+   ]
+  },
+  "evidence": {
+   "note": "bakery.evidence",
+   "merged": false,
+   "name": "Reference and iteration evidence",
+   "type": "QualityConcept",
+   "recipe": null,
+   "aliases": [
+    "visual target",
+    "asset approval"
+   ]
+  },
+  "plastic": {
+   "note": "bakery.plastic",
+   "merged": false,
+   "name": "Molded-plastic appearance",
+   "type": "FailureMode",
+   "recipe": null,
+   "aliases": [
+    "uniform specular",
+    "synthetic food"
+   ]
+  },
+  "generic": {
+   "note": "bakery.generic",
+   "merged": false,
+   "name": "Generic minimalist low-poly",
+   "type": "FailureMode",
+   "recipe": null,
+   "aliases": [
+    "thin furniture",
+    "primitive masses"
+   ]
+  },
+  "realism": {
+   "note": "bakery.realism",
+   "merged": false,
+   "name": "Photorealistic microtexture",
+   "type": "FailureMode",
+   "recipe": null,
+   "aliases": [
+    "speckling",
+    "pores",
+    "noise"
+   ]
+  },
+  "qc": {
+   "note": "bakery.qc",
+   "merged": false,
+   "name": "Multi-view asset validation",
+   "type": "PipelineConcept",
+   "recipe": null,
+   "aliases": [
+    "visual QC",
+    "geometry QC"
+   ]
+  },
+  "llm": {
+   "note": "art.skill.lowpoly",
+   "merged": true,
+   "name": "LLM-first asset production",
+   "type": "PipelineConcept",
+   "recipe": null,
+   "aliases": [
+    "Blender MCP",
+    "Roblox MCP",
+    "tool-assisted modeling"
+   ]
+  },
+  "mcp": {
+   "note": "rbx.mcp.tools",
+   "merged": true,
+   "name": "Runtime tool capability discovery",
+   "type": "PipelineConcept",
+   "recipe": null,
+   "aliases": [
+    "MCP tools/list",
+    "tool contracts"
+   ]
+  },
+  "benchmark": {
+   "note": "bakery.benchmark",
+   "merged": false,
+   "name": "Representative scene benchmark",
+   "type": "QualityConcept",
+   "recipe": null,
+   "aliases": [
+    "baseline mobile",
+    "inventory thumbnail"
+   ]
+  },
+  "stylepack": {
+   "note": "art.bakery.goods",
+   "merged": true,
+   "name": "Current eight-recipe visual target",
+   "type": "ProjectArtifact",
+   "recipe": null,
+   "aliases": [
+    "approved direction",
+    "latest contact sheet"
+   ]
+  },
+  "priority": {
+   "note": "bakery.priority",
+   "merged": false,
+   "name": "Style constraint precedence",
+   "type": "PipelineConcept",
+   "recipe": null,
+   "aliases": [
+    "project preferences",
+    "official limits"
+   ]
+  },
+  "cut": {
+   "note": "bakery.cut",
+   "merged": false,
+   "name": "Cut-state geometry",
+   "type": "Technique",
+   "recipe": null,
+   "aliases": [
+    "pie wedge",
+    "cut face"
+   ]
+  },
+  "reward": {
+   "note": "bakery.reward",
+   "merged": false,
+   "name": "Separate quality-state effects",
+   "type": "PipelineConcept",
+   "recipe": null,
+   "aliases": [
+    "rarity VFX",
+    "glow"
+   ]
+  },
+  "checks": {
+   "note": "art.lowpoly.tiles",
+   "merged": true,
+   "name": "Procedural patterned textiles",
+   "type": "Technique",
+   "recipe": null,
+   "aliases": [
+    "physical repeat scale",
+    "UV tile"
+   ]
+  },
+  "render": {
+   "note": "bakery.render",
+   "merged": false,
+   "name": "Neutral review lighting",
+   "type": "Technique",
+   "recipe": null,
+   "aliases": [
+    "orthographic contact sheet",
+    "render parity"
+   ]
+  }
+ },
+ "claims": {
+  "C001": {
+   "subject": "style",
+   "predicate": "HAS_FAMILY",
+   "object": "food",
+   "kind": "project_rule",
+   "statement": "Baked goods use soft organic forms, clearly separated edible layers, and selectively richer color than the furniture.",
+   "sources": [
+    "P-REF",
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "refined",
+   "by": "bakery.plushie_factory",
+   "note": "Still true of their shapes. In Build a Plushie Factory the plushies are the main product and get the most attention; baked goods are decoration."
+  },
+  "C002": {
+   "subject": "style",
+   "predicate": "HAS_FAMILY",
+   "object": "furniture",
+   "kind": "project_rule",
+   "statement": "Furniture uses substantial rigid supports and orderly construction, softened edges, and distinctive cozy accents. The latest approved visual direction for food does not establish final approval of furniture.",
+   "sources": [
+    "P-REF",
+    "P-V1"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "refined",
+   "by": "bakery.plushie_factory",
+   "note": "The user has since approved the cottage chair and table and the five furniture pilot pieces, the armchair with a correction."
+  },
+  "C003": {
+   "subject": "furniture",
+   "predicate": "INCLUDES",
+   "object": "appliance",
+   "kind": "project_rule",
+   "statement": "Equipment maintains the chunky construction grammar but requires specific functional landmarks such as cavity, door, bowl, controls, and usable work surfaces.",
+   "sources": [
+    "P-REF",
+    "P-GUIDE"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C004": {
+   "subject": "style",
+   "predicate": "PRIORITIZES",
+   "object": "silhouette",
+   "kind": "project_rule",
+   "statement": "A recognizable untextured silhouette precedes surface decoration; low-poly is not equivalent to visually low-detail.",
+   "sources": [
+    "P-V1",
+    "P-V4",
+    "A-STYLE"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C005": {
+   "subject": "silhouette",
+   "predicate": "USES",
+   "object": "chunk",
+   "kind": "project_rule",
+   "statement": "Amplify a few identifying proportions: thickness of structural supports, cushion puff, crust rim, filling band, pastry lobes and garnish size. Avoid enlarging every dimension equally.",
+   "sources": [
+    "P-REF",
+    "P-V3",
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C006": {
+   "subject": "style",
+   "predicate": "USES",
+   "object": "hierarchy",
+   "kind": "project_rule",
+   "statement": "Reserve the most detail for identity and function: overall form first; major structural or recipe divisions second; sparse garnish or accents third.",
+   "sources": [
+    "P-REF",
+    "P-GUIDE",
+    "A-FLOWER"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C007": {
+   "subject": "round",
+   "predicate": "REQUIRES",
+   "object": "smooth",
+   "kind": "project_rule",
+   "statement": "Rigid structural parts retain broad planar faces; food and cushions warrant broad smooth curves; sharpen only genuine material and construction changes.",
+   "sources": [
+    "P-REF",
+    "P-V4",
+    "B-SHADE"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C008": {
+   "subject": "furniture",
+   "predicate": "USES",
+   "object": "wood",
+   "kind": "project_rule",
+   "statement": "Large matte warm wood or painted-wood color areas; surface grain is optional and restrained. Avoid realistic scratches and thin modern legs.",
+   "sources": [
+    "P-REF",
+    "P-V1"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "refined",
+   "by": "bakery.material_grammar",
+   "note": "Grain is now expected on wood: soft, broad and along the plank, never as noise."
+  },
+  "C009": {
+   "subject": "furniture",
+   "predicate": "USES",
+   "object": "fabric",
+   "kind": "project_rule",
+   "statement": "Patterned cushions or a cloth runner are high-value cottage cues for a suitable furniture family; textile can remain plain where the furniture has another compelling motif.",
+   "sources": [
+    "P-REF",
+    "P-V1"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "refined",
+   "by": "bakery.object_identity",
+   "note": "Cottage is one furniture family among several to come. Patterns, hearts and bows are options, and the player chooses the theme by colour."
+  },
+  "C010": {
+   "subject": "fabric",
+   "predicate": "USES",
+   "object": "checks",
+   "kind": "heuristic",
+   "statement": "Use a shared physical pattern period across compatible cushions and benches; create checks or stripes through texture, not one mesh per colored cell.",
+   "sources": [
+    "P-REF",
+    "P-GUIDE"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current",
+   "note": "Not met yet: the chair cushion's check is 0.19 studs, the tablecloth's 0.22."
+  },
+  "C011": {
+   "subject": "food",
+   "predicate": "USES",
+   "object": "toast",
+   "kind": "project_rule",
+   "statement": "Vary dough from light gold on raised surfaces to amber and deeper warm recesses. Use broad patches rather than high-frequency realistic dots.",
+   "sources": [
+    "P-REF",
+    "P-V2",
+    "P-V3",
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C012": {
+   "subject": "toast",
+   "predicate": "REALIZED_BY",
+   "object": "texture",
+   "kind": "heuristic",
+   "statement": "Use large painted value/color transitions linked to geometry, sometimes procedural masks baked to image; keep directional lighting and specular highlights largely under runtime control.",
+   "sources": [
+    "P-V4",
+    "A-BAKED",
+    "A-FLOWER",
+    "B-BAKE"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "refined",
+   "by": "ref.bakery.polish",
+   "note": "The user later asked for soft illustrative highlights, so this project does paint one gentle key light into food colours; keep it broad and leave sharp highlights to Roblox."
+  },
+  "C013": {
+   "subject": "plastic",
+   "predicate": "MITIGATED_BY",
+   "object": "toast",
+   "kind": "diagnostic",
+   "statement": "Uniform golden surfaces and smooth specular highlights can resemble molded plastic. First add restrained toasted gradients, selective seam value and material differentiation rather than global noise.",
+   "sources": [
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "confirmed",
+   "by": "disc.bakery-materials",
+   "note": "The user's brief also rules out glossy plastic. In Studio, SmoothPlastic adds white glints; Plastic does not."
+  },
+  "C014": {
+   "subject": "realism",
+   "predicate": "MITIGATED_BY",
+   "object": "texture",
+   "kind": "diagnostic",
+   "statement": "Earlier tart crusts had excessive fine speckles; the more successful iteration used broad shape and tonal cues. Reduce microtexture while preserving broad gradients.",
+   "sources": [
+    "P-V2",
+    "P-V3"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "confirmed",
+   "by": "ref.bakery.cartoon",
+   "note": "The user asked for 50-70% less microtexture and speckling, then for the remaining noise to go too."
+  },
+  "C015": {
+   "subject": "generic",
+   "predicate": "MITIGATED_BY",
+   "object": "chunk",
+   "kind": "diagnostic",
+   "statement": "The first chair, table and tart were too thin, plain or primitive. Strengthen structure and recipe-specific landmarks before adding details.",
+   "sources": [
+    "P-V1",
+    "P-REF"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "confirmed",
+   "by": "ref.bakery.detail",
+   "note": "The user called them too generic, thin, minimalist and flat, and asked for parts 20-35% heavier, distinctive outlines and patterned cloth."
+  },
+  "C016": {
+   "subject": "food",
+   "predicate": "USES",
+   "object": "crust",
+   "kind": "project_rule",
+   "statement": "Dough is a nonmetallic, relatively matte, tactile surface; substantial crust has a visible profile and meaningful top edge.",
+   "sources": [
+    "P-V3",
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C017": {
+   "subject": "food",
+   "predicate": "USES",
+   "object": "fill",
+   "kind": "project_rule",
+   "statement": "Filling is clearly differentiated from dough in color and profile; slightly softer highlights or curved surface detail may distinguish it, without mirror-like gloss.",
+   "sources": [
+    "P-V2",
+    "P-V3",
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C018": {
+   "subject": "food",
+   "predicate": "USES",
+   "object": "fruit",
+   "kind": "project_rule",
+   "statement": "Make fruit plump, edible and identifiable. Blueberries should suggest the calyx instead of a deep bowl; strawberry slices need thickness, vivid skin and pale interior.",
+   "sources": [
+    "P-V2",
+    "P-V3",
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C019": {
+   "subject": "fruit",
+   "predicate": "USES",
+   "object": "placement",
+   "kind": "heuristic",
+   "statement": "Constrain toppings to the food surface and partially embed them. Seed slight changes in size, pose and position; preserve pattern intent, no floating or intersection artifacts.",
+   "sources": [
+    "P-V4",
+    "P-GUIDE"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C020": {
+   "subject": "tart",
+   "predicate": "USES",
+   "object": "profile",
+   "kind": "heuristic",
+   "statement": "Construct a closed shallow radial shell with a stable base, inset filling, continuous scalloped or rolled rim, and real rim volume. Avoid disconnected rim spheres.",
+   "sources": [
+    "P-V3",
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C021": {
+   "subject": "tart",
+   "predicate": "USES",
+   "object": "cut",
+   "kind": "heuristic",
+   "statement": "If a sliced gameplay state is required, generate actual cross-section thickness, cap the cut and keep footprint/pivot consistent with whole state; do not simply hide a wedge.",
+   "sources": [
+    "P-REF",
+    "P-GUIDE"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C022": {
+   "subject": "macaron",
+   "predicate": "USES",
+   "object": "profile",
+   "kind": "project_rule",
+   "statement": "Two softly rounded shell caps, a thick centered cream band, and a thin irregular foot region give the recipe identity. Keep relief localized and shells broadly smooth.",
+   "sources": [
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C023": {
+   "subject": "bun",
+   "predicate": "USES",
+   "object": "sweep",
+   "kind": "heuristic",
+   "statement": "Use a variable-radius dough spiral or original shaped fold with puffy visible cross-sections and warm cinnamon separation. Avoid a mechanical, uniform concentric coil.",
+   "sources": [
+    "P-V4",
+    "P-REF",
+    "B-CURVE"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C024": {
+   "subject": "croissant",
+   "predicate": "USES",
+   "object": "sweep",
+   "kind": "heuristic",
+   "statement": "Use a bent tapered centerline with larger middle segments and narrowing tips; retain a crescent and two to four strong layered ridges. Avoid straight cone-stack silhouettes.",
+   "sources": [
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "refined",
+   "by": "art.bakery.goods",
+   "note": "The accepted croissant has seven stepped rolls."
+  },
+  "C025": {
+   "subject": "muffin",
+   "predicate": "USES",
+   "object": "profile",
+   "kind": "project_rule",
+   "statement": "Distinct tapered fluted wrapper or base plus an overhanging soft dome; distribute fruit accents on the dome and embed them rather than arranging as dots on a flat disk.",
+   "sources": [
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C026": {
+   "subject": "cake",
+   "predicate": "USES",
+   "object": "hierarchy",
+   "kind": "project_rule",
+   "statement": "Wedge with actual sponge/filling strata, thick but smooth frosting cap, readable cut face, and a few oversized edible garnishes; avoid copying a reference-specific garnish arrangement.",
+   "sources": [
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C027": {
+   "subject": "cookie",
+   "predicate": "USES",
+   "object": "placement",
+   "kind": "project_rule",
+   "statement": "Flattened rounded irregular dough disk with recognizable chocolate pieces embedded in the top surface; subtly vary edge shape and chip size.",
+   "sources": [
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C028": {
+   "subject": "food",
+   "predicate": "HAS_RECIPE",
+   "object": "tart",
+   "kind": "project_rule",
+   "statement": "The current style set includes two open tart flavors.",
+   "sources": [
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C029": {
+   "subject": "food",
+   "predicate": "HAS_RECIPE",
+   "object": "macaron",
+   "kind": "project_rule",
+   "statement": "The current style set includes a purple macaron with a pale filling.",
+   "sources": [
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C030": {
+   "subject": "food",
+   "predicate": "HAS_RECIPE",
+   "object": "bun",
+   "kind": "project_rule",
+   "statement": "The current style set includes a spiral cinnamon roll.",
+   "sources": [
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C031": {
+   "subject": "food",
+   "predicate": "HAS_RECIPE",
+   "object": "croissant",
+   "kind": "project_rule",
+   "statement": "The current style set includes a curved tapered croissant.",
+   "sources": [
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C032": {
+   "subject": "food",
+   "predicate": "HAS_RECIPE",
+   "object": "cake",
+   "kind": "project_rule",
+   "statement": "The current style set includes a strawberry cake wedge.",
+   "sources": [
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C033": {
+   "subject": "food",
+   "predicate": "HAS_RECIPE",
+   "object": "muffin",
+   "kind": "project_rule",
+   "statement": "The current style set includes a blueberry muffin.",
+   "sources": [
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C034": {
+   "subject": "food",
+   "predicate": "HAS_RECIPE",
+   "object": "cookie",
+   "kind": "project_rule",
+   "statement": "The current style set includes a chocolate chip cookie.",
+   "sources": [
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C035": {
+   "subject": "stylepack",
+   "predicate": "CALIBRATES",
+   "object": "style",
+   "kind": "project_evidence",
+   "statement": "Use the latest eight-recipe render sheet as the food look anchor; earlier unsuccessful sheets are counterexamples, not templates. No mesh data or import test was provided.",
+   "sources": [
+    "P-V1",
+    "P-V2",
+    "P-V3",
+    "P-V4"
+   ],
+   "scope": "visual_only",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "superseded",
+   "by": "disc.studio-bakery",
+   "note": "Still the food look anchor, but its last sentence is out of date: the recipes, measured triangle counts and a Studio import exist."
+  },
+  "C036": {
+   "subject": "food",
+   "predicate": "USES",
+   "object": "reward",
+   "kind": "project_rule",
+   "statement": "Normal-quality goods should not glow by default. Separate reward presentation effects from the reusable recipe asset.",
+   "sources": [
+    "P-REF",
+    "P-GUIDE"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C037": {
+   "subject": "mesh",
+   "predicate": "REQUIRES",
+   "object": "qc",
+   "kind": "official_fact",
+   "statement": "The published general Roblox geometry specification caps an individual mesh at 20,000 triangles, calls for closed geometry with volume, and advises quad topology where possible rather than n-gons. Avatar asset categories have separate requirements.",
+   "sources": [
+    "R-MESH"
+   ],
+   "scope": "general_3d_assets",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current",
+   "checked_on": "2026-12-21"
+  },
+  "C038": {
+   "subject": "uv",
+   "predicate": "REQUIRED_BY",
+   "object": "pbr",
+   "kind": "official_fact",
+   "statement": "Roblox texture guidance specifies one UV set per component, UV coordinates within 0–1, a 1024×1024 texture-map ceiling, and permits overlapping UVs.",
+   "sources": [
+    "R-TEX"
+   ],
+   "scope": "documented_texture_pipeline",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "contradicted",
+   "by": "asset.texres",
+   "note": "Checked 2026-12-21: the page now allows images up to 4096 x 4096 and still gives 1024 x 1024 for PBR maps. Read 1024 as the PBR-map limit. Our palette is 512.",
+   "checked_on": "2026-12-21"
+  },
+  "C039": {
+   "subject": "pbr",
+   "predicate": "USES",
+   "object": "texture",
+   "kind": "official_fact",
+   "statement": "SurfaceAppearance provides color, normal, roughness and metalness mapping; the documented texture formats also cover emissive masks. Tangent-space normal maps use OpenGL orientation.",
+   "sources": [
+    "R-TEX",
+    "R-PBR",
+    "R-PBR-API"
+   ],
+   "scope": "documented_texture_pipeline",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current",
+   "checked_on": "2026-12-21"
+  },
+  "C040": {
+   "subject": "uv",
+   "predicate": "SUPPORTS",
+   "object": "checks",
+   "kind": "heuristic",
+   "statement": "Keep Roblox export UVs in the documented 0–1 range; repeat a textile pattern as an image inside the atlas or a baked texture, not an assumption that arbitrary out-of-range coordinates will import correctly.",
+   "sources": [
+    "R-TEX",
+    "P-GUIDE"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C041": {
+   "subject": "bake",
+   "predicate": "REQUIRES",
+   "object": "uv",
+   "kind": "official_fact",
+   "statement": "Blender Cycles can bake procedural or lighting information to images; baking needs a UV map and an active image target or supported color attribute target.",
+   "sources": [
+    "B-BAKE"
+   ],
+   "scope": "Blender_version_review",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current",
+   "checked_on": "2026-12-21"
+  },
+  "C042": {
+   "subject": "bake",
+   "predicate": "REALIZES",
+   "object": "texture",
+   "kind": "heuristic",
+   "statement": "For food, create reusable masks from height, radial position, fold or seam relationships, and low-frequency noise, then bake chosen base color to UV images. Optional AO is a subtle painting guide, not a required separate Roblox AO input.",
+   "sources": [
+    "B-BAKE",
+    "A-BAKED",
+    "R-PBR-API"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "refined",
+   "by": "art.lowpoly.tiles",
+   "note": "This toolkit paints the masks straight into a shared palette image in Python, so no Cycles bake is needed."
+  },
+  "C043": {
+   "subject": "round",
+   "predicate": "SUPPORTED_BY",
+   "object": "smooth",
+   "kind": "official_fact",
+   "statement": "Blender bevel controls edge width and segment count; smoothing alters surface-normal interpolation but not the actual silhouette. Use enough profile segments where the silhouette truly changes.",
+   "sources": [
+    "B-BEVEL",
+    "B-SHADE"
+   ],
+   "scope": "Blender_version_review",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current",
+   "checked_on": "2026-12-21"
+  },
+  "C044": {
+   "subject": "sweep",
+   "predicate": "SUPPORTED_BY",
+   "object": "profile",
+   "kind": "official_fact",
+   "statement": "Blender curves can receive a bevel cross-section with adjustable depth/resolution and sealed ends; verify converted/exported mesh topology.",
+   "sources": [
+    "B-CURVE"
+   ],
+   "scope": "Blender_5_0",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current",
+   "checked_on": "2026-12-21"
+  },
+  "C045": {
+   "subject": "uv",
+   "predicate": "REQUIRES",
+   "object": "qc",
+   "kind": "official_fact",
+   "statement": "Blender UV packing can arrange islands with an explicit separation margin; preserve sufficient texture padding for sampling and inspect seams.",
+   "sources": [
+    "B-UV"
+   ],
+   "scope": "Blender_3_3_docs_validate_version",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current",
+   "checked_on": "2026-12-21"
+  },
+  "C046": {
+   "subject": "import",
+   "predicate": "PRODUCES",
+   "object": "mesh",
+   "kind": "official_fact",
+   "statement": "The Blender-to-Studio workflow supports mesh import; Roblox documents FBX export and importer controls for up/forward axis, unit interpretation and optional mesh merging.",
+   "sources": [
+    "R-IMPORT",
+    "R-EXPORT",
+    "R-PART"
+   ],
+   "scope": "documented_3d_pipeline",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "refined",
+   "by": "asset.gltf-hierarchy",
+   "note": "FBX is the documented export route; the importer page also lists glTF, and our GLB route is the one tested here.",
+   "checked_on": "2026-12-21"
+  },
+  "C047": {
+   "subject": "import",
+   "predicate": "REQUIRES",
+   "object": "pbr",
+   "kind": "heuristic",
+   "statement": "Do not assume arbitrary Blender shader-node networks export. Bake portable images, inspect supported texture connections, and verify the material in Studio after import.",
+   "sources": [
+    "R-ASSIGN",
+    "B-BAKE"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C048": {
+   "subject": "pivot",
+   "predicate": "SUPPORTS",
+   "object": "placement",
+   "kind": "official_fact",
+   "statement": "Roblox exposes GetPivot and PivotTo for runtime pivot-based placement on applicable instances; author a meaningful local origin and verify imported coordinates.",
+   "sources": [
+    "R-PIVOT"
+   ],
+   "scope": "Roblox_API",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current",
+   "checked_on": "2026-12-21"
+  },
+  "C049": {
+   "subject": "collision",
+   "predicate": "SUPPORTS",
+   "object": "performance",
+   "kind": "heuristic",
+   "statement": "Choose simple collision fidelity or proxies for repeated food, seating, and counters; test actual avatar/access and shelf interactions. Keep decorative fruit and cloth nonblocking where permitted by gameplay.",
+   "sources": [
+    "R-COLL",
+    "P-GUIDE"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C050": {
+   "subject": "variant",
+   "predicate": "SUPPORTS",
+   "object": "performance",
+   "kind": "official_fact",
+   "statement": "Roblox recommends reusing identical underlying mesh IDs rather than importing duplicates to enable rendering reuse. Actual batching must be measured in the scene.",
+   "sources": [
+    "R-OPT",
+    "R-PERF"
+   ],
+   "scope": "Roblox_runtime",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current",
+   "checked_on": "2026-12-21"
+  },
+  "C051": {
+   "subject": "pbr",
+   "predicate": "SUPPORTS",
+   "object": "variant",
+   "kind": "official_fact",
+   "statement": "SurfaceAppearance supports color tinting, and documented AlphaMode options include TintMask. A compatible tint scheme may avoid unique recolor textures.",
+   "sources": [
+    "R-PBR",
+    "R-ALPHA"
+   ],
+   "scope": "Roblox_runtime",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current",
+   "checked_on": "2026-12-21"
+  },
+  "C052": {
+   "subject": "performance",
+   "predicate": "MEASURED_BY",
+   "object": "benchmark",
+   "kind": "official_fact",
+   "statement": "Choose a baseline device and test visual quality, memory and performance in real representative scenes. MicroProfiler provides frame-task timings.",
+   "sources": [
+    "R-PERF",
+    "R-PROFILE"
+   ],
+   "scope": "Roblox_runtime",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current",
+   "checked_on": "2026-12-21"
+  },
+  "C053": {
+   "subject": "performance",
+   "predicate": "CONSTRAINS",
+   "object": "mesh",
+   "kind": "official_fact",
+   "statement": "Roblox performance documentation recommends avoiding unnecessary unique meshes, excessive precise render fidelity, numerous shadows and overlapping transparency.",
+   "sources": [
+    "R-OPT",
+    "R-PERF"
+   ],
+   "scope": "Roblox_runtime",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current",
+   "checked_on": "2026-12-21"
+  },
+  "C054": {
+   "subject": "qc",
+   "predicate": "INSPECTS",
+   "object": "mesh",
+   "kind": "heuristic",
+   "statement": "Compare modifier-aware triangle counts, bounds, material slots, UV sets, topology, and contact planes. Check both the authored file and actual imported result.",
+   "sources": [
+    "B-EVAL",
+    "B-BMESH",
+    "R-MESH",
+    "R-IMPORT"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "implemented",
+   "by": "art.lowpoly.checks"
+  },
+  "C055": {
+   "subject": "qc",
+   "predicate": "USES",
+   "object": "render",
+   "kind": "project_rule",
+   "statement": "Review a neutral three-quarter view, front/side/top, untextured silhouette, small thumbnail, material views and in-engine gameplay lighting. Use fixed camera/exposure between versions.",
+   "sources": [
+    "P-V1",
+    "P-V3",
+    "P-V4",
+    "P-GUIDE"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "implemented",
+   "by": "art.style-check"
+  },
+  "C056": {
+   "subject": "render",
+   "predicate": "TESTS",
+   "object": "silhouette",
+   "kind": "project_rule",
+   "statement": "The small previews in the final contact sheet retain recipe identity; use this as visual evidence, not a guarantee that all Roblox inventory views will match.",
+   "sources": [
+    "P-V4"
+   ],
+   "scope": "visual_only",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C057": {
+   "subject": "evidence",
+   "predicate": "SUPPORTS",
+   "object": "priority",
+   "kind": "project_rule",
+   "statement": "Official platform restrictions override art heuristics; later user style feedback overrides earlier suggestions; untested numeric targets are experiments, not engine facts.",
+   "sources": [
+    "P-GUIDE",
+    "P-V2",
+    "P-V3",
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C058": {
+   "subject": "llm",
+   "predicate": "USES",
+   "object": "mcp",
+   "kind": "heuristic",
+   "statement": "Discover connected tools, argument schemas, filesystem and approval scope, and negotiate actual capabilities before choosing a Blender or Roblox execution path. Do not invent a server-specific operation.",
+   "sources": [
+    "MCP-TOOLS"
+   ],
+   "scope": "tool_deployment_specific",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C059": {
+   "subject": "llm",
+   "predicate": "REQUIRES",
+   "object": "qc",
+   "kind": "project_rule",
+   "statement": "An LLM should generate procedural assets in reversible stages, render evidence, measure the result, and make one controlled change per refinement rather than regenerating all accepted assets.",
+   "sources": [
+    "P-V1",
+    "P-V3",
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C060": {
+   "subject": "style",
+   "predicate": "CONSTRAINS",
+   "object": "llm",
+   "kind": "project_rule",
+   "statement": "Keep the current food style target while independently designing new geometry, textures, motifs and assets rather than reproducing another game's specific asset.",
+   "sources": [
+    "P-REF",
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C061": {
+   "subject": "profile",
+   "predicate": "SUPPORTS",
+   "object": "round",
+   "kind": "heuristic",
+   "statement": "For a regular low-poly circular profile choose enough radial samples to keep the outer contour softly segmented. Smooth normals cannot erase silhouette corners.",
+   "sources": [
+    "B-SHADE",
+    "P-V2",
+    "P-V3"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "C062": {
+   "subject": "variant",
+   "predicate": "PRESERVES",
+   "object": "stylepack",
+   "kind": "project_rule",
+   "statement": "Reuse a recipe's shape grammar across flavors, modifying meaningful garnish/material cues instead of producing unrelated food forms.",
+   "sources": [
+    "P-V4"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  }
+ },
+ "leads": {
+  "L01": {
+   "question": "How can a radial section generate stable pastry shells and scallops?",
+   "steps": "Parametric radial rings; periodic radius perturbation; profile construction; cap triangulation; nonmanifold check.",
+   "done_when": "One deterministic shell generator with three silhouette variants and checked triangle counts.",
+   "priority": "high",
+   "entities": [
+    "profile",
+    "tart",
+    "crust"
+   ],
+   "sources": [
+    "P-V4",
+    "B-BMESH",
+    "R-MESH"
+   ]
+  },
+  "L02": {
+   "question": "How can a cinnamon roll be swept as coherent puffy dough?",
+   "steps": "Archimedean vs logarithmic spiral; taper; cross-section frame; end cap; self-clearance; cinnamon seam mask.",
+   "done_when": "Three spiral shapes plus evaluated mesh and contact sheet; compare seam width.",
+   "priority": "high",
+   "entities": [
+    "bun",
+    "sweep",
+    "toast"
+   ],
+   "sources": [
+    "B-CURVE",
+    "P-V4"
+   ]
+  },
+  "L03": {
+   "question": "How can a crescent croissant be made distinctive without looking like stacked cones?",
+   "steps": "Variable radius sweep; curved spine; asymmetric taper; layered ridge masks; silhouette test.",
+   "done_when": "One crescent mesh with visible taper and three controlled shading variants.",
+   "priority": "high",
+   "entities": [
+    "croissant",
+    "sweep",
+    "silhouette"
+   ],
+   "sources": [
+    "B-CURVE",
+    "P-V4"
+   ]
+  },
+  "L04": {
+   "question": "How can a macaron retain tiny foot detail with low cost?",
+   "steps": "Radial profile; foot relief band; texture-only vs geometry; mips; seam placement.",
+   "done_when": "A/B geometry and painted-foot variants; 96px and close render.",
+   "priority": "medium",
+   "entities": [
+    "macaron",
+    "profile",
+    "texture"
+   ],
+   "sources": [
+    "P-V4",
+    "B-BAKE"
+   ]
+  },
+  "L05": {
+   "question": "How can muffin wrappers and cake frosting be procedural without excessive geometry?",
+   "steps": "Low-frequency corrugation; tapered profile; frosting edge profile; cut faces; material island layout.",
+   "done_when": "Closed wedge and muffin prototypes; thumbnail and topology review.",
+   "priority": "medium",
+   "entities": [
+    "muffin",
+    "cake",
+    "profile",
+    "uv"
+   ],
+   "sources": [
+    "P-V4",
+    "R-MESH"
+   ]
+  },
+  "L06": {
+   "question": "What creates credible edible-looking fruit at game scale?",
+   "steps": "Blueberry calyx; strawberry cut-face thickness; seeds as atlas marks; local normals; palette contrast.",
+   "done_when": "Berry and strawberry mesh/material modules at three screen sizes.",
+   "priority": "high",
+   "entities": [
+    "fruit",
+    "placement",
+    "silhouette"
+   ],
+   "sources": [
+    "P-V3",
+    "P-V4"
+   ]
+  },
+  "L07": {
+   "question": "How can garnish be placed stably and reproducibly?",
+   "steps": "Ray casting; surface normal alignment; controlled embedding; seeded Poisson-like spacing; collision avoidance.",
+   "done_when": "Deterministic seeds; no floating or penetrating beyond intended depth.",
+   "priority": "high",
+   "entities": [
+    "placement",
+    "fruit",
+    "llm"
+   ],
+   "sources": [
+    "P-V4",
+    "B-BMESH"
+   ]
+  },
+  "L08": {
+   "question": "Which low-frequency gradients make dough look baked instead of plastic?",
+   "steps": "Convex raised highlights; height and radial masks; fold coordinates; warm crease colors; noise frequency.",
+   "done_when": "A/B comparison with flat base, broad paint, and micro-noise; user chooses preferred treatment.",
+   "priority": "high",
+   "entities": [
+    "toast",
+    "plastic",
+    "texture"
+   ],
+   "sources": [
+    "B-BAKE",
+    "A-BAKED",
+    "P-V4"
+   ]
+  },
+  "L09": {
+   "question": "Which material settings preserve cartoon food in actual Roblox lighting?",
+   "steps": "Diffuse vs glaze highlight; roughness; nonmetal; ColorMap; environment specular scale; mobile graphics settings.",
+   "done_when": "Controlled bake/import/render matrix under selected in-game lighting.",
+   "priority": "high",
+   "entities": [
+    "pbr",
+    "toast",
+    "fill",
+    "render"
+   ],
+   "sources": [
+    "R-PBR",
+    "R-PBR-API"
+   ]
+  },
+  "L10": {
+   "question": "What is the smallest viable food texture and map set?",
+   "steps": "256/512/1024; color-only versus roughness and normal; mips; memory; atlas.",
+   "done_when": "Measure small previews, close renders and actual memory; record source texture budgets as policy only after tests.",
+   "priority": "high",
+   "entities": [
+    "uv",
+    "pbr",
+    "performance"
+   ],
+   "sources": [
+    "R-TEX",
+    "R-PERF"
+   ],
+   "needs": "256 and 1024 px versions uploaded and compared; colour-only at 512 px works today"
+  },
+  "L11": {
+   "question": "How do normal policy and bevel settings affect furniture?",
+   "steps": "Scale application; modifier width; angle limit; weighted normals alternative; export split normals; corner silhouette.",
+   "done_when": "Chair leg and tabletop swatches across 1–2 segments, verified after export.",
+   "priority": "high",
+   "entities": [
+    "round",
+    "smooth",
+    "furniture"
+   ],
+   "sources": [
+    "B-BEVEL",
+    "B-SHADE",
+    "R-IMPORT"
+   ]
+  },
+  "L12": {
+   "question": "How do we create a furniture style as distinctive as the food pack?",
+   "steps": "Chunky proportions; crest/back motifs; support thickness; fabric patterns; companion bench; avatar fit.",
+   "done_when": "New matching original chair/table/bench trio; user approval required before locking style.",
+   "priority": "high",
+   "entities": [
+    "furniture",
+    "fabric",
+    "wood",
+    "chunk"
+   ],
+   "sources": [
+    "P-REF",
+    "P-V1"
+   ],
+   "needs": "a matching bench; the chair and table look is approved and fits a seated avatar"
+  },
+  "L13": {
+   "question": "How should repeating fabric patterns remain consistent across furniture sizes?",
+   "steps": "Physical repeat scale; UV seam alignment; single 0–1 UV; pattern atlas; filtering.",
+   "done_when": "Chair and bench with same cell dimensions and correctly aligned cloth.",
+   "priority": "high",
+   "entities": [
+    "fabric",
+    "checks",
+    "uv"
+   ],
+   "sources": [
+    "R-TEX",
+    "B-UV"
+   ],
+   "needs": "one shared check size for chair, bench and cloth, then a side-by-side render"
+  },
+  "L14": {
+   "question": "How should a tablecloth be constructed for gameplay furniture?",
+   "steps": "Thin closed shell; limited drape folds; placement plane; separate cloth; opaque pattern bake.",
+   "done_when": "Three-quarter and side view plus Studio tabletop placement test.",
+   "priority": "medium",
+   "entities": [
+    "fabric",
+    "furniture",
+    "pivot"
+   ],
+   "sources": [
+    "R-MESH",
+    "P-REF"
+   ]
+  },
+  "L15": {
+   "question": "How should glass display cases balance visibility and overdraw?",
+   "steps": "Opaque frame; viewing panel; shelf spacing; transparent layering; AlphaMode; glass-free variant.",
+   "done_when": "A/B display scene with repeat food and frame-time comparison.",
+   "priority": "medium",
+   "entities": [
+    "appliance",
+    "pbr",
+    "performance"
+   ],
+   "sources": [
+    "R-PERF",
+    "R-ALPHA",
+    "P-REF"
+   ],
+   "needs": "frame times on a phone; draw calls are measured"
+  },
+  "L16": {
+   "question": "How should functional appliances be split and animated?",
+   "steps": "Static chassis; hinge CFrame; bowl anchor; open/closed clearance; attachment transform; replication.",
+   "done_when": "Testable oven door motion and food slots; verify with Roblox MCP only if exposed.",
+   "priority": "high",
+   "entities": [
+    "appliance",
+    "pivot",
+    "llm"
+   ],
+   "sources": [
+    "R-PIVOT",
+    "R-IMPORT"
+   ]
+  },
+  "L17": {
+   "question": "How should recipe cut-state mesh reuse work?",
+   "steps": "Wedge topology; closed faces; original footprint; slice extraction; placement anchors; texture seam.",
+   "done_when": "Whole, partial and slice models with clean cross-section and shared style.",
+   "priority": "medium",
+   "entities": [
+    "cut",
+    "tart",
+    "qc"
+   ],
+   "sources": [
+    "R-MESH",
+    "P-REF"
+   ],
+   "needs": "a painted tart in whole, partial and slice form; plain cut shells already close cleanly"
+  },
+  "L18": {
+   "question": "How do we automate evaluated geometry quality checks in Blender?",
+   "steps": "Dependency graph; evaluated temporary mesh; BMesh manifold/degenerate tests; UV count; triangle tessellation; bounds.",
+   "done_when": "Version-pinned script returning machine-readable measured metrics, not guessed counts.",
+   "priority": "high",
+   "entities": [
+    "qc",
+    "llm",
+    "mesh"
+   ],
+   "sources": [
+    "B-EVAL",
+    "B-BMESH",
+    "R-MESH"
+   ]
+  },
+  "L19": {
+   "question": "How do we guarantee Blender-to-Studio scale and pivot parity?",
+   "steps": "Axis transforms; source units; Studio importer; origin; attachments; transforms; fixture objects.",
+   "done_when": "One known-size cube, chair and tray import round-trip with measured dimensions and pivot.",
+   "priority": "high",
+   "entities": [
+    "import",
+    "pivot",
+    "qc"
+   ],
+   "sources": [
+    "R-IMPORT",
+    "R-EXPORT",
+    "R-PIVOT"
+   ]
+  },
+  "L20": {
+   "question": "How do materials survive Blender-to-Roblox conversion?",
+   "steps": "Principled/image node connection; procedural bake; tangent-space convention; image color spaces; alpha; material grouping.",
+   "done_when": "Small numbered material fixture with saved Blender and Studio results.",
+   "priority": "high",
+   "entities": [
+    "import",
+    "pbr",
+    "bake"
+   ],
+   "sources": [
+    "R-ASSIGN",
+    "R-PBR",
+    "B-BAKE"
+   ]
+  },
+  "L21": {
+   "question": "How much should recipe instances reuse identical IDs and materials?",
+   "steps": "Upload once; clone; palette changes; material splits; texture identity; batching measurement.",
+   "done_when": "Benchmark repeated foods at 12/48/120 displayed instances, track actual frame and memory.",
+   "priority": "high",
+   "entities": [
+    "variant",
+    "performance",
+    "benchmark"
+   ],
+   "sources": [
+    "R-OPT",
+    "R-PERF"
+   ]
+  },
+  "L22": {
+   "question": "What LOD and collision strategy is appropriate for repeated shelf goods?",
+   "steps": "Automatic versus Performance fidelity; minimal proxies; shadow controls; close-view silhouette; touch interaction.",
+   "done_when": "Representative scene under graphics levels and baseline device; no speculative platform thresholds.",
+   "priority": "high",
+   "entities": [
+    "collision",
+    "performance",
+    "benchmark"
+   ],
+   "sources": [
+    "R-COLL",
+    "R-OPT",
+    "R-PERF"
+   ],
+   "needs": "graphics levels on a baseline device"
+  },
+  "L23": {
+   "question": "How should an LLM maintain approved visual style across repeated generation?",
+   "steps": "Canonical sample set; positive/negative examples; project palette roles; stable prompt; change diff; approval states.",
+   "done_when": "A style-regression contact sheet and versioned decision log with user-approved snapshots.",
+   "priority": "high",
+   "entities": [
+    "stylepack",
+    "evidence",
+    "qc",
+    "llm"
+   ],
+   "sources": [
+    "P-V1",
+    "P-V2",
+    "P-V3",
+    "P-V4"
+   ]
+  },
+  "L24": {
+   "question": "What reusable tooling is actually available through the user's MCP servers?",
+   "steps": "List tools; inspect schemas; distinguish read/write; Blender version; Studio connection; execution constraints; failure receipts.",
+   "done_when": "Local capability inventory, version pin, dry-run on disposable asset; never assume connector-specific commands.",
+   "priority": "high",
+   "entities": [
+    "mcp",
+    "llm",
+    "qc"
+   ],
+   "sources": [
+    "MCP-TOOLS"
+   ]
+  },
+  "L25": {
+   "question": "How should a game-ready asset manifest link art, scripting and deployment?",
+   "steps": "Stable IDs; source paths; mesh IDs; palette roles; anchors; recipe tags; variant dependencies; revisions; verification state.",
+   "done_when": "Manifest schema and one real verified import record, avoid duplicating authoritative external IDs.",
+   "priority": "high",
+   "entities": [
+    "variant",
+    "pivot",
+    "llm"
+   ],
+   "sources": [
+    "R-PIVOT",
+    "R-OPT",
+    "P-GUIDE"
+   ]
+  },
+  "L26": {
+   "question": "How do we distinguish base food appearance from reward and cooking effects?",
+   "steps": "Material roles; optional tint; particles; time-bound VFX; render parity; emissive masks.",
+   "done_when": "Normal and reward render comparison with base mesh unchanged.",
+   "priority": "medium",
+   "entities": [
+    "reward",
+    "pbr",
+    "variant"
+   ],
+   "sources": [
+    "R-PBR",
+    "R-ALPHA",
+    "P-REF"
+   ],
+   "needs": "a normal and a reward version side by side in Studio"
+  },
+  "L27": {
+   "question": "Can controlled style evaluation be automated without confusing lighting with geometry?",
+   "steps": "Fixed neutral camera; orthographic silhouette; normal/albedo views; thumbnail crops; human preference gate; image similarity limitations.",
+   "done_when": "Versioned visual regression fixtures; human comparison, not a similarity-only pass.",
+   "priority": "high",
+   "entities": [
+    "render",
+    "qc",
+    "evidence"
+   ],
+   "sources": [
+    "P-V4",
+    "P-GUIDE"
+   ]
+  },
+  "L28": {
+   "question": "How can UV island padding and color atlas design avoid visible seams?",
+   "steps": "UV stretch; atlas padding; color dilation; mip distance; island scale; overlap policy.",
+   "done_when": "A textured-atlas test with visible seams checked near and far in Studio.",
+   "priority": "medium",
+   "entities": [
+    "uv",
+    "texture",
+    "qc"
+   ],
+   "sources": [
+    "R-TEX",
+    "B-UV"
+   ]
+  },
+  "L29": {
+   "question": "How can the full bakery scene be profiled before scaling catalog size?",
+   "steps": "Scene density; visibility; draw calls; CPU/GPU frame time; memory; shadows; transparency; avatar count.",
+   "done_when": "Baseline device data, reproducible scene and budget derived from measured performance.",
+   "priority": "high",
+   "entities": [
+    "performance",
+    "benchmark",
+    "appliance"
+   ],
+   "sources": [
+    "R-PERF",
+    "R-OPT",
+    "R-PROFILE"
+   ],
+   "needs": "a baseline phone and a full bakery scene"
+  },
+  "L30": {
+   "question": "What are the durable visual cues separating whimsical from photorealistic or excessively flat food?",
+   "steps": "Analyze successful and failed sheets; compare mass, pattern scale, hue/value, silhouette and surface detail; record user preference.",
+   "done_when": "A labeled visual difference matrix with approved and rejected render pairs.",
+   "priority": "high",
+   "entities": [
+    "style",
+    "plastic",
+    "generic",
+    "realism",
+    "evidence"
+   ],
+   "sources": [
+    "P-V1",
+    "P-V2",
+    "P-V3",
+    "P-V4",
+    "A-STYLE"
+   ]
+  },
+  "L31": {
+   "question": "How should standardized scale and physical interactions be scripted for shelf and tray assets?",
+   "steps": "Manifest local CFrames; bounds; stable slot ordering; PivotTo; collision checks; server authority for game state.",
+   "done_when": "Place items in slots at every orientation and verify overlap/access, then store validated offsets.",
+   "priority": "high",
+   "entities": [
+    "pivot",
+    "placement",
+    "variant"
+   ],
+   "sources": [
+    "R-PIVOT",
+    "R-IMPORT"
+   ]
+  },
+  "L32": {
+   "question": "Where should procedural texture work end and authored painting begin?",
+   "steps": "Compare manually painted swatches, analytic masks, AO-assisted paint and noise; portability; art QA.",
+   "done_when": "Three methods for one original tart and one original chair with documented quality/cost comparison.",
+   "priority": "medium",
+   "entities": [
+    "texture",
+    "bake",
+    "toast",
+    "wood"
+   ],
+   "sources": [
+    "A-STYLE",
+    "A-BAKED",
+    "B-BAKE"
+   ],
+   "needs": "one hand-painted tart or chair to compare with"
+  }
+ },
+ "relations": [
+  {
+   "source": "bakery.style",
+   "predicate": "HAS_FAMILY",
+   "target": "bakery.food",
+   "claim": "C001"
+  },
+  {
+   "source": "bakery.style",
+   "predicate": "HAS_FAMILY",
+   "target": "bakery.furniture",
+   "claim": "C002"
+  },
+  {
+   "source": "bakery.furniture",
+   "predicate": "INCLUDES",
+   "target": "bakery.appliance",
+   "claim": "C003"
+  },
+  {
+   "source": "bakery.style",
+   "predicate": "PRIORITIZES",
+   "target": "bakery.silhouette",
+   "claim": "C004"
+  },
+  {
+   "source": "bakery.silhouette",
+   "predicate": "USES",
+   "target": "bakery.chunk",
+   "claim": "C005"
+  },
+  {
+   "source": "bakery.style",
+   "predicate": "USES",
+   "target": "bakery.hierarchy",
+   "claim": "C006"
+  },
+  {
+   "source": "bakery.round",
+   "predicate": "REQUIRES",
+   "target": "ref.bakery.shading",
+   "claim": "C007"
+  },
+  {
+   "source": "bakery.furniture",
+   "predicate": "USES",
+   "target": "bakery.wood",
+   "claim": "C008"
+  },
+  {
+   "source": "bakery.furniture",
+   "predicate": "USES",
+   "target": "bakery.fabric",
+   "claim": "C009"
+  },
+  {
+   "source": "bakery.fabric",
+   "predicate": "USES",
+   "target": "art.lowpoly.tiles",
+   "claim": "C010"
+  },
+  {
+   "source": "bakery.food",
+   "predicate": "USES",
+   "target": "bakery.toast",
+   "claim": "C011"
+  },
+  {
+   "source": "bakery.toast",
+   "predicate": "REALIZED_BY",
+   "target": "bakery.texture",
+   "claim": "C012"
+  },
+  {
+   "source": "bakery.plastic",
+   "predicate": "MITIGATED_BY",
+   "target": "bakery.toast",
+   "claim": "C013"
+  },
+  {
+   "source": "bakery.realism",
+   "predicate": "MITIGATED_BY",
+   "target": "bakery.texture",
+   "claim": "C014"
+  },
+  {
+   "source": "bakery.generic",
+   "predicate": "MITIGATED_BY",
+   "target": "bakery.chunk",
+   "claim": "C015"
+  },
+  {
+   "source": "bakery.food",
+   "predicate": "USES",
+   "target": "bakery.crust",
+   "claim": "C016"
+  },
+  {
+   "source": "bakery.food",
+   "predicate": "USES",
+   "target": "bakery.fill",
+   "claim": "C017"
+  },
+  {
+   "source": "bakery.food",
+   "predicate": "USES",
+   "target": "bakery.fruit",
+   "claim": "C018"
+  },
+  {
+   "source": "bakery.fruit",
+   "predicate": "USES",
+   "target": "bakery.placement",
+   "claim": "C019"
+  },
+  {
+   "source": "bakery.tart",
+   "predicate": "USES",
+   "target": "bakery.profile",
+   "claim": "C020"
+  },
+  {
+   "source": "bakery.tart",
+   "predicate": "USES",
+   "target": "bakery.cut",
+   "claim": "C021"
+  },
+  {
+   "source": "bakery.macaron",
+   "predicate": "USES",
+   "target": "bakery.profile",
+   "claim": "C022"
+  },
+  {
+   "source": "bakery.bun",
+   "predicate": "USES",
+   "target": "bakery.sweep",
+   "claim": "C023"
+  },
+  {
+   "source": "bakery.croissant",
+   "predicate": "USES",
+   "target": "bakery.sweep",
+   "claim": "C024"
+  },
+  {
+   "source": "bakery.muffin",
+   "predicate": "USES",
+   "target": "bakery.profile",
+   "claim": "C025"
+  },
+  {
+   "source": "bakery.cake",
+   "predicate": "USES",
+   "target": "bakery.hierarchy",
+   "claim": "C026"
+  },
+  {
+   "source": "bakery.cookie",
+   "predicate": "USES",
+   "target": "bakery.placement",
+   "claim": "C027"
+  },
+  {
+   "source": "bakery.food",
+   "predicate": "HAS_RECIPE",
+   "target": "bakery.tart",
+   "claim": "C028"
+  },
+  {
+   "source": "bakery.food",
+   "predicate": "HAS_RECIPE",
+   "target": "bakery.macaron",
+   "claim": "C029"
+  },
+  {
+   "source": "bakery.food",
+   "predicate": "HAS_RECIPE",
+   "target": "bakery.bun",
+   "claim": "C030"
+  },
+  {
+   "source": "bakery.food",
+   "predicate": "HAS_RECIPE",
+   "target": "bakery.croissant",
+   "claim": "C031"
+  },
+  {
+   "source": "bakery.food",
+   "predicate": "HAS_RECIPE",
+   "target": "bakery.cake",
+   "claim": "C032"
+  },
+  {
+   "source": "bakery.food",
+   "predicate": "HAS_RECIPE",
+   "target": "bakery.muffin",
+   "claim": "C033"
+  },
+  {
+   "source": "bakery.food",
+   "predicate": "HAS_RECIPE",
+   "target": "bakery.cookie",
+   "claim": "C034"
+  },
+  {
+   "source": "art.bakery.goods",
+   "predicate": "CALIBRATES",
+   "target": "bakery.style",
+   "claim": "C035"
+  },
+  {
+   "source": "bakery.food",
+   "predicate": "USES",
+   "target": "bakery.reward",
+   "claim": "C036"
+  },
+  {
+   "source": "asset.specs",
+   "predicate": "REQUIRES",
+   "target": "bakery.qc",
+   "claim": "C037"
+  },
+  {
+   "source": "bl.uv",
+   "predicate": "REQUIRED_BY",
+   "target": "rbx.pbr",
+   "claim": "C038"
+  },
+  {
+   "source": "rbx.pbr",
+   "predicate": "USES",
+   "target": "bakery.texture",
+   "claim": "C039"
+  },
+  {
+   "source": "bl.uv",
+   "predicate": "SUPPORTS",
+   "target": "art.lowpoly.tiles",
+   "claim": "C040"
+  },
+  {
+   "source": "bl.tex.bake",
+   "predicate": "REQUIRES",
+   "target": "bl.uv",
+   "claim": "C041"
+  },
+  {
+   "source": "bl.tex.bake",
+   "predicate": "REALIZES",
+   "target": "bakery.texture",
+   "claim": "C042"
+  },
+  {
+   "source": "bakery.round",
+   "predicate": "SUPPORTED_BY",
+   "target": "ref.bakery.shading",
+   "claim": "C043"
+  },
+  {
+   "source": "bakery.sweep",
+   "predicate": "SUPPORTED_BY",
+   "target": "bakery.profile",
+   "claim": "C044"
+  },
+  {
+   "source": "bl.uv",
+   "predicate": "REQUIRES",
+   "target": "bakery.qc",
+   "claim": "C045"
+  },
+  {
+   "source": "asset.importer",
+   "predicate": "PRODUCES",
+   "target": "asset.specs",
+   "claim": "C046"
+  },
+  {
+   "source": "asset.importer",
+   "predicate": "REQUIRES",
+   "target": "rbx.pbr",
+   "claim": "C047"
+  },
+  {
+   "source": "ref.bakery.function",
+   "predicate": "SUPPORTS",
+   "target": "bakery.placement",
+   "claim": "C048"
+  },
+  {
+   "source": "asset.collision",
+   "predicate": "SUPPORTS",
+   "target": "perf.instancing",
+   "claim": "C049"
+  },
+  {
+   "source": "perf.variants",
+   "predicate": "SUPPORTS",
+   "target": "perf.instancing",
+   "claim": "C050"
+  },
+  {
+   "source": "rbx.pbr",
+   "predicate": "SUPPORTS",
+   "target": "perf.variants",
+   "claim": "C051"
+  },
+  {
+   "source": "perf.instancing",
+   "predicate": "MEASURED_BY",
+   "target": "bakery.benchmark",
+   "claim": "C052"
+  },
+  {
+   "source": "perf.instancing",
+   "predicate": "CONSTRAINS",
+   "target": "asset.specs",
+   "claim": "C053"
+  },
+  {
+   "source": "bakery.qc",
+   "predicate": "INSPECTS",
+   "target": "asset.specs",
+   "claim": "C054"
+  },
+  {
+   "source": "bakery.qc",
+   "predicate": "USES",
+   "target": "bakery.render",
+   "claim": "C055"
+  },
+  {
+   "source": "bakery.render",
+   "predicate": "TESTS",
+   "target": "bakery.silhouette",
+   "claim": "C056"
+  },
+  {
+   "source": "bakery.evidence",
+   "predicate": "SUPPORTS",
+   "target": "bakery.priority",
+   "claim": "C057"
+  },
+  {
+   "source": "art.skill.lowpoly",
+   "predicate": "USES",
+   "target": "rbx.mcp.tools",
+   "claim": "C058"
+  },
+  {
+   "source": "art.skill.lowpoly",
+   "predicate": "REQUIRES",
+   "target": "bakery.qc",
+   "claim": "C059"
+  },
+  {
+   "source": "bakery.style",
+   "predicate": "CONSTRAINS",
+   "target": "art.skill.lowpoly",
+   "claim": "C060"
+  },
+  {
+   "source": "bakery.profile",
+   "predicate": "SUPPORTS",
+   "target": "bakery.round",
+   "claim": "C061"
+  },
+  {
+   "source": "perf.variants",
+   "predicate": "PRESERVES",
+   "target": "art.bakery.goods",
+   "claim": "C062"
+  },
+  {
+   "source": "bakery.style",
+   "predicate": "PRODUCED_WITH",
+   "target": "art.skill.lowpoly"
+  },
+  {
+   "source": "bakery.style",
+   "predicate": "REFINES",
+   "target": "ref.bakery"
+  },
+  {
+   "source": "bakery.food",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.lowpoly.food"
+  },
+  {
+   "source": "bakery.food",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.bakery.goods"
+  },
+  {
+   "source": "bakery.furniture",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.bakery"
+  },
+  {
+   "source": "bakery.furniture",
+   "predicate": "CONSTRAINED_BY",
+   "target": "ref.bakery.function"
+  },
+  {
+   "source": "bakery.appliance",
+   "predicate": "CONSTRAINED_BY",
+   "target": "ref.bakery.function"
+  },
+  {
+   "source": "bakery.appliance",
+   "predicate": "ARTICULATED_WITH",
+   "target": "disc.bakery-slots"
+  },
+  {
+   "source": "bakery.silhouette",
+   "predicate": "CHECKED_BY",
+   "target": "art.style-check"
+  },
+  {
+   "source": "bakery.round",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.lowpoly.prop"
+  },
+  {
+   "source": "bakery.round",
+   "predicate": "USES",
+   "target": "bl.modifiers"
+  },
+  {
+   "source": "bakery.fruit",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.lowpoly.food"
+  },
+  {
+   "source": "bakery.toast",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.lowpoly.tiles"
+  },
+  {
+   "source": "bakery.toast",
+   "predicate": "REFINED_BY",
+   "target": "ref.bakery.polish"
+  },
+  {
+   "source": "bakery.texture",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.lowpoly.tiles"
+  },
+  {
+   "source": "bakery.texture",
+   "predicate": "USES",
+   "target": "bl.ramps"
+  },
+  {
+   "source": "bakery.fabric",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.lowpoly.tiles"
+  },
+  {
+   "source": "bakery.tart",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.bakery"
+  },
+  {
+   "source": "bakery.macaron",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.bakery.goods"
+  },
+  {
+   "source": "bakery.bun",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.bakery.goods"
+  },
+  {
+   "source": "bakery.bun",
+   "predicate": "CONSTRAINED_BY",
+   "target": "disc.coil-loft"
+  },
+  {
+   "source": "bakery.croissant",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.bakery.goods"
+  },
+  {
+   "source": "bakery.cake",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.bakery.goods"
+  },
+  {
+   "source": "bakery.muffin",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.bakery.goods"
+  },
+  {
+   "source": "bakery.cookie",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.bakery.goods"
+  },
+  {
+   "source": "bakery.profile",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.lowpoly.prop"
+  },
+  {
+   "source": "bakery.profile",
+   "predicate": "USES",
+   "target": "bl.bmesh"
+  },
+  {
+   "source": "bakery.profile",
+   "predicate": "TESTED_BY",
+   "target": "disc.bakery-params"
+  },
+  {
+   "source": "bakery.sweep",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.lowpoly.prop"
+  },
+  {
+   "source": "bakery.sweep",
+   "predicate": "CONSTRAINED_BY",
+   "target": "disc.coil-loft"
+  },
+  {
+   "source": "bakery.sweep",
+   "predicate": "TESTED_BY",
+   "target": "disc.bakery-params"
+  },
+  {
+   "source": "bakery.placement",
+   "predicate": "CHECKED_BY",
+   "target": "art.lowpoly.checks"
+  },
+  {
+   "source": "bakery.placement",
+   "predicate": "RELATES_TO",
+   "target": "gd.floating"
+  },
+  {
+   "source": "bakery.placement",
+   "predicate": "TESTED_BY",
+   "target": "disc.bakery-slots"
+  },
+  {
+   "source": "bakery.plastic",
+   "predicate": "MITIGATED_BY",
+   "target": "disc.bakery-materials"
+  },
+  {
+   "source": "bakery.qc",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.lowpoly.checks"
+  },
+  {
+   "source": "bakery.qc",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.style-check"
+  },
+  {
+   "source": "bakery.qc",
+   "predicate": "RELATES_TO",
+   "target": "gd.gates"
+  },
+  {
+   "source": "bakery.benchmark",
+   "predicate": "USES",
+   "target": "art.verify.snapshot"
+  },
+  {
+   "source": "bakery.benchmark",
+   "predicate": "TESTED_BY",
+   "target": "disc.bakery-reuse"
+  },
+  {
+   "source": "bakery.priority",
+   "predicate": "REFINES",
+   "target": "ref.bakery"
+  },
+  {
+   "source": "bakery.cut",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.lowpoly.prop"
+  },
+  {
+   "source": "bakery.cut",
+   "predicate": "TESTED_BY",
+   "target": "disc.bakery-params"
+  },
+  {
+   "source": "bakery.reward",
+   "predicate": "RELATES_TO",
+   "target": "ref.outline-cost"
+  },
+  {
+   "source": "bakery.reward",
+   "predicate": "RELATES_TO",
+   "target": "ref.fx"
+  },
+  {
+   "source": "bakery.render",
+   "predicate": "RELATES_TO",
+   "target": "ref.icons"
+  },
+  {
+   "source": "bakery.style",
+   "predicate": "REFINED_BY",
+   "target": "bakery.plushie_factory",
+   "claim": "C002"
+  },
+  {
+   "source": "bakery.toast",
+   "predicate": "REFINED_BY",
+   "target": "ref.bakery.polish",
+   "claim": "C012"
+  },
+  {
+   "source": "bakery.croissant",
+   "predicate": "REFINED_BY",
+   "target": "art.bakery.goods",
+   "claim": "C024"
+  },
+  {
+   "source": "art.bakery.goods",
+   "predicate": "SUPERSEDED_BY",
+   "target": "disc.studio-bakery",
+   "claim": "C035"
+  },
+  {
+   "source": "bl.uv",
+   "predicate": "CONTRADICTED_BY",
+   "target": "asset.texres",
+   "claim": "C038"
+  },
+  {
+   "source": "bl.tex.bake",
+   "predicate": "REFINED_BY",
+   "target": "art.lowpoly.tiles",
+   "claim": "C042"
+  },
+  {
+   "source": "asset.importer",
+   "predicate": "REFINED_BY",
+   "target": "asset.gltf-hierarchy",
+   "claim": "C046"
+  },
+  {
+   "source": "bakery.qc",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.lowpoly.checks",
+   "claim": "C054"
+  },
+  {
+   "source": "bakery.qc",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "art.style-check",
+   "claim": "C055"
+  },
+  {
+   "source": "bakery.plastic",
+   "predicate": "CONFIRMED_BY",
+   "target": "disc.bakery-materials",
+   "claim": "C013"
+  },
+  {
+   "source": "bakery.realism",
+   "predicate": "CONFIRMED_BY",
+   "target": "ref.bakery.cartoon",
+   "claim": "C014"
+  },
+  {
+   "source": "bakery.generic",
+   "predicate": "CONFIRMED_BY",
+   "target": "ref.bakery.detail",
+   "claim": "C015"
+  },
+  {
+   "source": "bakery.style",
+   "predicate": "REFINED_BY",
+   "target": "bakery.plushie_factory",
+   "claim": "C001"
+  },
+  {
+   "source": "bakery.furniture",
+   "predicate": "REFINED_BY",
+   "target": "bakery.material_grammar",
+   "claim": "C008"
+  },
+  {
+   "source": "bakery.furniture",
+   "predicate": "REFINED_BY",
+   "target": "bakery.object_identity",
+   "claim": "C009"
+  }
+ ]
+}

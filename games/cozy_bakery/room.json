@@ -1,0 +1,30 @@
+{
+  "game": "cozy_bakery",
+  "size": [40, 9, 9.5],
+  "camera": [
+    {"from": [0.8, -30, 13], "to": [0.8, 0, 1.6], "lens": 42, "ratio": 0.42},
+    {"from": [-4.4, -17, 7.4], "to": [-4.6, 0, 1.55], "lens": 38, "ratio": 0.6}
+  ],
+  "items": [
+    {"id": "shelf", "recipe": "bakery_plush_shelf", "at": [-9.6, 3.1, 0], "yaw": 8},
+    {"id": "narwhal", "recipe": "plush_decor_narwhal", "on": "shelf.SlotUpperLeft", "yaw": 12},
+    {"id": "penguin", "recipe": "plush_decor_penguin", "on": "shelf.SlotUpperRight"},
+    {"id": "cat", "recipe": "plush_decor_cat", "on": "shelf.SlotLowerLeft"},
+    {"id": "shelf_roll", "recipe": "cinnamon_roll", "on": "shelf.SlotLowerRight"},
+    {"id": "basket", "recipe": "bakery_toy_basket", "at": [-4.9, 2.4, 0], "yaw": 6},
+    {"id": "basket_penguin", "recipe": "plush_decor_penguin", "on": "basket.Slot1", "yaw": 10},
+    {"id": "basket_cat", "recipe": "plush_decor_cat", "on": "basket.Slot2", "yaw": 60},
+    {"id": "armchair", "recipe": "bakery_armchair", "at": [-0.4, 2.5, 0], "yaw": 14},
+    {"id": "tea_table", "recipe": "bakery_tea_table", "at": [3.4, 2.1, 0]},
+    {"id": "cookie", "recipe": "chocolate_chip_cookie", "on": "tea_table.Slot1"},
+    {"id": "muffin", "recipe": "blueberry_muffin", "on": "tea_table.Slot2"},
+    {"id": "macaron", "recipe": "macaron", "on": "tea_table.Slot3"},
+    {"id": "table", "recipe": "bakery_table", "at": [8.2, 1.2, 0]},
+    {"id": "cake", "recipe": "cake_slice", "on": "table.TableTop", "offset": [-0.75, 0.1, 0], "yaw": 25},
+    {"id": "croissant", "recipe": "croissant", "on": "table.TableTop", "offset": [0.85, -0.2, 0], "yaw": -15},
+    {"id": "chair", "recipe": "bakery_chair", "at": [12, 1.2, 0], "yaw": -90},
+    {"id": "bear", "recipe": "plush_walk_bear", "at": [-7.7, -2.6, 0], "yaw": 24, "pose": ["Walk", 10]},
+    {"id": "rabbit", "recipe": "plush_walk_rabbit", "at": [-3.0, -3.0, 0], "yaw": 10, "pose": ["Walk", 22]},
+    {"id": "fox", "recipe": "plush_walk_fox", "at": [1.4, -2.6, 0], "yaw": 24, "pose": ["Walk", 8]}
+  ]
+}

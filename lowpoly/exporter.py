@@ -57,6 +57,9 @@ def export(obj_or_name, force=False):
     sidecar = {
         "name": obj.name,
         "game": game,
+        "sheet": obj.get("lp_sheet"),
+        # A picture of its own (lowpoly/velvet.py), used instead of the palette sheet.
+        "texture": obj.get("lp_texture"),
         "glb": path,
         "tris": report["tris"],
         "size_class": report["size_class"],
@@ -66,6 +69,9 @@ def export(obj_or_name, force=False):
         # (Blender x, z, -y). None: Studio's default center pivot.
         "pivot_offset_studs": _roblox_offset(obj.get("lp_pivot")),
         "outline_studs": obj.get("lp_outline", 0),
+        # Named attachment points, offsets from the bounding-box center, Roblox axes.
+        "attachments": {k: _roblox_offset(v) for k, v in (obj.get("lp_attachments") or {}).items()},
+        "category": obj.get("lp_category"),
         "recipe": obj.get("lp_recipe"),
         "seed": obj.get("lp_seed"),
     }
@@ -78,4 +84,7 @@ def _roblox_offset(p):
     if p is None:
         return None
     x, y, z = (float(c) for c in p)
-    return {"x": round(x, 3), "y": round(z, 3), "z": round(-y, 3)}
+    # The importer turns the model half round: Blender's front (-Y) comes in at
+    # Roblox's -Z, so both level axes change sign against plain glTF (measured
+    # on the cottage chair, 2026-12-21).
+    return {"x": round(-x, 3) + 0.0, "y": round(z, 3), "z": round(y, 3)}

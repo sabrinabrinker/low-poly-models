@@ -100,13 +100,13 @@ kind: artifact
 topic: Our toolkit
 depth: 1
 parent: art
-path: references/STYLE.md ; references/house-style-preview.png
+path: references/STYLE.md ; references/house-style-preview.png ; references/bakery-test-views.png
 sources: repo:references/STYLE.md
-based_on: ref.traits, ref.arsenal, ref.adventure, ref.skyrealms, ref.loot, ref.simulator, ref.ui, ref.fx
+based_on: ref.traits, ref.arsenal, ref.adventure, ref.skyrealms, ref.loot, ref.simulator, ref.ui, ref.fx, ref.bakery
 tags: style guide, references, props, ui, effects, rules
 leads: Do props built to the style guide look consistent next to each other in a Studio scene?
 
-The rules this toolkit takes from the references: big chunky shapes, one gradient palette per game, recolours, tiers and states as recipe parameters, pivots for how props are used, optional built-in outlines, glass and glow as separate parts, a bigger budget class for terrain, icons rendered from models; native-Frame UI with one menu manager, scale sizing and pop-open tweens; client-only effects with a one-line play call that returns a stop function. The lowpoly-props skill reads it before new recipes; the roblox-game-dev polish phase reads it for UI and effects.
+The rules this toolkit takes from the references: big chunky shapes, one gradient palette per game, recolours, tiers and states as recipe parameters, pivots for how props are used, optional built-in outlines, glass and glow as separate parts, a bigger budget class for terrain, icons rendered from models; native-Frame UI with one menu manager, scale sizing and pop-open tweens; client-only effects with a one-line play call that returns a stop function. The lowpoly-props skill reads it before new recipes; the roblox-game-dev polish phase reads it for UI and effects. Its cozy bakery section maps the user's bakery guide onto the toolkit (two asset languages, smooth curves, avatar-relative proportions, category budgets, rubric review) and records the bakery set with its renders: after the user's redesign brief, chunky cottage furniture with gingham textiles and richly painted tarts (the first pass is kept as v1 images), then a pastry stylization pass: puffy crimped crusts, broad painted bakes, sculpted fillings and plump fruit (the speckled pass is kept as v2).
 
 ## art.recipes.style | Style-guide recipes (round tree, sword)
 kind: artifact

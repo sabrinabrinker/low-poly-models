@@ -1,0 +1,245 @@
+{
+ "about": "How the Permanent Art Direction Addendum maps into this graph. supplement.md is the user's addendum, unchanged; research.md is what the cited pages say. Kinds: user_decision = UserConfirmedPreference, source_claim and official_fact = ExternalSourceClaim, project_rule = ProjectRule, heuristic = ImplementationHypothesis, diagnostic = ObservedIssue. VerifiedTest results are discovery notes linked with TESTED_BY.",
+ "scope": "cozy_bakery",
+ "ingested_on": "2026-12-21",
+ "heading": "Build a Plushie Factory: permanent art direction",
+ "topic": "Plushie Factory art direction",
+ "default_source": "AD",
+ "lead_home": "asset_gate",
+ "sources": {
+  "AD": "repo:knowledge/sources/plushie-factory/supplement.md",
+  "U4": "user:request with the art direction addendum in chat, 2026-12-21"
+ },
+ "official_checked": {
+  "on": "2026-12-21",
+  "claims": [
+   "AD42",
+   "AD43",
+   "AD44"
+  ]
+ },
+ "entities": {
+  "plushie_factory": {
+   "parent": "bakery.style",
+   "links": [
+    [
+     "INSPIRED_BY",
+     "bakery.acnh"
+    ],
+    [
+     "SUPPORTED_BY",
+     "disc.decision-index"
+    ],
+    [
+     "RELATES_TO",
+     "art.asset-brief"
+    ]
+   ],
+   "detail": "The project's official name since 2026-12-21; its files keep the technical game id cozy_bakery. Permanent art direction in one line: a small believable world of familiar everyday objects, with friendly proportions, controlled rounding, materials you can tell apart and restrained detail, in which the player's own choices give a room its character. Every claim below says who stands behind it: user_decision is the user's word, source_claim is what a cited page says, official_fact is Roblox's documentation, project_rule is our adopted rule, heuristic is a hypothesis still to be proved, diagnostic is a fault that was seen. Test results are separate discovery notes."
+  },
+  "acnh": {
+   "parent": "bakery.plushie_factory",
+   "links": [
+    [
+     "RELATES_TO",
+     "ref.traits"
+    ],
+    [
+     "RELATES_TO",
+     "ref.paint-light"
+    ]
+   ],
+   "detail": "A permanent reference for principles only. What its makers have said in public comes from one official article and one conference talk that five outlets reported. None of them describes textures, shaders, triangle counts, lighting or collision, so nothing of that kind may be credited to Nintendo."
+  },
+  "everyday_design": {
+   "parent": "bakery.plushie_factory",
+   "links": [
+    [
+     "DIFFERS_FROM",
+     "bakery.generic"
+    ],
+    [
+     "DIFFERS_FROM",
+     "bakery.realism"
+    ],
+    [
+     "RELATES_TO",
+     "disc.plush-balance"
+    ]
+   ],
+   "detail": "How to use it: write down the two to four things that make the real object itself (a fan: guard, blades, button, neck), keep those a little larger than life, drop the rest, then ask whether the picture says too much. Too bare is as wrong as too busy: the first shelf toys were rejected as sterile and the next ones as melted."
+  },
+  "detail_by_role": {
+   "parent": "bakery.everyday_design",
+   "links": [
+    [
+     "RELATES_TO",
+     "disc.bakery-reuse"
+    ],
+    [
+     "RELATES_TO",
+     "bakery.benchmark"
+    ]
+   ],
+   "detail": "Order for this game: plushies first, then machines and furniture the player uses, then small decorations, then repeated goods, then walls and floors."
+  },
+  "object_identity": {
+   "parent": "bakery.everyday_design",
+   "links": [
+    [
+     "RELATES_TO",
+     "art.furniture.pilot"
+    ],
+    [
+     "CHECKED_BY",
+     "art.style-check"
+    ]
+   ],
+   "detail": "Coherence comes from shared scale, shared paint handling and shared edge rules, not from one repeated ornament or one palette."
+  },
+  "material_grammar": {
+   "parent": "bakery.plushie_factory",
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "art.lowpoly.furnish"
+    ],
+    [
+     "RELATES_TO",
+     "disc.shape-vs-paint"
+    ],
+    [
+     "TESTED_BY",
+     "disc.furniture-recolor"
+    ]
+   ],
+   "detail": "The kit already does this: lowpoly/furnish.py gives timber one bevel segment with flat faces and a lighter edge line, cloth a padded curve with the pattern laid flat, wicker real coils with painted strands (values in disc.furniture-build)."
+  },
+  "scale_anchor": {
+   "parent": "bakery.plushie_factory",
+   "links": [
+    [
+     "TESTED_BY",
+     "disc.furniture-collision"
+    ],
+    [
+     "RELATES_TO",
+     "disc.furniture-studio"
+    ]
+   ],
+   "detail": "Our anchors in studs, taken from the approved chair and table: avatar about 5 to 6, seat top 1.7, table top 2.7, dining chair back about 4.2, low shelf about 4, single armchair 4 x 3. Footprints are multiples of half a stud. Whole-stud widths line up on centre with one another on that grid and 2.5 does not, which is why the dining chair's footprint is 3 x 2.5 (disc.furniture-collision)."
+  },
+  "furniture_layers": {
+   "parent": "bakery.plushie_factory",
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "art.furniture-physics"
+    ],
+    [
+     "TESTED_BY",
+     "disc.furniture-collision"
+    ],
+    [
+     "CONSTRAINED_BY",
+     "disc.ladder-climb"
+    ],
+    [
+     "RELATES_TO",
+     "perf.collision"
+    ],
+    [
+     "RELATES_TO",
+     "asset.collision"
+    ],
+    [
+     "SUPPORTED_BY",
+     "rbx.collision-filter"
+    ]
+   ],
+   "detail": "Look: the meshes, never colliding. Collision: a few invisible boxes. Footprint: one box on the building grid that takes part in nothing. Surfaces: named attachments with a size and a free height. Each comes from the recipe's done() call, travels in the export's sidecar as physics, and is built in Studio by FurniturePhysics."
+  },
+  "environment": {
+   "parent": "bakery.plushie_factory",
+   "links": [
+    [
+     "RELATES_TO",
+     "bakery.benchmark"
+    ],
+    [
+     "RELATES_TO",
+     "gd.style"
+    ]
+   ],
+   "detail": "Nothing is built yet. Judge a wall or floor with plushies and furniture in front of it, never alone."
+  },
+  "machinery": {
+   "parent": "bakery.plushie_factory",
+   "links": [
+    [
+     "RELATES_TO",
+     "bakery.appliance"
+    ],
+    [
+     "RELATES_TO",
+     "art.lowpoly.furnish"
+    ]
+   ],
+   "detail": "Nothing is built yet. Machines follow the furniture's timber and painted panels and the same size anchors."
+  },
+  "asset_gate": {
+   "parent": "bakery.plushie_factory",
+   "links": [
+    [
+     "RELATES_TO",
+     "bakery.qc"
+    ],
+    [
+     "CHECKED_BY",
+     "art.furniture.script"
+    ]
+   ],
+   "detail": "scripts/furniture.py draws the views, grey, colour and icon pictures and checks the export; scripts/room_scene.py stages the room; FurniturePhysics.problems() checks a piece in Studio."
+  },
+  "style": {
+   "merge": "bakery.style"
+  },
+  "furniture": {
+   "merge": "bakery.furniture"
+  },
+  "plush": {
+   "merge": "bakery.plush"
+  },
+  "plush_decor": {
+   "merge": "bakery.plush_decor"
+  },
+  "food": {
+   "merge": "bakery.food"
+  },
+  "furniture_brief": {
+   "merge": "bakery.furniture_brief"
+  },
+  "round": {
+   "merge": "bakery.round"
+  },
+  "texture": {
+   "merge": "bakery.texture"
+  },
+  "priority": {
+   "merge": "bakery.priority"
+  }
+ },
+ "claims": {
+  "AD55": {
+   "status": "implemented",
+   "by": "disc.armchair-refit",
+   "note": "Refitted on 2026-12-21; the user has not seen it yet."
+  },
+  "AD56": {
+   "status": "implemented",
+   "by": "disc.furniture-collision",
+   "note": "Cause found and fixed in the open place on 2026-12-21: one convex hull per mesh filled every hollow."
+  }
+ },
+ "leads": {}
+}

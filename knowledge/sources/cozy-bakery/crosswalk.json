@@ -1,0 +1,616 @@
+{
+ "about": "How the Cozy Bakery knowledge package maps into this graph. Hand-written; knowledge/ingest_seed.py reads it together with seed.jsonl and writes corpus/25-bakery-style.md and relations.json. seed.jsonl and supplement.md are the package's files, unchanged. The package's third file is byte-identical to references/cozy-bakery-guide.md, so it is not stored twice.",
+ "scope": "cozy_bakery",
+ "ingested_on": "2026-12-21",
+ "sources": {
+  "P-REF": "user:IMG_2063-2069 gameplay screenshots, 2026-12-20 (style only, not stored here)",
+  "P-V1": "repo:references/bakery-test-v1-scene.png (matched by description)",
+  "P-V2": "repo:references/bakery-test-v2-tarts.png (matched by description)",
+  "P-V3": "repo:references/bakery-test-tarts.png (matched by description)",
+  "P-V4": "repo:references/bakery-goods-views.png (matched by description, and by its save time: 2026-12-21 21:29:41 UTC in both names)",
+  "P-GUIDE": "repo:references/cozy-bakery-guide.md"
+ },
+ "entities": {
+  "style": {
+   "topic": "Bakery style",
+   "parent": "ref.bakery",
+   "links": [
+    [
+     "PRODUCED_WITH",
+     "art.skill.lowpoly"
+    ],
+    [
+     "REFINES",
+     "ref.bakery"
+    ]
+   ],
+   "detail": "In one sentence: an original storybook bakery with sturdy, orderly furniture, soft organic food, warm selectively painted colour, clearly separated materials and a little appealing detail. Slightly toy-like; never a food scan, primitives only, glossy plastic or flat cel shading. Applies to the cozy_bakery game only."
+  },
+  "food": {
+   "parent": "bakery.style",
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "art.lowpoly.food"
+    ],
+    [
+     "IMPLEMENTED_BY",
+     "art.bakery.goods"
+    ]
+   ],
+   "detail": "Rounded profiles with local changes of curvature, thick rims and visible layers; smooth normals, with only enough segments for the outline at the size it is seen. Squash selectively for toy proportions.",
+   "aliases": [
+    "food",
+    "baked good",
+    "pastry"
+   ]
+  },
+  "furniture": {
+   "parent": "bakery.style",
+   "aliases": [
+    "chair",
+    "table",
+    "bench",
+    "stool",
+    "counter",
+    "shelf unit",
+    "furniture set",
+    "furniture"
+   ],
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "art.bakery"
+    ],
+    [
+     "CONSTRAINED_BY",
+     "ref.bakery.function"
+    ]
+   ],
+   "detail": "Starting proportions as shares of avatar height H (project value 5 studs): chair seat 0.28-0.39 H high, 0.35-0.48 H wide, 0.32-0.43 H deep; back 0.62-0.82 H; legs 8-14% of seat width; dining table top 0.48-0.60 H. Style gates: reads without the cushion texture, consistent structure and pattern size, a deliberate back motif, no floating rails, a real placement plane. Status: the user approved the cottage chair and table look on 2026-12-21; new furniture must match them."
+  },
+  "appliance": {
+   "parent": "bakery.furniture",
+   "aliases": [
+    "display cabinet",
+    "display case",
+    "cabinet",
+    "oven",
+    "mixer",
+    "fridge",
+    "showcase",
+    "display",
+    "appliance"
+   ],
+   "links": [
+    [
+     "CONSTRAINED_BY",
+     "ref.bakery.function"
+    ],
+    [
+     "ARTICULATED_WITH",
+     "disc.bakery-slots"
+    ]
+   ],
+   "detail": "Few bold materials, a control area, a real cavity if it is seen or used, cheap bowl and shelf geometry. Hinged or moving parts are separate meshes with their own pivot. Functional landmarks beat extra buttons. No recipe exists yet; budgets in game.json: display case 1,800, oven 1,600, mixer 1,800 triangles."
+  },
+  "silhouette": {
+   "parent": "bakery.style",
+   "links": [
+    [
+     "CHECKED_BY",
+     "art.style-check"
+    ]
+   ]
+  },
+  "chunk": {
+   "parent": "bakery.style"
+  },
+  "hierarchy": {
+   "parent": "bakery.style",
+   "detail": "Geometry earns its place only if it changes the outline, marks a material boundary, does a job or helps close up; otherwise paint it or leave it out. Scalloped crust is geometry, crumb pores are paint or nothing, chocolate chips and main fruit are geometry, seeds are dots in the atlas."
+  },
+  "round": {
+   "parent": "bakery.style",
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "art.lowpoly.prop"
+    ],
+    [
+     "USES",
+     "bl.modifiers"
+    ]
+   ],
+   "detail": "Starting values: bevel 3-10% of a part's shortest thickness with 1-2 segments; cushions round 15-30% of the pad's thickness."
+  },
+  "smooth": {
+   "merge": "ref.bakery.shading"
+  },
+  "crust": {
+   "parent": "bakery.food",
+   "detail": "Trial roughness for dough 0.62-0.85, never metallic."
+  },
+  "fill": {
+   "parent": "bakery.food",
+   "detail": "Trial roughness for fillings and glazes 0.35-0.60."
+  },
+  "fruit": {
+   "parent": "bakery.food",
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "art.lowpoly.food"
+    ]
+   ],
+   "detail": "Trial roughness for fruit 0.45-0.70."
+  },
+  "toast": {
+   "parent": "bakery.crust",
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "art.lowpoly.tiles"
+    ],
+    [
+     "REFINED_BY",
+     "ref.bakery.polish"
+    ]
+   ],
+   "detail": "Build it from recipe-aware masks: base dough, broad golden exposed areas, two or three soft toasted patches, darker but not black creases, paler crumb on real cuts. Starting colours: light gold #F4CD85, dough #D9A05F, amber #AA642F, deep recess #744225. Pink and purple goods use lighter and darker versions of their own hue, not gold."
+  },
+  "texture": {
+   "parent": "bakery.style",
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "art.lowpoly.tiles"
+    ],
+    [
+     "USES",
+     "bl.ramps"
+    ]
+   ]
+  },
+  "uv": {
+   "merge": "bl.uv"
+  },
+  "bake": {
+   "merge": "bl.tex.bake"
+  },
+  "fabric": {
+   "parent": "bakery.furniture",
+   "aliases": [
+    "tablecloth",
+    "gingham",
+    "cushion"
+   ],
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "art.lowpoly.tiles"
+    ]
+   ],
+   "detail": "Cushions are rounded rectangles with a little puff and a real edge; cloth is a thin closed solid, never a zero-thickness sheet. Trial roughness 0.78-0.95."
+  },
+  "wood": {
+   "parent": "bakery.furniture",
+   "detail": "Trial roughness for painted wood 0.68-0.88."
+  },
+  "tart": {
+   "parent": "bakery.food",
+   "recipe": "berry_tart",
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "art.bakery"
+    ]
+   ],
+   "detail": "Height 0.18-0.30 of the width, 8-14 broad rim lobes, stable base, warm underside. Local result: 10 lobes; 1,778 triangles against the package's 500-1,300 trial target, a ceiling of 1,800 the user's richer-food brief led to.",
+   "aliases": [
+    "tart",
+    "pie"
+   ]
+  },
+  "macaron": {
+   "parent": "bakery.food",
+   "recipe": "macaron",
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "art.bakery.goods"
+    ]
+   ],
+   "detail": "Height 0.40-0.60 of the width, separate rings for two shells and the filling, relief only at the two inner edges, pastel with a slightly darker edge, no added gloss."
+  },
+  "bun": {
+   "parent": "bakery.food",
+   "recipe": "cinnamon_roll",
+   "aliases": [
+    "cinnamon roll",
+    "cinnamon bun"
+   ],
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "art.bakery.goods"
+    ],
+    [
+     "CONSTRAINED_BY",
+     "disc.coil-loft"
+    ]
+   ],
+   "detail": "Height 0.45-0.65 of the width, path and thickness both taper, deep cinnamon colour in the folds, restrained toast."
+  },
+  "croissant": {
+   "parent": "bakery.food",
+   "recipe": "croissant",
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "art.bakery.goods"
+    ]
+   ],
+   "detail": "Height 0.40-0.60 of the width. Local difference: the package asks for two to four strong ridges, the accepted croissant steps down over seven rolls; the accepted model wins."
+  },
+  "cake": {
+   "parent": "bakery.food",
+   "recipe": "cake_slice",
+   "aliases": [
+    "cake slice",
+    "strawberry cake",
+    "cake"
+   ],
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "art.bakery.goods"
+    ]
+   ],
+   "detail": "Real thickness for each layer, a short soft icing overhang, a visible cut face. Local result: 1,426 triangles against a 400-1,200 trial target, under the project ceiling of 1,800."
+  },
+  "muffin": {
+   "parent": "bakery.food",
+   "recipe": "blueberry_muffin",
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "art.bakery.goods"
+    ]
+   ],
+   "detail": "Height 0.75-1.05 of the width, wrapper pleats at an economical resolution, paper clearly separate from crumb."
+  },
+  "cookie": {
+   "parent": "bakery.food",
+   "recipe": "chocolate_chip_cookie",
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "art.bakery.goods"
+    ]
+   ],
+   "detail": "Height 0.12-0.22 of the width (ours is 0.32: thicker, as the user's cartoon brief asked), flat base, gently curved top, darker baked edge, few chunky half-sunk chips."
+  },
+  "profile": {
+   "parent": "bakery.food",
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "art.lowpoly.prop"
+    ],
+    [
+     "USES",
+     "bl.bmesh"
+    ],
+    [
+     "TESTED_BY",
+     "disc.bakery-params"
+    ]
+   ],
+   "detail": "Sketch: closed rings for base, outer wall, rim crest, inner wall and cavity floor; vary the radius with r0(z) * (1 + a(z) cos(k theta)), strongest at the crest; several samples per lobe; hide the UV seam."
+  },
+  "sweep": {
+   "parent": "bakery.food",
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "art.lowpoly.prop"
+    ],
+    [
+     "CONSTRAINED_BY",
+     "disc.coil-loft"
+    ],
+    [
+     "TESTED_BY",
+     "disc.bakery-params"
+    ]
+   ]
+  },
+  "placement": {
+   "parent": "bakery.food",
+   "aliases": [
+    "shelf",
+    "tray",
+    "shelf slot"
+   ],
+   "links": [
+    [
+     "CHECKED_BY",
+     "art.lowpoly.checks"
+    ],
+    [
+     "RELATES_TO",
+     "gd.floating"
+    ],
+    [
+     "TESTED_BY",
+     "disc.bakery-slots"
+    ]
+   ]
+  },
+  "variant": {
+   "merge": "perf.variants",
+   "aliases": [
+    "repeated",
+    "reuse",
+    "many copies"
+   ]
+  },
+  "pbr": {
+   "merge": "rbx.pbr"
+  },
+  "mesh": {
+   "merge": "asset.specs"
+  },
+  "import": {
+   "merge": "asset.importer"
+  },
+  "pivot": {
+   "merge": "ref.bakery.function"
+  },
+  "collision": {
+   "merge": "asset.collision"
+  },
+  "performance": {
+   "merge": "perf.instancing",
+   "aliases": [
+    "performance",
+    "repeated"
+   ]
+  },
+  "evidence": {
+   "parent": "bakery.style",
+   "detail": "Approval states stay separate: food look = the current reference; furniture look = the cottage chair and table, approved 2026-12-21; running well on a phone = unknown for everything."
+  },
+  "plastic": {
+   "parent": "bakery.style",
+   "links": [
+    [
+     "MITIGATED_BY",
+     "disc.bakery-materials"
+    ]
+   ]
+  },
+  "generic": {
+   "parent": "bakery.style"
+  },
+  "realism": {
+   "parent": "bakery.style"
+  },
+  "qc": {
+   "parent": "bakery.style",
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "art.lowpoly.checks"
+    ],
+    [
+     "IMPLEMENTED_BY",
+     "art.style-check"
+    ],
+    [
+     "RELATES_TO",
+     "gd.gates"
+    ]
+   ],
+   "detail": "Quality gate. Technical: platform limits, closed solids, one 0-1 UV set, sensible scale, stable pivot, no floating pieces. Visual: the recipe is clear at thumbnail size without its name, material regions separate, matches the accepted set; furniture also needs a family look and an avatar fit. Performance: a real shelf density on a real target device. An import that was not done is reported as not tested."
+  },
+  "llm": {
+   "merge": "art.skill.lowpoly"
+  },
+  "mcp": {
+   "merge": "rbx.mcp.tools"
+  },
+  "benchmark": {
+   "parent": "bakery.qc",
+   "links": [
+    [
+     "USES",
+     "art.verify.snapshot"
+    ],
+    [
+     "TESTED_BY",
+     "disc.bakery-reuse"
+    ]
+   ],
+   "detail": "The package suggests 12, 48 and 120 food items as test points, not as limits."
+  },
+  "stylepack": {
+   "merge": "art.bakery.goods"
+  },
+  "priority": {
+   "parent": "bakery.style",
+   "links": [
+    [
+     "REFINES",
+     "ref.bakery"
+    ]
+   ],
+   "detail": "Order: official platform limits, the user's current request, an accepted visual target, a project benchmark, then recommendations. The older guide is superseded where the two differ: its separate tileable textile map becomes a pattern tile inside the one 0-1 atlas, and its thin-panel exception becomes a thin closed solid."
+  },
+  "cut": {
+   "parent": "bakery.food",
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "art.lowpoly.prop"
+    ],
+    [
+     "TESTED_BY",
+     "disc.bakery-params"
+    ]
+   ]
+  },
+  "reward": {
+   "parent": "bakery.food",
+   "links": [
+    [
+     "RELATES_TO",
+     "ref.outline-cost"
+    ],
+    [
+     "RELATES_TO",
+     "ref.fx"
+    ]
+   ]
+  },
+  "checks": {
+   "merge": "art.lowpoly.tiles"
+  },
+  "render": {
+   "parent": "bakery.qc",
+   "links": [
+    [
+     "RELATES_TO",
+     "ref.icons"
+    ]
+   ]
+  }
+ },
+ "claims": {
+  "C002": {
+   "status": "refined",
+   "by": "bakery.plushie_factory",
+   "note": "The user has since approved the cottage chair and table and the five furniture pilot pieces, the armchair with a correction."
+  },
+  "C010": {
+   "status": "current",
+   "note": "Not met yet: the chair cushion's check is 0.19 studs, the tablecloth's 0.22."
+  },
+  "C012": {
+   "status": "refined",
+   "by": "ref.bakery.polish",
+   "note": "The user later asked for soft illustrative highlights, so this project does paint one gentle key light into food colours; keep it broad and leave sharp highlights to Roblox."
+  },
+  "C024": {
+   "status": "refined",
+   "by": "art.bakery.goods",
+   "note": "The accepted croissant has seven stepped rolls."
+  },
+  "C035": {
+   "status": "superseded",
+   "by": "disc.studio-bakery",
+   "note": "Still the food look anchor, but its last sentence is out of date: the recipes, measured triangle counts and a Studio import exist."
+  },
+  "C038": {
+   "status": "contradicted",
+   "by": "asset.texres",
+   "note": "Checked 2026-12-21: the page now allows images up to 4096 x 4096 and still gives 1024 x 1024 for PBR maps. Read 1024 as the PBR-map limit. Our palette is 512."
+  },
+  "C042": {
+   "status": "refined",
+   "by": "art.lowpoly.tiles",
+   "note": "This toolkit paints the masks straight into a shared palette image in Python, so no Cycles bake is needed."
+  },
+  "C046": {
+   "status": "refined",
+   "by": "asset.gltf-hierarchy",
+   "note": "FBX is the documented export route; the importer page also lists glTF, and our GLB route is the one tested here."
+  },
+  "C054": {
+   "status": "implemented",
+   "by": "art.lowpoly.checks"
+  },
+  "C055": {
+   "status": "implemented",
+   "by": "art.style-check"
+  },
+  "C013": {
+   "status": "confirmed",
+   "by": "disc.bakery-materials",
+   "note": "The user's brief also rules out glossy plastic. In Studio, SmoothPlastic adds white glints; Plastic does not."
+  },
+  "C014": {
+   "status": "confirmed",
+   "by": "ref.bakery.cartoon",
+   "note": "The user asked for 50-70% less microtexture and speckling, then for the remaining noise to go too."
+  },
+  "C015": {
+   "status": "confirmed",
+   "by": "ref.bakery.detail",
+   "note": "The user called them too generic, thin, minimalist and flat, and asked for parts 20-35% heavier, distinctive outlines and patterned cloth."
+  },
+  "C001": {
+   "status": "refined",
+   "by": "bakery.plushie_factory",
+   "note": "Still true of their shapes. In Build a Plushie Factory the plushies are the main product and get the most attention; baked goods are decoration."
+  },
+  "C008": {
+   "status": "refined",
+   "by": "bakery.material_grammar",
+   "note": "Grain is now expected on wood: soft, broad and along the plank, never as noise."
+  },
+  "C009": {
+   "status": "refined",
+   "by": "bakery.object_identity",
+   "note": "Cottage is one furniture family among several to come. Patterns, hearts and bows are options, and the player chooses the theme by colour."
+  }
+ },
+ "official_checked": {
+  "on": "2026-12-21",
+  "claims": [
+   "C037",
+   "C038",
+   "C039",
+   "C041",
+   "C043",
+   "C044",
+   "C045",
+   "C046",
+   "C048",
+   "C050",
+   "C051",
+   "C052",
+   "C053"
+  ]
+ },
+ "leads": {
+  "L12": {
+   "needs": "a matching bench; the chair and table look is approved and fits a seated avatar"
+  },
+  "L13": {
+   "needs": "one shared check size for chair, bench and cloth, then a side-by-side render"
+  },
+  "L15": {
+   "needs": "frame times on a phone; draw calls are measured"
+  },
+  "L22": {
+   "needs": "graphics levels on a baseline device"
+  },
+  "L26": {
+   "needs": "a normal and a reward version side by side in Studio"
+  },
+  "L29": {
+   "needs": "a baseline phone and a full bakery scene"
+  },
+  "L32": {
+   "needs": "one hand-painted tart or chair to compare with"
+  },
+  "L10": {
+   "needs": "256 and 1024 px versions uploaded and compared; colour-only at 512 px works today"
+  },
+  "L17": {
+   "needs": "a painted tart in whole, partial and slice form; plain cut shells already close cleanly"
+  }
+ }
+}

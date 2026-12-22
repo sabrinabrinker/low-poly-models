@@ -18,7 +18,7 @@ __pycache__/
 renders/tmp/
 
 # Generated
-games/*/palette.png
+games/*/palette*.png
 
 # Exported props are rebuilt from recipes; keep sidecars out too
 exports/glb/**/*.glb

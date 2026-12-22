@@ -1,0 +1,162 @@
+{
+ "game": "cozy_bakery",
+ "size": [
+  22,
+  9,
+  9.5
+ ],
+ "camera": [
+  {
+   "from": [
+    0.3,
+    -17,
+    6.2
+   ],
+   "to": [
+    0.3,
+    0,
+    1.9
+   ],
+   "lens": 35,
+   "ratio": 0.52
+  },
+  {
+   "from": [
+    -5.6,
+    -6.2,
+    4.2
+   ],
+   "to": [
+    -5.6,
+    3.1,
+    2.35
+   ],
+   "lens": 45,
+   "ratio": 0.85
+  }
+ ],
+ "items": [
+  {
+   "id": "shelf",
+   "recipe": "bakery_plush_shelf",
+   "at": [
+    -5.6,
+    3.1,
+    0
+   ]
+  },
+  {
+   "id": "narwhal",
+   "recipe": "plush_decor_narwhal",
+   "on": "shelf.SlotUpperLeft",
+   "yaw": 18
+  },
+  {
+   "id": "penguin",
+   "recipe": "plush_decor_penguin",
+   "on": "shelf.SlotUpperRight",
+   "yaw": -8
+  },
+  {
+   "id": "cat",
+   "recipe": "plush_decor_cat",
+   "on": "shelf.SlotLowerLeft"
+  },
+  {
+   "id": "narwhal2",
+   "recipe": "plush_decor_narwhal",
+   "on": "shelf.SlotLowerRight",
+   "yaw": -25
+  },
+  {
+   "id": "cat_top",
+   "recipe": "plush_decor_cat",
+   "on": "shelf.SlotTop",
+   "yaw": 10,
+   "offset": [0, -0.12, 0]
+  },
+  {
+   "id": "armchair",
+   "recipe": "bakery_armchair",
+   "at": [
+    -1.2,
+    2.4,
+    0
+   ],
+   "yaw": 10
+  },
+  {
+   "id": "cat_chair",
+   "recipe": "plush_decor_cat",
+   "on": "armchair.SeatAnchor",
+   "yaw": 6
+  },
+  {
+   "id": "tea",
+   "recipe": "bakery_tea_table",
+   "at": [
+    2.4,
+    1.6,
+    0
+   ]
+  },
+  {
+   "id": "penguin_tea",
+   "recipe": "plush_decor_penguin",
+   "on": "tea.TableTop",
+   "yaw": 14
+  },
+  {
+   "id": "basket",
+   "recipe": "bakery_toy_basket",
+   "at": [
+    6.5,
+    2.0,
+    0
+   ],
+   "yaw": -6
+  },
+  {
+   "id": "b1",
+   "recipe": "plush_decor_penguin",
+   "on": "basket.Slot1",
+   "yaw": 14
+  },
+  {
+   "id": "b2",
+   "recipe": "plush_decor_narwhal",
+   "on": "basket.Slot2",
+   "yaw": -10
+  },
+  {
+   "id": "bear",
+   "recipe": "plush_walk_bear",
+   "at": [
+    2.0,
+    -2.4,
+    0
+   ],
+   "yaw": -6
+  },
+  {
+   "id": "rabbit",
+   "recipe": "plush_walk_rabbit",
+   "at": [
+    -1.6,
+    -2.4,
+    0
+   ],
+   "yaw": 6
+  },
+  {
+   "id": "fox",
+   "recipe": "plush_walk_fox",
+   "at": [
+    5.4,
+    -2.4,
+    0
+   ],
+   "yaw": -16
+  }
+ ]
+}

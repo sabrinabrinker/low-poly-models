@@ -238,7 +238,7 @@ function setColour(c){
 function pressed(attr,v){document.querySelectorAll(`[data-${attr}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===v))}
 
 // ---------- frame
-function edgeWant(e){const m=st.edges;if(!st.ready)return 0;return m==='similar'?+(e.kind==='similar'):m==='tree'?+(e.kind==='parent'||e.kind==='answers'||e.kind==='implements'):m==='consensus'?+(e.kind==='consensus'||(e.consensus||0)>=.7):0}
+function edgeWant(e){const m=st.edges;if(!st.ready)return 0;return m==='similar'?+(e.kind==='similar'):m==='tree'?+(e.kind==='parent'||e.kind==='answers'||e.kind==='implements'||e.kind==='claim'):m==='consensus'?+(e.kind==='consensus'||(e.consensus||0)>=.7):0}
 function circle(x,y,r){g.beginPath();g.arc(x,y,r,0,6.2832);g.fill()}
 let boxes=[];
 function label(n,txt,sub,al,force){
@@ -283,12 +283,12 @@ function frame(now){
   const hot=[];
   for(const e of E){
     const a=N[e.a],b=N[e.b],isHot=hotIds.has(a.id)||hotIds.has(b.id);
-    const want=isHot&&(e.kind==='similar'||e.kind==='parent'||e.kind==='answers'||e.kind==='implements')&&st.ready?1:edgeWant(e);
+    const want=isHot&&(e.kind==='similar'||e.kind==='parent'||e.kind==='answers'||e.kind==='implements'||e.kind==='claim')&&st.ready?1:edgeWant(e);
     e.v+=(want-e.v)*sm(dt,5);
     if(e.v<.01||!a.vis||!b.vis)continue;
     if(isHot&&want)hot.push(e);
     g.globalAlpha=e.v*Math.min(a.a,b.a)*Math.min(a.fog,b.fog)*(isHot?.95:.3);
-    g.strokeStyle=isHot?'#ffb27a':e.kind==='consensus'?'#c9a7ff':e.kind==='implements'?'#ffd479':(e.kind==='parent'||e.kind==='answers')?'#8ff0d8':'#9cc9ee';
+    g.strokeStyle=isHot?'#ffb27a':e.kind==='consensus'?'#c9a7ff':(e.kind==='implements'||e.kind==='claim')?'#ffd479':(e.kind==='parent'||e.kind==='answers')?'#8ff0d8':'#9cc9ee';
     g.lineWidth=isHot?1.8:.8;
     g.beginPath();g.moveTo(a.sx,a.sy);g.lineTo(b.sx,b.sy);g.stroke();
   }

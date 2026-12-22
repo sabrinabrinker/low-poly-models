@@ -64,6 +64,361 @@ Blender. Not from any reference pack.*
     them from the prop with one fixed camera, light and framing, so the icon
     matches the world item.
 
+## Build a Plushie Factory: the permanent art direction
+
+The game is called **Build a Plushie Factory** (its files keep the id `cozy_bakery`). This
+section goes before the older bakery rules below wherever they differ. Source: the user's
+addendum, `knowledge/sources/plushie-factory/`; graph: `bakery.plushie_factory`. Animal
+Crossing: New Horizons is its main outside reference, for principles only: never rebuild
+its furniture, characters or patterns, and never claim to know its textures, triangle
+counts or shaders, because no source describes them.
+
+1. **Familiar first.** Start from the real object. Name the two to four parts that make it
+   itself, keep those a little larger than life, drop hardware nobody sees at game distance.
+2. **Simplify, don't abstract.** Neither plain giant boxes nor every screw. Ask of each
+   picture whether it says too much, and whether it says too little.
+3. **Detail follows the role.** Plushies, then machines and furniture in use, then small
+   decorations, then repeated goods, then walls and floors. Large pieces drop parts, small
+   ones keep a convincing structure, so that both look like one set.
+4. **Each material has its own edge.** Wood: straight, narrow bevel, soft grain along the
+   plank. Cloth: plump and pressed where it touches. Wicker: broad segments. Painted wood:
+   opaque and crisp, not shiny. Ceramic smooth, metal firm.
+5. **Personality within one world.** Each piece gets its own outline; shared scale, paint
+   and edge rules hold the set together, not a repeated heart or bow.
+6. **The player decorates.** Versatile pieces, two free colours, finished backs and sides,
+   several furniture families over time. The model does not decide the room's theme.
+7. **Quiet rooms.** Walls and floors are warm and low in contrast; collectibles stand out.
+8. **Correct, don't restart.** Fix the named fault on an approved model and compare it with
+   the approved render. Never smooth or redesign the whole set.
+9. **Studio is the proof.** A render shows the look, not collision, scale or placement.
+
+## Cozy bakery: furniture and baked goods
+
+The user's in-depth guide, [cozy-bakery-guide.md](cozy-bakery-guide.md), is
+the foundation for game `cozy_bakery`. Where it differs from the general rules at the top,
+it wins for that game; the permanent art direction just above wins over it. What it adds:
+
+- **Two asset languages.** Furniture is orderly and quiet: thick parts, small
+  bevels (3–10% of a part's thinnest side), real gaps, 1–3 colour families,
+  little gradient (`p.shade(0.3)`). Food is organic and richer: plump lathed
+  or swept volumes, crust/filling boundaries, the full gradient and a darker
+  crease where parts meet.
+- **Not everything is faceted.** Rigid parts flat-shaded; dough, cushions and
+  bowls `p.smooth()`, with edges sharper than `sharp_angle` kept crisp. Round
+  things get 10–16 sides (24–40 for hero food), not the 5–8 of the general
+  rule.
+- **Proportions from the avatar.** Sizes are ratios of the avatar height H
+  (`avatar_height` in game.json, 5 studs): seat top 0.34 H, table surface
+  0.54 H, counter 0.50–0.65 H. Check seated knee clearance under aprons.
+- **Food identity = silhouette + structure + filling/topping + baked colour.**
+  A tart needs a crust, a cavity and a filling just below the crest; a
+  macaron two shells and a filling band. Shape first; it must read untextured.
+- **Function is part of the asset.** Attachments for seats, tabletops and
+  shelf slots (`p.attach`), hinge pivots for doors, food pivot on its bottom
+  centre, trays separate from food.
+- **Low-poly is not low-detail** (the user's redesign brief, 2026-12-21).
+  The target is a charming, tactile, miniature toy bakery, not a minimalist
+  asset pack:
+  - Furniture: parts 20–35% heavier than the guide's minimums, a silhouette
+    you could name in shadow (turned legs, arched backs, heart cut-outs,
+    scalloped aprons, ball finials), plump tufted cushions, broad patterned
+    textiles (gingham, stripes) and clear colour separation between wood,
+    paint and cloth. Geometry stays simple; the pattern carries the warmth.
+  - Food: richer geometry and paint. Thick shaped crusts (fluted walls,
+    rolled lips), pale-golden-toasted colour that follows the form, darker
+    edible creases where filling meets crust, glossy fillings that read as
+    set custard or jam, and fruit you can name (a strawberry's cut face,
+    blueberry crowns, raspberry drupelets, a veined mint leaf).
+  - How: the palette's painted tiles (`ramps` and `patterns` in
+    palette.json, drawn into the same image) with `p.ramp`, `p.pattern`,
+    `p.prism` and the lathe's `squareness` and `arc`.
+- **Pastries are cartoon collectibles, not realistic food** (stylization
+  brief, 2026-12-21): puffy, soft, rounded crusts with exaggerated crimps
+  (broad rounded bumps, pinched valleys, fewer and bigger); broad painted
+  golden-brown gradients and soft toasted patches instead of fine speckle
+  (keep flecks sparse and faint); fillings with gentle sculpted curves (a
+  meniscus at the crust, a soft dome) and smooth illustrative shading from one
+  painted key light; fruit plump, colourful and a little oversized but still
+  recognisable (cut faces, crowns, drupelets, seeds); soft highlights, warm
+  crease shadows, controlled saturation. No faces, no outlines, no detail or
+  triangles that don't help the read.
+- **Every baked good shares one look** (final polish brief, 2026-12-21).
+  Build them with `lowpoly/food.py` instead of new paint code: `food.begin(p,
+  category)`, one key light (`food.lit`), and the shared garnishes
+  (`strawberry`, `strawberry_half`, `blueberry`, `raspberry`, `bead`, `chip`).
+  - Dough uses `crust_bake`, or its own ramp in the same golden-to-caramel
+    range (`cinnamon`, `croissant`). Creases, seams and the valleys between
+    scallops get the darker caramel end; crowns stay golden.
+  - No flecks (`speckle` 0). Interest comes from broad gradients, two or three
+    soft toasted patches and gentle swirls in fillings (`swirl_custard`,
+    `swirl_jam`).
+  - Highlights are soft and wide, never small white glints. Shadows are warm
+    brown or the filling's own darker colour, never grey.
+  - Repeated toppings vary by about ±8–14% in size and a few degrees of tilt,
+    from the seed.
+- **Dough paint**: broad gradients (middle), not one flat colour (left, reads as
+  plastic) and not speckle (right, reads as wood grain):
+
+  ![Flat, broad and speckled crust, and thumbnails](bakery-dough-test.png)
+- **Budgets by category**, starting from the guide's bands, in
+  `category_budgets` (chair 900, table 1,200, bun 1,800...). They are
+  ceilings, not targets. The tart is raised to 1,800, above the guide's band,
+  because the brief asks for richer food geometry.
+- **Review** in front, side, top and three-quarter views plus a 112 px
+  thumbnail, then score with the guide's rubric (section 10): 85/100 and no
+  hard failure.
+
+Baked goods (2026-12-21; renders made in Blender, not Studio):
+
+![Cake slice, cinnamon roll, macaron, muffin, two tarts, croissant and cookie](bakery-goods.png)
+
+![Each baked good from the front, side, top and three-quarter, plus a thumbnail](bakery-goods-views.png)
+
+In Roblox Studio (soft lighting, SmoothPlastic, which adds small glints; the game now uses Plastic, which doesn't):
+
+![The six baked goods in Roblox Studio](bakery-goods-studio.jpg)
+
+Furniture and earlier tart renders (before the final polish):
+
+![Bakery set: two cottage chairs, gingham table, a fruit tart and a blueberry tart](bakery-test-scene.png)
+
+The chair and table look is approved by the user (2026-12-21): new bakery
+furniture must match it. The tarts in this picture are the older, rejected version.
+
+![The chair and table in Roblox Studio](bakery-furniture-studio.jpg)
+
+Put chairs 3.8 studs from the table's centre so seated legs clear it.
+
+![Front, side, top, three-quarter and thumbnail views](bakery-test-views.png)
+
+![Fruit tart and blueberry-jam tart, two seeds of one recipe](bakery-test-tarts.png)
+
+![Both tarts in front, side, top, three-quarter and thumbnail views](bakery-test-tart-views.png)
+
+| Asset | Recipe | Triangles (ceiling) | What makes it read |
+|---|---|---:|---|
+| Fruit tart | `berry_tart` | 1,778 (1,800) | puffy bellied shell, fat rolled lip with 10 big rounded crimps, golden gradient with toasted crowns and soft patches, sculpted custard, plump strawberry halves, blueberries, raspberries, mint |
+| Blueberry tart | `berry_tart(filling="jam", fruit="blueberry")` | 1,728 (1,800) | same shell, sculpted jam, two rings of plump crowned blueberries |
+| Strawberry cake slice | `cake_slice` | 1,426 (1,800) | biscuit, cream and mousse layers with pinched creases, glaze running down in soft drips, crust wall, three whole strawberries on cream |
+| Cinnamon roll | `cinnamon_roll` | 1,034 (1,800) | one strip coiled three times and domed, cinnamon in the grooves, golden crown, tucked tail |
+| Macaron | `macaron` | 920 (1,000) | two pastel domes, ruffled feet, thick cream band |
+| Croissant | `croissant` | 552 (1,000) | seven stepped rolls, pale buttery seams, caramel crowns, curled tips |
+| Blueberry muffin | `blueberry_muffin` | 882 (1,300) | mushroom top over a pleated case, soft toasted blushes, nine sunken blueberries |
+| Chocolate chip cookie | `chocolate_chip_cookie` | 602 (650) | thick uneven round, toasted rim, nine oversized chips |
+| Cottage chair | `bakery_chair` | 900 (900) | turned legs, arched back with heart cut-out, finials, scalloped apron, tufted sage gingham cushion, rose bows |
+| Cottage table | `bakery_table` | 1,192 (1,200) | plank top, cream turned legs and scalloped apron, rose gingham cloth on the diagonal |
+
+The first pass (thin ladder-back chair, plain table, smooth berry tart) is
+kept as `bakery-test-v1-*.png`, and the speckled, sharper-fluted tarts before
+the stylization pass as `bakery-test-v2-tarts.png`. The tart row of
+`bakery-test-views.png` still shows that second pass; `bakery-goods-views.png`
+is current for the tarts.
+
+Open gaps: per-region roughness (one SmoothPlastic MeshPart), cut states
+with closed interiors for the tarts (the cake slice has one), cloth that drapes rather than
+hangs as flat panels, and a Studio check that smooth normals, the 512 px
+painted palette and attachments survive import and upload.
+
+### Plush toys and their furniture (prototypes, 2026-12-21)
+
+**The teddy (`plush_walk_bear`) is the canonical walking plush**: the reference for
+look, anatomy, rig and animation (user's brief of 2026-12-21; graph notes
+`bakery.plush_canon` and `disc.plush-canon`). Match its construction and finish, never
+its silhouette: each new animal gets its own head, ears, muzzle, tail, body shape and
+gait accent. A recoloured bear is rejected. The rabbit and fox follow it. **All three are
+approved and locked (2026-12-21)**: change them only on the user's word.
+
+![The canonical bear: front, three-quarter, side, rear](plush-bear-views.jpg)
+
+![Without its scarf: the neck has to work on its own](plush-bear-no-scarf.jpg)
+
+![Its walk, front and side](plush-bear-walk-cycle.jpg)
+
+![Rest, walk, wave, cheer and joint extremes from front, three-quarter and side](plush-bear-poses.jpg)
+
+Moving: [walk from four sides](plush-bear-walk.gif), [walk across a floor](plush-bear-stroll.gif),
+[wave and cheer](plush-bear-gestures.gif).
+
+| Locked for the collection | Teddy's value |
+|---|---|
+| One skin, 17-bone shared rig, 4 weights a vertex | 2,390 triangles (ceiling 2,500) |
+| Head / torso / visible leg, share of standing height | 0.43 / 0.36 / 0.17 |
+| Head width; eye and muzzle width as shares of it | 0.59; 0.09 and 0.42 |
+| Walk: short, low steps | stride 0.108 H a step, foot lift 0.017 H, 34 frames |
+| Bob, body lean, body turn, arm swing | 1.4% of H, 5, 5 and 12 degrees |
+| Head in the walk | turns at most 3.3 degrees in all |
+| Clips | Walk, Idle; Wave and Cheer separate, starting and ending on Idle's first pose |
+
+**Rabbit and fox** (rules `bakery.plush_species`, values `disc.plush-species`): same
+construction, own animal. Refined on the user's species brief and approved.
+
+![Rabbit: front, three-quarter, side, rear](plush-rabbit-views.jpg)
+
+![Fox: front, three-quarter, side, rear](plush-fox-views.jpg)
+
+![Bear, rabbit and fox from six sides and as thumbnails](plush-walkers.jpg)
+
+![The same without colour](plush-walkers-grey.jpg)
+
+![Outlines alone: each has to be named from its shape](plush-walkers-outline.jpg)
+
+Poses: [rabbit](plush-rabbit-poses.jpg), [fox](plush-fox-poses.jpg). Moving: rabbit
+[walk](plush-rabbit-walk.gif), [across a floor](plush-rabbit-stroll.gif), [cheer](plush-rabbit-cheer.gif);
+fox [walk](plush-fox-walk.gif), [across a floor](plush-fox-stroll.gif), [wave](plush-fox-wave.gif).
+
+| | Rabbit | Fox |
+|---|---|---|
+| Head | egg, narrow crown, full low cheeks | soft wedge, no hard cheek points; the muzzle runs into the ivory cheeks |
+| Ears | thick, round tips, one folded, rose lining | tall soft triangles, round dark tips |
+| Tail | cotton ball | full, round, curved, ivory end |
+| Body | slimmer chest and arms, large padded hind paws | slim |
+| Paws | same cloth | dark, dyed softly into the limb; never an edge that reads as glove or boot |
+| Accessory | lavender bow with two ends | blue neckerchief |
+| Secondary motion | ears nod gently, 0.15 s late, the folded one later | tail sweeps slowly, 0.3 s behind the hips; ears still |
+
+Shared rules don't mean identical bodies: proportions may differ by species. A marking
+that changes colour along a limb uses a `fade` tile (`disc.plush-dye`), not a panel edge.
+
+- **One continuous skin** (`lowpoly/sewn.py`): shoulders flow into the torso, thighs into
+  the hips, the foot out of the leg, the neck into both ends, yet arms, legs and torso stay
+  separate stuffed volumes: blend only where they meet. Closed edge loops ring every joint.
+- **Shallow muzzle** that rises softly from the cheeks; judge it from the side and
+  three-quarter view. Cream, small brown nose, simple mouth, small dark button eyes.
+- **Cream panels are flush cloth** with smooth outlines (`Net.round_off`), never raised.
+- **No eyebrows, stitches, seam lines, paw marks or belly mark**, and nothing in their place.
+  Matte broad shading: no fur, texture noise or gloss.
+- The walk is a toddle (`toddle` in `lowpoly/rig.py`): weight over the standing foot, soft
+  knees, quiet head, ears, tail and accessory a little late. No march, kick or bounce.
+  Waving and raised arms are clips of their own (`GESTURES`), never part of the walk.
+- One original accessory, clear of the body in every clip (`scarf_hits` 0).
+- Before showing a toy: `--poses`, `--around`, `--stroll`, the back, and the toy without its accessory.
+
+Rejected on the way, don't bring back: spheres pushed together and limbs stuck into a
+torso; a muzzle like a ball on the face; raised belly; shoe-shaped feet; voxel remesh or
+heavy subdivision to hide joints; a wide blend at the neck (bumps the shoulder); easing
+the ear base (mushroom ear); long high steps; one bear recoloured as another animal.
+
+### Static shelf plushies
+
+The second category (`plush_decor_*`; rules `bakery.plush_static`, technique
+`disc.plush-velvet`). **Calibration prototypes, fifth version, waiting for the user's
+review**: narwhal, penguin, sleeping cat. Axolotl, frog, seal, duck, piglet and hedgehog follow only
+after the user confirms the style.
+
+**Sculpted padded volumes, neither sterile primitives nor melted blobs**
+(`bakery.plush_balance`): every part keeps its own outline and is blended only where it
+meets the next; outlines rounded where they would look angular (28 columns round a body,
+12 round a limb, domed tips). **Cloth painted like matte velvet** (`bakery.plush_soft`,
+`lowpoly/velvet.py`): broad tone, shadows that lean cool or rosy, soft contact shade,
+light blush, curved markings with a soft edge. No fur, stitches, pores, rainbow
+gradients, tufts or gloss.
+
+**Judge shape and paint apart** (`disc.shape-vs-paint`, holds for every asset): a
+geometry-only render beside every textured one, same view, same light. Angular, lumpy or
+merged is a shape fault; flat, frayed or speckled is a paint fault.
+
+![Geometry only and textured, front and three-quarter](plush-decor-shape-paint.jpg)
+
+![Fourth version (geometry baseline) and fifth (current)](plush-decor-compare.jpg)
+
+![Front, three-quarter, side, back, top and thumbnail](plush-decor-views.jpg)
+
+![The same without colour](plush-decor-grey.jpg)
+
+![On shelf, cushion, table and in the basket, next to the walkers](plush-decor-room.jpg)
+
+| | Animated (`plush_walk_*`) | Static (`plush_decor_*`) |
+|---|---|---|
+| Body | upright biped: big head, chubby torso, four padded limbs | one dominant padded body; small distinct limbs, ears and tail grown out of it |
+| Built with | `lowpoly/sewn.py` + `rig.py` | `lowpoly/pod.py` + `velvet.py` |
+| Colour | `plush` palette sheet | one painted 512 picture per toy, tones from `palette_decor.json` |
+| Rig, clips, behaviour | 17 bones, Walk, Idle, Wave, Cheer | none |
+| Triangles | up to 2,500 | about 1,500 to 2,000 (ceiling 2,200) |
+| Shared | matte cloth, button eyes, flush colour regions; no eyebrows, stitching, fur or raised face patches | the same |
+
+Each static animal gets its own body plan, not a sphere with other attachments:
+resting teardrop, upright pear, curled loaf so far. One skin, one material, pivot at the
+bottom centre, a flat contact patch.
+
+Notes on the whole plush set:
+
+The user's plush brief for `cozy_bakery`. The older plush-corner furniture (`bakery_*`)
+was never reviewed; new furniture follows the furniture brief (section below).
+
+![The whole set in one room with the pastries, chair and table](plush-room.jpg)
+
+- **Two kinds.** Walking plushies (`plush_walk_*`) stand upright on two legs with
+  swinging arms (the user's choice): one skinned mesh on the shared skeleton in
+  `lowpoly/rig.py`. Shelf plushies (`plush_decor_*`) are ordinary static props that
+  rest on a flat patch and fit a 1.95 x 1.75 x 1.6 stud opening.
+- **One look, from `lowpoly/plush.py`.** Closed stuffed volumes (walking toys: one skin), one to
+  three broad colours, small button eyes, a soft muzzle, matte cloth. No fur, gloss,
+  big eyes, fingers or claws. Light is painted from straight above, because toys
+  turn; joints are a soft darker tone, without drawn seams.
+- **Species come from the outline**: ears, muzzle, tail, horn. Check with
+  `scripts/contact_sheet.py --grey`; a face told only by colour (the penguin) is
+  the weak case.
+- **The teddy also works with Roblox's own rig and walk** (Avatar Setup, tested in
+  Studio): ![Teddy walking in Studio](plush-teddy-studio-walk.jpg)
+- **Blender walks are solved from the feet.** Move a toy at its clip's own `speed`, and
+  change speed and playback rate together, or its feet slide.
+- **Furniture** uses the approved chair and table's language (honey wood, ivory
+  feet and scallops, hearts, broad gingham and stripes), painted from the plush
+  palette sheet. Test slots with the real toys and pastries on them.
+
+| Asset | Recipe | Triangles (ceiling) |
+|---|---|---:|
+| Teddy, rabbit, fox | `plush_walk_bear`, `plush_walk_rabbit`, `plush_walk_fox` | 2,390, 2,480, 2,496 (2,500) |
+| Narwhal, penguin, sleeping cat | `plush_decor_narwhal`, `plush_decor_penguin`, `plush_decor_cat` | 1,956, 1,740, 1,692 (2,200) |
+| Display shelf | `bakery_plush_shelf` | 1,240 (1,800) |
+| Armchair | `bakery_armchair` | 1,198 (1,200) |
+| Round tea table | `bakery_tea_table` | 1,086 (1,200) |
+| Toy basket | `bakery_toy_basket` | 1,176 (1,200) |
+
+The next two pictures still show the first versions of all six toys.
+
+![Six plushies from the front, three-quarter, side, back and top, plus a thumbnail](plush-views.jpg)
+
+![Eight frames of each walk, from the front and side](plush-walk-cycle.jpg)
+
+![Shelf, armchair, tea table and basket from the same views](plush-furniture-views.jpg)
+
+### General-purpose furniture (`furn_*`)
+
+The user's furniture brief (`bakery.furniture_brief`). **The five pilot pieces are approved
+as a collection; the armchair was corrected afterwards and that version waits for review.
+The other fifteen pieces are not ordered yet.**
+
+Required by the user:
+
+- At most two colours: PrimaryColor (wood, wicker) and AccentColor (cloth, panels). One
+  mesh per colour, shading in neutral grey, cream as the only fixed colour.
+- Sturdy and handcrafted: chunky legs, small bevels, plump cushions that fit: they fill
+  their gap and press on the frame. No pillow stuck onto a back, no seat floating on a base.
+- Hearts, bows and scallops only here and there; no accent added for its own sake.
+- Grain, folds and patterns must survive any tint, light or dark.
+- Look, collision, footprint and decoration surfaces are four separate things, tested in
+  Studio (`bakery.furniture_layers`, `disc.furniture-collision`).
+
+Our recommendations, open to change: turned or arched timber where a joiner would do it;
+at most one knot plank per surface; grain along the board; one gingham check of about 0.2
+studs on every piece; footprints on a half-stud grid with whole-stud widths, so that a chair
+centres on a table; seat tops at 1.7 and table tops at 2.7 studs, as on the approved chair
+and table; collision arms and backs down to the floor, because anything up to 1.9 studs
+high is a stair for an avatar. Values and failures: `disc.furniture-build`.
+
+![Armchair before and after](furniture-armchair-before-after.jpg)
+
+![Five views, textured](furniture-pilot-views.jpg)
+
+![The same, geometry only](furniture-pilot-grey.jpg)
+
+![Six wood and accent pairs](furniture-pilot-colors.jpg)
+
+![Inventory icons](furniture-pilot-inventory.jpg)
+
+![With the pastries and plushies](furniture-pilot-room.jpg)
+
 ## UI
 
 | Reference | What it shows |

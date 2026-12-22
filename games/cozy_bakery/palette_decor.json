@@ -1,0 +1,110 @@
+{
+ "about": "Static shelf plushies: the cloths velvet.Look paints with, from the shaded to the lit end. Shadows lean cool or rosy, lights lean warm, so a solid cloth still has depth. Same tones as the animated plush sheet.",
+ "colors": {
+  "cottage_cream": "#FFF6E6",
+  "ink": "#3A2F33",
+  "rose": "#E2A8AC"
+ },
+ "ramps": {
+  "ink": {
+   "colors": [
+    "#2A2226",
+    "#372D32",
+    "#483C42",
+    "#695A60",
+    "#96868A"
+   ],
+   "streak": 0
+  },
+  "milk": {
+   "colors": [
+    "#EFE6E2",
+    "#F5EEEA",
+    "#FBF6F3",
+    "#FFFBF8",
+    "#FFFFFF"
+   ],
+   "streak": 0
+  },
+  "cocoa": {
+   "colors": [
+    "#553A2E",
+    "#674839",
+    "#7C5A49",
+    "#9A7867",
+    "#BC9F90"
+   ],
+   "streak": 0
+  },
+  "periwinkle": {
+   "colors": [
+    "#6F78B4",
+    "#8796CF",
+    "#A3B7E3",
+    "#BFD3F0",
+    "#DCEBF7"
+   ],
+   "streak": 0
+  },
+  "dusk": {
+   "colors": [
+    "#474D84",
+    "#5C69A0",
+    "#7689BC",
+    "#95AAD2",
+    "#BACCE4"
+   ],
+   "streak": 0
+  },
+  "butter": {
+   "colors": [
+    "#BF845F",
+    "#DDAB78",
+    "#F0CD97",
+    "#F9E2B9",
+    "#FFF3DA"
+   ],
+   "streak": 0
+  },
+  "cream": {
+   "colors": [
+    "#C39C8A",
+    "#DEBFA3",
+    "#F1DDC1",
+    "#FBEEDA",
+    "#FFFAF0"
+   ],
+   "streak": 0
+  },
+  "caramel": {
+   "colors": [
+    "#8A4F38",
+    "#AC6C43",
+    "#CB8A56",
+    "#E2AC7B",
+    "#F2CDA3"
+   ],
+   "streak": 0
+  },
+  "apricot": {
+   "colors": [
+    "#B8604A",
+    "#D6804F",
+    "#EBA065",
+    "#F6C08C",
+    "#FDDDB5"
+   ],
+   "streak": 0
+  },
+  "rose": {
+   "colors": [
+    "#A9606F",
+    "#C97F8A",
+    "#E0A1A5",
+    "#EFC0BF",
+    "#F9DCD7"
+   ],
+   "streak": 0
+  }
+ }
+}

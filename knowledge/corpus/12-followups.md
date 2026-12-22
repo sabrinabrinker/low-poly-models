@@ -111,17 +111,17 @@ sources: rbx-permissions skill (Studio MCP, December 2026)
 tags: permissions, upload_directories, has_own_permissions, defaults
 leads: Why can upload_directories stay empty after the user adds folders?
 
-MCP permissions belong to the MCP connection, not Studio's Assistant, and are set under Start Page, Background agents, Permissions, either per experience or as a default. Experiences the user owns directly follow the default until they get their own settings; get_permissions reports has_own_permissions (false means it follows the default). get_permissions() covers the open experience; get_permissions(experience_id) any experience; an unsaved place returns PLACE_NOT_PUBLISHED. Agents may request changes with request_permission_change (narrowest change, one-sentence reason, never repeat a declined request); changing the default affects every experience that follows it. Uploads need the file inside a directory listed in upload_directories, and the agent must never copy or move the file to get around that.
+MCP permissions belong to the MCP connection, not Studio's Assistant, and are set under Start Page, MCP, Permissions, either per experience or as a default. Experiences the user owns directly follow the default until they get their own settings; get_permissions reports has_own_permissions (false means it follows the default). get_permissions() covers the open experience; get_permissions(experience_id) any experience; an unsaved place returns PLACE_NOT_PUBLISHED. Agents may request changes with request_permission_change (narrowest change, one-sentence reason, never repeat a declined request); changing the default affects every experience that follows it. Uploads need the file inside a directory listed in upload_directories, and the agent must never copy or move the file to get around that.
 
 ## rbx.uploaddirs | Why upload_directories can stay empty
 topic: Roblox MCP
 depth: 4
 parent: rbx.permscope
 from_lead: Why can upload_directories stay empty after the user adds folders?
-sources: rbx-permissions skill ; this session's get_permissions results (upload_directories [] twice)
+sources: rbx-permissions skill ; this session's get_permissions results (upload_directories [] before and after a successful upload, 2026-12-21)
 tags: troubleshooting, uploads, permissions
 
-Likely causes, given the default-versus-experience split: the folders were added to the default while the open experience has its own permissions (has_own_permissions true), or added to a different experience; the setting wasn't saved; or the folder added is a parent or sibling that doesn't contain the file path the tool checks. The fix is to open Start Page, Background agents, Permissions for the specific experience in use (Build Experiments here) and add the repository's exports and games folders there, then re-read get_permissions and confirm the paths appear before retrying.
+Observed: it can stay [] even when the folders are shared and uploads from them succeed, so test with the upload itself, not this field. Folders are shared once under Start Page, MCP, Permissions, Local File Access, above the per-experience list. If the upload is really refused ("not a file or inside a directory shared with the Assistant"), likely causes are: the setting wasn't saved; or the folder added is a parent or sibling that doesn't contain the file path the tool checks. The fix is for the user to add the repository's exports and games folders there and save.
 
 ## bl.lighting | Lighting that supports faceted art
 topic: Game development

@@ -1,0 +1,28 @@
+{
+  "game": "cozy_bakery",
+  "size": [27, 9, 9],
+  "camera": [
+    {"from": [0.6, -17.5, 9.4], "to": [0.6, 0.3, 1.75], "lens": 34, "ratio": 0.48},
+    {"from": [-5.2, -4.6, 5.4], "to": [-5.0, 3.0, 1.75], "lens": 32, "ratio": 0.62}
+  ],
+  "items": [
+    {"id": "shelf", "recipe": "furn_short_shelf", "at": [-7.4, 3.25, 0], "params": {"primary": "honey", "accent": "sage"}},
+    {"id": "narwhal", "recipe": "plush_decor_narwhal", "on": "shelf.SlotLowerLeft", "offset": [0, 0.05, 0]},
+    {"id": "macaron", "recipe": "macaron", "on": "shelf.SlotLowerRight"},
+    {"id": "cookie", "recipe": "chocolate_chip_cookie", "on": "shelf.SlotUpperLeft"},
+    {"id": "roll", "recipe": "cinnamon_roll", "on": "shelf.SlotUpperRight"},
+    {"id": "muffin", "recipe": "blueberry_muffin", "on": "shelf.SlotTopLeft"},
+    {"id": "cat", "recipe": "plush_decor_cat", "on": "shelf.SlotTopRight", "yaw": -10},
+    {"id": "basket", "recipe": "furn_woven_basket", "at": [-3.6, 2.5, 0], "yaw": 14, "params": {"primary": "honey", "accent": "sage"}},
+    {"id": "penguin", "recipe": "plush_decor_penguin", "on": "basket.SlotCenter", "yaw": -10},
+    {"id": "armchair", "recipe": "furn_armchair", "at": [0.2, 2.4, 0], "yaw": 12, "params": {"primary": "honey", "accent": "rose"}},
+    {"id": "table", "recipe": "furn_square_table", "at": [6.4, 1.2, 0], "params": {"primary": "honey"}},
+    {"id": "chair1", "recipe": "furn_dining_chair", "at": [3.4, 0.9, 0], "yaw": 78, "params": {"primary": "honey", "accent": "sage"}},
+    {"id": "chair2", "recipe": "furn_dining_chair", "at": [9.2, 1.5, 0], "yaw": -96, "params": {"primary": "honey", "accent": "sage"}},
+    {"id": "cake", "recipe": "cake_slice", "on": "table.TableTop", "offset": [-0.8, 0.5, 0], "yaw": 25},
+    {"id": "croissant", "recipe": "croissant", "on": "table.TableTop", "offset": [0.75, -0.75, 0], "yaw": -15},
+    {"id": "tart", "recipe": "berry_tart", "on": "table.TableTop", "offset": [0.95, 0.95, 0]},
+    {"id": "bear", "recipe": "plush_walk_bear", "at": [-3.4, -3.3, 0], "yaw": 8, "pose": ["Walk", 10]},
+    {"id": "fox", "recipe": "plush_walk_fox", "at": [2.0, -3.0, 0], "yaw": -14, "pose": ["Walk", 8]}
+  ]
+}

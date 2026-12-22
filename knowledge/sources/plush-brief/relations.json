@@ -1,0 +1,2126 @@
+{
+ "package": "plush-brief",
+ "scope": "cozy_bakery",
+ "ingested_on": "2026-12-21",
+ "sources": {
+  "PB": {
+   "title": "Cozy Bakery: Plushies and Furniture Production Brief",
+   "type": "package_document",
+   "where": "repo:knowledge/sources/plush-brief/supplement.md",
+   "retrieved_on": null
+  },
+  "P1": {
+   "title": "Three plush reference screenshots named in the brief",
+   "type": "user_reference",
+   "where": "user:three plush screenshots named in the brief, 2026-12-21 (not available here, not stored)",
+   "retrieved_on": null
+  },
+  "P2": {
+   "title": "User decision in chat: walking plushies are upright on two legs with swinging arms",
+   "type": "user_decision",
+   "where": "user:decision in chat, 2026-12-21",
+   "retrieved_on": null
+  },
+  "U1": {
+   "title": "User request of 2026-12-21 that came with the brief",
+   "type": "session_request",
+   "where": "user:request in chat, 2026-12-21",
+   "retrieved_on": null
+  },
+  "R1": {
+   "title": "Roblox Creator Hub: General specifications",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/art/modeling/specifications",
+   "retrieved_on": "2026-12-21"
+  },
+  "R2": {
+   "title": "Roblox Creator Hub: Use animations",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/animation/using",
+   "retrieved_on": "2026-12-21"
+  },
+  "R3": {
+   "title": "Roblox Creator Hub: Animator",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/reference/engine/classes/Animator",
+   "retrieved_on": "2026-12-21"
+  },
+  "R4": {
+   "title": "Roblox Creator Hub: Animation",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/reference/engine/classes/Animation",
+   "retrieved_on": "2026-12-21"
+  },
+  "R5": {
+   "title": "Roblox Creator Hub: Custom characters (Beyond the Dark)",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/resources/beyond-the-dark/custom-characters",
+   "retrieved_on": "2026-12-21"
+  },
+  "R6": {
+   "title": "Roblox Creator Hub: Animation Editor",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/animation/editor",
+   "retrieved_on": "2026-12-21"
+  },
+  "R7": {
+   "title": "Roblox Creator Hub: Rigging and skinning",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/art/modeling/rigging",
+   "retrieved_on": "2026-12-21"
+  },
+  "R8": {
+   "title": "Roblox Creator Hub: Texture specifications",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/art/modeling/texture-specifications",
+   "retrieved_on": "2026-12-21"
+  },
+  "R9": {
+   "title": "Roblox Creator Hub: Improve performance",
+   "type": "official_docs",
+   "where": "https://create.roblox.com/docs/performance-optimization/improve",
+   "retrieved_on": "2026-12-21"
+  },
+  "B1": {
+   "title": "Blender 5.1 manual: Actions",
+   "type": "official_docs",
+   "where": "https://docs.blender.org/manual/en/5.1/animation/actions.html",
+   "retrieved_on": "2026-12-21"
+  }
+ },
+ "entities": {
+  "plush": {
+   "note": "bakery.plush",
+   "merged": false,
+   "name": "Plush collection",
+   "type": "AssetFamily",
+   "recipe": null,
+   "aliases": [
+    "plush",
+    "plushie",
+    "plush toy",
+    "stuffed animal",
+    "stuffed toy",
+    "soft toy"
+   ]
+  },
+  "plush_walk": {
+   "note": "bakery.plush_walk",
+   "merged": false,
+   "name": "Walking plush",
+   "type": "AssetFamily",
+   "recipe": null,
+   "aliases": [
+    "animated plush",
+    "walking plushie",
+    "plush walk",
+    "plush npc"
+   ]
+  },
+  "plush_decor": {
+   "note": "bakery.plush_decor",
+   "merged": false,
+   "name": "Decorative plush",
+   "type": "AssetFamily",
+   "recipe": null,
+   "aliases": [
+    "static plush",
+    "plush decoration",
+    "shelf plush",
+    "plush decor"
+   ]
+  },
+  "plush_look": {
+   "note": "bakery.plush_look",
+   "merged": false,
+   "name": "Plush look and face",
+   "type": "ArtConcept",
+   "recipe": null,
+   "aliases": [
+    "matte fleece",
+    "button eyes"
+   ]
+  },
+  "plush_shape": {
+   "note": "bakery.plush_shape",
+   "merged": false,
+   "name": "Walking plush proportions",
+   "type": "ArtConcept",
+   "recipe": null,
+   "aliases": [
+    "plush proportions"
+   ]
+  },
+  "plush_rig": {
+   "note": "bakery.plush_rig",
+   "merged": false,
+   "name": "Shared biped plush skeleton",
+   "type": "RigConcept",
+   "recipe": null,
+   "aliases": [
+    "plush rig",
+    "plush skeleton",
+    "biped rig",
+    "rigged plush"
+   ]
+  },
+  "plush_gait": {
+   "note": "bakery.plush_gait",
+   "merged": false,
+   "name": "Plush walk and idle clips",
+   "type": "MotionConcept",
+   "recipe": null,
+   "aliases": [
+    "walk animation",
+    "walk cycle",
+    "idle animation",
+    "plush animation",
+    "plush walk cycle",
+    "plush idle"
+   ]
+  },
+  "plush_budget": {
+   "note": "bakery.plush_budget",
+   "merged": false,
+   "name": "Plush triangle and texture targets",
+   "type": "ArtConcept",
+   "recipe": null,
+   "aliases": [
+    "plush budget"
+   ]
+  },
+  "plush_check": {
+   "note": "bakery.plush_check",
+   "merged": false,
+   "name": "Plush acceptance checks",
+   "type": "QualityConcept",
+   "recipe": null,
+   "aliases": [
+    "plush review"
+   ]
+  },
+  "plush_roster": {
+   "note": "bakery.plush_roster",
+   "merged": false,
+   "name": "Species waiting for approval",
+   "type": "SpeciesRoster",
+   "recipe": null,
+   "aliases": [
+    "frog",
+    "panda",
+    "puppy",
+    "fawn",
+    "seal",
+    "axolotl",
+    "duck",
+    "hedgehog",
+    "whale",
+    "walking cat"
+   ]
+  },
+  "teddy": {
+   "note": "bakery.teddy",
+   "merged": false,
+   "name": "Teddy bear",
+   "type": "Recipe",
+   "recipe": "plush_walk_bear",
+   "aliases": [
+    "bear",
+    "teddy"
+   ]
+  },
+  "rabbit": {
+   "note": "bakery.rabbit",
+   "merged": false,
+   "name": "Rabbit",
+   "type": "Recipe",
+   "recipe": "plush_walk_rabbit",
+   "aliases": [
+    "bunny"
+   ]
+  },
+  "fox": {
+   "note": "bakery.fox",
+   "merged": false,
+   "name": "Fox",
+   "type": "Recipe",
+   "recipe": "plush_walk_fox",
+   "aliases": []
+  },
+  "narwhal": {
+   "note": "bakery.narwhal",
+   "merged": false,
+   "name": "Narwhal",
+   "type": "Recipe",
+   "recipe": "plush_decor_narwhal",
+   "aliases": []
+  },
+  "penguin": {
+   "note": "bakery.penguin",
+   "merged": false,
+   "name": "Penguin",
+   "type": "Recipe",
+   "recipe": "plush_decor_penguin",
+   "aliases": []
+  },
+  "sleeping_cat": {
+   "note": "bakery.sleeping_cat",
+   "merged": false,
+   "name": "Sleeping cat",
+   "type": "Recipe",
+   "recipe": "plush_decor_cat",
+   "aliases": [
+    "cat loaf",
+    "curled cat",
+    "decorative cat"
+   ]
+  },
+  "plush_set": {
+   "note": "bakery.plush_set",
+   "merged": false,
+   "name": "Furniture for the plush collection",
+   "type": "AssetFamily",
+   "recipe": null,
+   "aliases": [
+    "plush furniture",
+    "companion furniture",
+    "toy shop furniture"
+   ]
+  },
+  "plush_shelf": {
+   "note": "bakery.plush_shelf",
+   "merged": false,
+   "name": "Plush display shelf",
+   "type": "Recipe",
+   "recipe": "bakery_plush_shelf",
+   "aliases": [
+    "display shelf",
+    "plush shelf",
+    "toy shelf",
+    "cubby shelf"
+   ]
+  },
+  "armchair": {
+   "note": "bakery.armchair",
+   "merged": false,
+   "name": "Upholstered armchair",
+   "type": "Recipe",
+   "recipe": "bakery_armchair",
+   "aliases": [
+    "armchair",
+    "cozy armchair"
+   ]
+  },
+  "tea_table": {
+   "note": "bakery.tea_table",
+   "merged": false,
+   "name": "Round tea table",
+   "type": "Recipe",
+   "recipe": "bakery_tea_table",
+   "aliases": [
+    "tea table",
+    "coffee table"
+   ]
+  },
+  "toy_basket": {
+   "note": "bakery.toy_basket",
+   "merged": false,
+   "name": "Toy basket",
+   "type": "Recipe",
+   "recipe": "bakery_toy_basket",
+   "aliases": [
+    "basket",
+    "toy bin"
+   ]
+  },
+  "style": {
+   "note": "bakery.style",
+   "merged": true,
+   "name": "Cozy bakery cartoon low-poly",
+   "type": "StyleProfile",
+   "recipe": null,
+   "aliases": []
+  },
+  "furniture": {
+   "note": "bakery.furniture",
+   "merged": true,
+   "name": "Cottage bakery furniture",
+   "type": "AssetFamily",
+   "recipe": null,
+   "aliases": []
+  },
+  "fabric": {
+   "note": "bakery.fabric",
+   "merged": true,
+   "name": "Painted fabric",
+   "type": "MaterialRole",
+   "recipe": null,
+   "aliases": []
+  },
+  "wood": {
+   "note": "bakery.wood",
+   "merged": true,
+   "name": "Painted wood",
+   "type": "MaterialRole",
+   "recipe": null,
+   "aliases": []
+  },
+  "silhouette": {
+   "note": "bakery.silhouette",
+   "merged": true,
+   "name": "Readable outline",
+   "type": "ArtConcept",
+   "recipe": null,
+   "aliases": []
+  },
+  "realism": {
+   "note": "bakery.realism",
+   "merged": true,
+   "name": "Too realistic",
+   "type": "FailureMode",
+   "recipe": null,
+   "aliases": []
+  },
+  "round": {
+   "note": "bakery.round",
+   "merged": true,
+   "name": "Soft edges",
+   "type": "Technique",
+   "recipe": null,
+   "aliases": []
+  },
+  "pivot": {
+   "note": "ref.bakery.function",
+   "merged": true,
+   "name": "Pivot and contact plane",
+   "type": "PlatformConcept",
+   "recipe": null,
+   "aliases": []
+  },
+  "texture_spec": {
+   "note": "asset.texres",
+   "merged": true,
+   "name": "Texture sizes",
+   "type": "PlatformConcept",
+   "recipe": null,
+   "aliases": []
+  },
+  "performance": {
+   "note": "perf.instancing",
+   "merged": true,
+   "name": "Mesh instancing",
+   "type": "PlatformConcept",
+   "recipe": null,
+   "aliases": []
+  },
+  "skinning": {
+   "note": "bl.rig.influences",
+   "merged": true,
+   "name": "Bone and weight requirements",
+   "type": "PlatformConcept",
+   "recipe": null,
+   "aliases": []
+  },
+  "rig_type": {
+   "note": "rbx.rigging",
+   "merged": true,
+   "name": "Rig types",
+   "type": "PlatformConcept",
+   "recipe": null,
+   "aliases": []
+  },
+  "playback": {
+   "note": "rbx.anim.playback",
+   "merged": true,
+   "name": "Clips on a rig without a Humanoid",
+   "type": "PlatformConcept",
+   "recipe": null,
+   "aliases": []
+  },
+  "clip_editor": {
+   "note": "rbx.anim.editor",
+   "merged": true,
+   "name": "Loops and priorities",
+   "type": "PlatformConcept",
+   "recipe": null,
+   "aliases": []
+  },
+  "clip_export": {
+   "note": "rbx.anim.path",
+   "merged": true,
+   "name": "Getting a clip into Studio",
+   "type": "PlatformConcept",
+   "recipe": null,
+   "aliases": []
+  },
+  "action_range": {
+   "note": "bl.actions",
+   "merged": true,
+   "name": "Blender Action ranges",
+   "type": "PipelineConcept",
+   "recipe": null,
+   "aliases": []
+  }
+ },
+ "claims": {
+  "PC01": {
+   "subject": "style",
+   "predicate": "HAS_FAMILY",
+   "object": "plush",
+   "kind": "user_decision",
+   "statement": "The bakery world gets a plush collection next to its food and furniture.",
+   "sources": [
+    "PB",
+    "U1"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC02": {
+   "subject": "plush",
+   "predicate": "HAS_FAMILY",
+   "object": "plush_walk",
+   "kind": "user_decision",
+   "statement": "One family walks: animated plush animals.",
+   "sources": [
+    "PB",
+    "U1"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC03": {
+   "subject": "plush",
+   "predicate": "HAS_FAMILY",
+   "object": "plush_decor",
+   "kind": "user_decision",
+   "statement": "One family only decorates: static plush animals.",
+   "sources": [
+    "PB",
+    "U1"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC04": {
+   "subject": "plush_walk",
+   "predicate": "HAS_GAIT",
+   "object": "plush_gait",
+   "kind": "user_decision",
+   "statement": "Walking plushies walk upright on two legs with swinging arms, like a teddy bear, never on four legs.",
+   "sources": [
+    "P2",
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC05": {
+   "subject": "plush_walk",
+   "predicate": "REQUIRES",
+   "object": "plush_shape",
+   "kind": "user_decision",
+   "statement": "Every walking plush has exactly two arms and two legs; ears and tail are extras.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC06": {
+   "subject": "plush_decor",
+   "predicate": "EXCLUDES",
+   "object": "plush_rig",
+   "kind": "user_decision",
+   "statement": "Decorative plushies are static: no rig, no walk or idle clip, no NPC behaviour.",
+   "sources": [
+    "PB",
+    "U1"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC07": {
+   "subject": "plush_check",
+   "predicate": "GATES",
+   "object": "plush_roster",
+   "kind": "user_decision",
+   "statement": "Prove the look on the first six plushies and four furniture pieces first. Other species and furniture wait until the user approves the style.",
+   "sources": [
+    "U1",
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "refined",
+   "by": "disc.plush-decisions",
+   "note": "On 2026-12-21 the user approved and locked the walking teddy, rabbit and fox, and ordered nine static toys: narwhal, penguin and sleeping cat first as calibration, then axolotl, frog, seal, duck, piglet and hedgehog once that style is confirmed. No other walker is approved. The general furniture pilot is approved with an armchair correction (bakery.plushie_factory); the four earlier plush furniture pieces are still unreviewed prototypes."
+  },
+  "PC10": {
+   "subject": "plush",
+   "predicate": "HAS_STYLE",
+   "object": "plush_look",
+   "kind": "project_rule",
+   "statement": "Plushies read as soft, squeezable, sleepy little stuffed animals in the same cartoon world as the approved pastries.",
+   "sources": [
+    "PB",
+    "P1"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC11": {
+   "subject": "plush_look",
+   "predicate": "AVOIDS",
+   "object": "realism",
+   "kind": "project_rule",
+   "statement": "Matte fleece shown by broad light and small tone shifts. No hair strands, photoreal fur, noisy micro-texture or plastic gloss; also no huge eyes, fingers, claws, sharp predator features, hinges or busy embroidery.",
+   "sources": [
+    "PB",
+    "P1"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "refined",
+   "by": "bakery.plush_canon",
+   "note": "For walking plushies the user removed all visible stitching: no paw marks, belly cross or seam lines, and nothing in their place. No eyebrows either."
+  },
+  "PC12": {
+   "subject": "plush_look",
+   "predicate": "USES",
+   "object": "silhouette",
+   "kind": "project_rule",
+   "statement": "Each species gets one to three shape cues (ears, muzzle, tail, flippers) and must be recognisable without colour in a grayscale thumbnail. Never one bear recoloured.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "refined",
+   "by": "bakery.plush_species",
+   "note": "The finished teddy is the canonical reference for construction, rig, walk and finish of every walking plush; each new animal keeps those and gets its own species silhouette, never a recoloured bear. Rabbit: thick round long ears, one folded, full cheeks, large padded hind paws, cotton tail, lavender bow, ears that nod late. Fox: soft wedge head, tall ears with round tips, muzzle running into the cheeks, full round curved tail that sweeps, dark paws dyed softly into the limbs (never gloves or boots), blue bandana. Shared rules do not mean identical bodies; the grey outline alone must name the animal."
+  },
+  "PC13": {
+   "subject": "plush_look",
+   "predicate": "LIMITS",
+   "object": "plush_budget",
+   "kind": "project_rule",
+   "statement": "One to three main colour areas in warm or candy-pastel tones, with small dark facial accents.",
+   "sources": [
+    "PB",
+    "P1"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC14": {
+   "subject": "plush_look",
+   "predicate": "INSPIRED_BY",
+   "object": "style",
+   "kind": "project_rule",
+   "statement": "The three reference screenshots only show general softness and toy construction. Do not copy their characters, face layout, accessories or markings.",
+   "sources": [
+    "P1",
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current",
+   "note": "The screenshots themselves were not available when this was recorded; only the brief's description was used."
+  },
+  "PC15": {
+   "subject": "plush_look",
+   "predicate": "TRIAL_MATERIAL",
+   "object": "fabric",
+   "kind": "heuristic",
+   "statement": "Trial roughness 0.75-0.95 for cloth and 0.35-0.60 for very small button eyes, never metallic.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "low",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC20": {
+   "subject": "plush_walk",
+   "predicate": "PROPORTIONED_BY",
+   "object": "plush_shape",
+   "kind": "heuristic",
+   "statement": "Proposed first-pass shares of standing height H, tall ears left out: head 0.40-0.48 high and 0.48-0.62 wide; torso 0.30-0.40 high and 0.62-0.82 of the head's width; visible leg 0.18-0.26; arm 0.22-0.32; foot 0.15-0.23 wide; eye 0.04-0.07 and muzzle patch 0.20-0.35 of the head's width.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-21",
+   "status": "refined",
+   "by": "bakery.plush_refine",
+   "note": "The user asked for modestly larger eyes; the check now allows up to 0.10 of the head's width."
+  },
+  "PC21": {
+   "subject": "plush_shape",
+   "predicate": "RESTS_IN",
+   "object": "plush_rig",
+   "kind": "project_rule",
+   "statement": "Rest pose: neutral and upright, both soles planted, arms hanging slightly outward, legs far enough apart to read two feet. No permanent sitting pose in the walking family.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC22": {
+   "subject": "plush_shape",
+   "predicate": "BUILT_WITH",
+   "object": "round",
+   "kind": "heuristic",
+   "statement": "Start big volumes with about 12-24 sides and only the rings that shape them. Overlap stuffed parts at the joints: no open holes, square wedges or detached pieces. Paws are mittens and soles are flat.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-21",
+   "status": "refined",
+   "by": "bakery.plush_body",
+   "note": "For walking plushies the user rejected overlapping parts: the body is one continuous skin with blended shoulders, hips, feet and neck, a flush tummy panel and no eyebrows. Sides, mittens and flat soles still hold."
+  },
+  "PC23": {
+   "subject": "plush_walk",
+   "predicate": "HAS_RECIPE",
+   "object": "teddy",
+   "kind": "project_rule",
+   "statement": "First walking species.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC24": {
+   "subject": "plush_walk",
+   "predicate": "HAS_RECIPE",
+   "object": "rabbit",
+   "kind": "project_rule",
+   "statement": "Second walking species.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC25": {
+   "subject": "plush_walk",
+   "predicate": "HAS_RECIPE",
+   "object": "fox",
+   "kind": "project_rule",
+   "statement": "Third walking species.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC26": {
+   "subject": "teddy",
+   "predicate": "IDENTIFIED_BY",
+   "object": "plush_look",
+   "kind": "heuristic",
+   "statement": "Broad curved head, small round ears, short soft muzzle, big paws; cinnamon, warm cream and muted cocoa; a gentle, slightly heavy toddle.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC27": {
+   "subject": "rabbit",
+   "predicate": "IDENTIFIED_BY",
+   "object": "plush_look",
+   "kind": "heuristic",
+   "statement": "Long rounded ears, oval head, compact cheeks, cotton tail; oat cream with dusty-rose inner ears; light bouncy steps with a little ear follow-through.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC28": {
+   "subject": "fox",
+   "predicate": "IDENTIFIED_BY",
+   "object": "plush_look",
+   "kind": "heuristic",
+   "statement": "Broad rounded triangular ears, slightly longer muzzle, fluffy curved tail; rust, ivory and warm chestnut; a lively compact stride.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC30": {
+   "subject": "plush_walk",
+   "predicate": "IMPLEMENTED_VIA",
+   "object": "plush_rig",
+   "kind": "heuristic",
+   "statement": "Proposed: one custom two-legged skeleton for all walking species. Root (moves nothing itself) > Body > Head > optional ears; Body > upper arm > optional forearm; Body > thigh > shin > foot; Body > optional tail.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC31": {
+   "subject": "plush_rig",
+   "predicate": "REQUIRES",
+   "object": "skinning",
+   "kind": "official_fact",
+   "statement": "Bones need scale 1 and rotation 0, the root bone sits at the origin and carries no weight, a vertex follows at most four bones, and weights should be symmetric where possible.",
+   "sources": [
+    "R1"
+   ],
+   "scope": "platform",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "refined",
+   "by": "rbx.bones.import",
+   "note": "The page says all of this. The brief misses one catch: the Importer drops bones that move no vertices unless Keep Zero Influence Bones is on, and it is off by default, so an unweighted Root can disappear.",
+   "checked_on": "2026-12-21"
+  },
+  "PC32": {
+   "subject": "plush_rig",
+   "predicate": "DIFFERS_FROM",
+   "object": "rig_type",
+   "kind": "official_fact",
+   "statement": "A single rigged mesh can be an NPC, but it does not get the full animation and Humanoid options of an R15 character, so R15 clips are not a shortcut.",
+   "sources": [
+    "R7"
+   ],
+   "scope": "platform",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "confirmed",
+   "note": "The rigging page says so for one-mesh (R1) humanoid characters.",
+   "checked_on": "2026-12-21"
+  },
+  "PC33": {
+   "subject": "plush_rig",
+   "predicate": "BOUND_BY",
+   "object": "plush_shape",
+   "kind": "heuristic",
+   "statement": "Body and head can follow one bone rigidly; blend weights only around shoulder, hip and knee. Eyes, muzzle and other details follow the part they sit on. Give ears and tail a bone only if the follow-through is worth it.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC34": {
+   "subject": "plush_rig",
+   "predicate": "REUSED_ACROSS",
+   "object": "plush_check",
+   "kind": "heuristic",
+   "statement": "Reuse a clip on another species only after checking that bone names, hierarchy, rest orientation and proportions fit; note every misfit.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC40": {
+   "subject": "plush_gait",
+   "predicate": "TIMED_BY",
+   "object": "plush_rig",
+   "kind": "heuristic",
+   "statement": "Proposed Walk: 30 frames per second, one loop of 0.9-1.2 s. For a 1 s loop: contacts on frames 1, 16 and 31, weight down on 5 and 20, legs passing on 9 and 24, reaching on 13 and 28, and frame 31 equal to frame 1.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC41": {
+   "subject": "plush_gait",
+   "predicate": "MOVES_LIKE",
+   "object": "plush_shape",
+   "kind": "heuristic",
+   "statement": "A short-stepped toddler toddle, not a march. Relaxed arms swing against the legs and never pass through the belly; bob about 1-3% of H, a slight sway, the head a little late. Species personality is secondary motion, not a different walk.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-21",
+   "status": "refined",
+   "by": "bakery.plush_canon",
+   "note": "The user also wants weight transfer, delayed ears, tail and accessories, and a subtle personality per species; then shorter, lower steps, a quiet head and gestures as separate clips. disc.plush-canon has the reference values, disc.plush-toddle the limits. Each species adds its own subtle secondary motion on the same toddle: the rabbit's ears trail gently, the fox's tail sweeps slowly."
+  },
+  "PC42": {
+   "subject": "plush_gait",
+   "predicate": "MATCHED_TO",
+   "object": "plush_walk",
+   "kind": "heuristic",
+   "statement": "Walk plays in place and the game moves the toy. World speed = stride length per loop x playback rate / loop length; confirm with a ground-contact test, not the formula alone.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC43": {
+   "subject": "plush_gait",
+   "predicate": "INCLUDES_IDLE",
+   "object": "plush_check",
+   "kind": "heuristic",
+   "statement": "Idle: calm breathing with small body motion, now and then an ear or head response, feet planted.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC44": {
+   "subject": "plush_gait",
+   "predicate": "LOOPS_WITH",
+   "object": "clip_editor",
+   "kind": "official_fact",
+   "statement": "Studio does not blend a looping clip's last key into its first, so the first pose must be repeated at the end. Priority decides which clip wins; Movement is above Idle.",
+   "sources": [
+    "R6"
+   ],
+   "scope": "platform",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "confirmed",
+   "by": "rbx.anim.editor",
+   "note": "The page also explains why frame 31 must repeat frame 1.",
+   "checked_on": "2026-12-21"
+  },
+  "PC45": {
+   "subject": "plush_gait",
+   "predicate": "EXPORTED_AS",
+   "object": "clip_export",
+   "kind": "official_fact",
+   "statement": "One mesh export carries only one animation track, so Walk and Idle are separate files made with the same character.",
+   "sources": [
+    "R1",
+    "R5"
+   ],
+   "scope": "platform",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "refined",
+   "by": "rbx.anim.path",
+   "note": "The case study asks for at least 30 frames per second, not exactly 30; at other rates Studio may warn that keys do not line up with its frames.",
+   "checked_on": "2026-12-21"
+  },
+  "PC46": {
+   "subject": "plush_gait",
+   "predicate": "AUTHORED_AS",
+   "object": "action_range",
+   "kind": "official_fact",
+   "statement": "An Action's manual frame range and Cyclic flag only record intent. The range should include the repeated first pose, and the flag does not make the action loop.",
+   "sources": [
+    "B1"
+   ],
+   "scope": "platform",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "confirmed",
+   "by": "bl.actions",
+   "note": "The 5.1 and 5.3 pages agree on this.",
+   "checked_on": "2026-12-21"
+  },
+  "PC47": {
+   "subject": "plush_walk",
+   "predicate": "PLAYED_BY",
+   "object": "playback",
+   "kind": "official_fact",
+   "statement": "A rig without a Humanoid plays clips through an AnimationController that holds an Animator. For every player to see it, the server must create the Animator and start the clip.",
+   "sources": [
+    "R2",
+    "R3",
+    "R4"
+   ],
+   "scope": "platform",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "refined",
+   "by": "rbx.anim.playback",
+   "note": "True for replication, but the performance page advises playing NPC clips on each client when there are many, and warns that skinned meshes moving in a Model without a Humanoid cost extra.",
+   "checked_on": "2026-12-21"
+  },
+  "PC50": {
+   "subject": "plush_decor",
+   "predicate": "USES",
+   "object": "plush_look",
+   "kind": "heuristic",
+   "statement": "One generous bean, egg, loaf or pear shape with small paws or flippers low and close to the body, one main species feature, two or three colour areas and a tiny face. Simpler and more squashed than the walkers.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "refined",
+   "by": "bakery.plush_soft",
+   "note": "Clearly defined padded volumes blended only where they meet: one dominant body, distinct small limbs, clean outline, small expressive face, light blush, pastels painted like matte velvet with soft contact shade; no four full limbs, no stitching, no raised face patches. Show a grey geometry render beside every textured one."
+  },
+  "PC51": {
+   "subject": "plush_decor",
+   "predicate": "RESTS_ON",
+   "object": "pivot",
+   "kind": "project_rule",
+   "statement": "Flat or gently curved underside, pivot in the middle of the contact plane, and a fit test on a narrow shelf.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC52": {
+   "subject": "plush_decor",
+   "predicate": "BUILT_WITH",
+   "object": "round",
+   "kind": "project_rule",
+   "statement": "Keep it one mass or a few volumes that look stitched together; no floating accessories, no dozens of separate balls.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "refined",
+   "by": "bakery.plush_static",
+   "note": "The user wants one dominant volume and no visible stitching, so it is one closed skin with grown-in parts and flush markings, not a few volumes that look stitched together."
+  },
+  "PC53": {
+   "subject": "plush_decor",
+   "predicate": "HAS_RECIPE",
+   "object": "narwhal",
+   "kind": "project_rule",
+   "statement": "First decorative species.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC54": {
+   "subject": "plush_decor",
+   "predicate": "HAS_RECIPE",
+   "object": "penguin",
+   "kind": "project_rule",
+   "statement": "Second decorative species.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC55": {
+   "subject": "plush_decor",
+   "predicate": "HAS_RECIPE",
+   "object": "sleeping_cat",
+   "kind": "project_rule",
+   "statement": "Third decorative species.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC56": {
+   "subject": "narwhal",
+   "predicate": "IDENTIFIED_BY",
+   "object": "plush_look",
+   "kind": "heuristic",
+   "statement": "Bean or teardrop body with a slightly blunt tapered horn, tiny flippers and a belly panel.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC57": {
+   "subject": "penguin",
+   "predicate": "IDENTIFIED_BY",
+   "object": "plush_look",
+   "kind": "heuristic",
+   "statement": "Egg body with tiny wings, an orange beak and a pale belly in the middle.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC58": {
+   "subject": "sleeping_cat",
+   "predicate": "IDENTIFIED_BY",
+   "object": "plush_look",
+   "kind": "heuristic",
+   "statement": "Curled loaf with small ears, paws that belong to the body, the tail curved against it and closed embroidered eyes.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-21",
+   "status": "refined",
+   "by": "disc.plush-pod",
+   "note": "Small paws under the chin read as teeth in tests; the tail wraps to the chin instead. Closed eyes stay as thin dark arcs."
+  },
+  "PC60": {
+   "subject": "plush",
+   "predicate": "BUDGETED_BY",
+   "object": "plush_budget",
+   "kind": "heuristic",
+   "statement": "Proposed visible triangles: small decorative plush 200-700, decorative hero 500-1,200, simple walker 900-1,800, complex walker 1,200-2,500, ordinary furniture 350-1,200, complex display furniture 650-1,800. Internal targets, not engine limits or measurements.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC61": {
+   "subject": "plush_budget",
+   "predicate": "CONSTRAINED_BY",
+   "object": "performance",
+   "kind": "official_fact",
+   "statement": "Copies that share one uploaded mesh and texture can be drawn together, so upload each toy once and clone it.",
+   "sources": [
+    "R9"
+   ],
+   "scope": "platform",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "refined",
+   "by": "rbx.anim.playback",
+   "note": "The page says this for identical meshes. It separately warns that skinned meshes moving in a Model without a Humanoid force regrouping work, so do not assume walkers are as cheap as shelf toys.",
+   "checked_on": "2026-12-21"
+  },
+  "PC62": {
+   "subject": "plush_budget",
+   "predicate": "CONSTRAINED_BY",
+   "object": "texture_spec",
+   "kind": "official_fact",
+   "statement": "One material and one UV set per mesh, UVs inside 0-1, overlaps allowed. Roblox's own guidance pairs 256 px with objects about 5 studs wide.",
+   "sources": [
+    "R8"
+   ],
+   "scope": "platform",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "confirmed",
+   "by": "asset.texres",
+   "note": "The page still names two maximum sizes, 4096 px in one place and 1024 px in others; see C038.",
+   "checked_on": "2026-12-21"
+  },
+  "PC63": {
+   "subject": "plush_budget",
+   "predicate": "SCALED_BY",
+   "object": "plush_check",
+   "kind": "heuristic",
+   "statement": "Give all species the same standing height and foot plane, and set real stud sizes against a game character and the furniture.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC70": {
+   "subject": "furniture",
+   "predicate": "INCLUDES",
+   "object": "plush_set",
+   "kind": "project_rule",
+   "statement": "Furniture must work beside food and plushies. Only upholstery gets plush softness; wood stays chunky, orderly and gently bevelled, never marshmallow.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC71": {
+   "subject": "plush_set",
+   "predicate": "USES",
+   "object": "fabric",
+   "kind": "heuristic",
+   "statement": "Broad stripes, checks or embroidery at one common scale. Plain cloth is fine on a piece with a strong shape or material contrast; not every piece needs a pattern.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC72": {
+   "subject": "plush_set",
+   "predicate": "USES",
+   "object": "wood",
+   "kind": "heuristic",
+   "statement": "One palette across the set: cream, honey wood, dusty rose, muted sage, lavender or soft cocoa. No thin modern legs, fine wood grain, photoreal wear or needless hardware.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "superseded",
+   "by": "bakery.furniture_brief",
+   "note": "One fixed palette gave way to two recolourable channels, so the player picks the colours. No thin legs, photoreal wear or needless hardware still holds."
+  },
+  "PC73": {
+   "subject": "plush_set",
+   "predicate": "REQUIRES",
+   "object": "pivot",
+   "kind": "project_rule",
+   "statement": "Furniture must be usable: slots sized for the plushies with room for horns and ears, nothing clipping rails or shelves, seat anchors where people sit, a stable footprint with the pivot at its base centre.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC74": {
+   "subject": "plush_set",
+   "predicate": "HAS_RECIPE",
+   "object": "plush_shelf",
+   "kind": "project_rule",
+   "statement": "First set.",
+   "sources": [
+    "PB",
+    "U1"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC75": {
+   "subject": "plush_set",
+   "predicate": "HAS_RECIPE",
+   "object": "armchair",
+   "kind": "project_rule",
+   "statement": "First set.",
+   "sources": [
+    "PB",
+    "U1"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC76": {
+   "subject": "plush_set",
+   "predicate": "HAS_RECIPE",
+   "object": "tea_table",
+   "kind": "project_rule",
+   "statement": "First set.",
+   "sources": [
+    "PB",
+    "U1"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC77": {
+   "subject": "plush_set",
+   "predicate": "HAS_RECIPE",
+   "object": "toy_basket",
+   "kind": "project_rule",
+   "statement": "First set.",
+   "sources": [
+    "PB",
+    "U1"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC78": {
+   "subject": "plush_shelf",
+   "predicate": "SHAPED_BY",
+   "object": "round",
+   "kind": "heuristic",
+   "statement": "Open cubbies on a sturdy base with a rounded outer outline, two or three shelves and flat, usable placement planes.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC79": {
+   "subject": "armchair",
+   "predicate": "SHAPED_BY",
+   "object": "round",
+   "kind": "heuristic",
+   "statement": "Chunky chair frame with a puffed seat, back and arms in a soft cloth with one broad original pattern.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC80": {
+   "subject": "tea_table",
+   "predicate": "SHAPED_BY",
+   "object": "round",
+   "kind": "heuristic",
+   "statement": "Thick round top on a few sturdy legs or a pedestal, with a clear top to put things on.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC81": {
+   "subject": "toy_basket",
+   "predicate": "SHAPED_BY",
+   "object": "round",
+   "kind": "heuristic",
+   "statement": "Tapered body with thick walls and a big graphic weave that is painted, not modelled strand by strand, and an open inside that can really hold toys.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC82": {
+   "subject": "plush_set",
+   "predicate": "REVIEWED_IN",
+   "object": "plush_check",
+   "kind": "project_rule",
+   "statement": "Judge the furniture in one staged room with both kinds of plush and the current pastries.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC90": {
+   "subject": "plush",
+   "predicate": "CHECKED_BY",
+   "object": "plush_check",
+   "kind": "project_rule",
+   "statement": "Show every toy from the front, side, back, top and three-quarter view and as a thumbnail, and compare head size, face scale, softness, species cues and relative height. The first render is not the approval.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC91": {
+   "subject": "plush_check",
+   "predicate": "TESTS",
+   "object": "plush_gait",
+   "kind": "heuristic",
+   "statement": "For a clip: play 3-5 loops, watch the feet from the side and the arms and ears from front and back, check the seam, and look at texture and weights in motion. Later in Studio: scale, axes, idle-to-walk blend and real travel speed.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC92": {
+   "subject": "plush_check",
+   "predicate": "SEPARATES",
+   "object": "plush_rig",
+   "kind": "project_rule",
+   "statement": "Modelled, animated, exported, imported into Studio, published and played in the game are separate states. Report each only when it really happened, never from a still render.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  },
+  "PC93": {
+   "subject": "plush_check",
+   "predicate": "ACCEPTS",
+   "object": "plush_look",
+   "kind": "project_rule",
+   "statement": "Both families need a thumbnail that names the species, a matte plush surface, a stable origin, valid geometry and UVs, and a real import before anyone calls them ready. Walkers also need four clear limbs, clean joints, a working skeleton and loop, and no sliding feet.",
+   "sources": [
+    "PB"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-21",
+   "status": "current"
+  }
+ },
+ "leads": {
+  "PL1": {
+   "question": "Should plush joints be rigid overlapping parts or one connected skinned mesh?",
+   "steps": "Joint gaps, squashing, loops needed to bend, the four-bone limit.",
+   "done_when": "a test fixture with both versions in the same extreme poses",
+   "priority": "high",
+   "entities": [
+    "plush_rig",
+    "plush_shape"
+   ],
+   "sources": [
+    "PB",
+    "R1"
+   ]
+  },
+  "PL2": {
+   "question": "Do a walking plush's planted feet stay put over three loops at the matched travel speed?",
+   "steps": "Contact phases, mirrored spacing, stride against speed, loop end and interpolation.",
+   "done_when": "foot drift and loop seam measured over three loops, then again on the real moving toy",
+   "priority": "high",
+   "entities": [
+    "plush_gait",
+    "plush_check"
+   ],
+   "sources": [
+    "PB",
+    "B1"
+   ]
+  },
+  "PL3": {
+   "question": "Does one skeleton with one set of clips fit bear, rabbit and fox without retargeting?",
+   "steps": "Bone names, hierarchy, rest orientation, proportions, ear and tail bones.",
+   "done_when": "the same clip played on all three, with every misfit listed",
+   "priority": "high",
+   "entities": [
+    "plush_rig",
+    "plush_gait"
+   ],
+   "sources": [
+    "PB",
+    "R1"
+   ]
+  },
+  "PL4": {
+   "question": "Which Blender and Studio tools can really author, export, import and play a custom rig's clip?",
+   "steps": "Tools listed in this session, their documented limits, and what is left to do by hand.",
+   "done_when": "a list of tools and manual steps, each marked documented or tested",
+   "priority": "high",
+   "entities": [
+    "plush_gait",
+    "clip_export"
+   ],
+   "sources": [
+    "PB",
+    "R5",
+    "R6"
+   ]
+  },
+  "PL5": {
+   "question": "What do many static plushies cost next to animated ones?",
+   "steps": "Copies of one decorative toy, then of one walker: draw calls, triangles, memory, shadows, bones, collision.",
+   "done_when": "a Studio benchmark with 12, 48 and 120 copies of each",
+   "priority": "medium",
+   "entities": [
+    "plush_budget",
+    "plush_decor"
+   ],
+   "sources": [
+    "R9",
+    "PB"
+   ]
+  },
+  "PL6": {
+   "question": "Do plain colours, broad gradients or a faint felt texture read best as plush at game scale?",
+   "steps": "One toy, three paints, seen close, at play distance and as a thumbnail.",
+   "done_when": "a side-by-side render at game size, then the user's choice",
+   "priority": "medium",
+   "entities": [
+    "plush_look",
+    "plush_decor"
+   ],
+   "sources": [
+    "PB",
+    "R8"
+   ]
+  },
+  "PL7": {
+   "question": "Which stud sizes let every decorative plush, horns and ears included, fit its shelf slot?",
+   "steps": "Real sizes, slot width, height and depth, horn and ear clearance, a walker standing beside the furniture.",
+   "done_when": "every toy placed in every slot with the smallest gap measured",
+   "priority": "high",
+   "entities": [
+    "plush_shelf",
+    "plush_decor"
+   ],
+   "sources": [
+    "PB"
+   ]
+  },
+  "PL8": {
+   "question": "Does an imported walking plush keep its orientation, load its clips, replicate and blend idle to walk in Studio?",
+   "steps": "Axes, scale, bones kept, asset owner and permission, published ids, tracks, server or client, blending, game movement.",
+   "done_when": "a Studio playtest on the real imported toy; needs uploads the user must approve",
+   "priority": "high",
+   "entities": [
+    "plush_walk",
+    "plush_gait"
+   ],
+   "sources": [
+    "R2",
+    "R3",
+    "R4",
+    "PB"
+   ]
+  },
+  "PL9": {
+   "question": "Can all six first plushies be told apart in a small grayscale thumbnail?",
+   "steps": "Same size, same light, no colour, no names.",
+   "done_when": "a contact sheet with colour and grayscale thumbnails",
+   "priority": "high",
+   "entities": [
+    "plush_check",
+    "plush"
+   ],
+   "sources": [
+    "PB"
+   ]
+  }
+ },
+ "relations": [
+  {
+   "source": "bakery.style",
+   "predicate": "HAS_FAMILY",
+   "target": "bakery.plush",
+   "claim": "PC01"
+  },
+  {
+   "source": "bakery.plush",
+   "predicate": "HAS_FAMILY",
+   "target": "bakery.plush_walk",
+   "claim": "PC02"
+  },
+  {
+   "source": "bakery.plush",
+   "predicate": "HAS_FAMILY",
+   "target": "bakery.plush_decor",
+   "claim": "PC03"
+  },
+  {
+   "source": "bakery.plush_walk",
+   "predicate": "HAS_GAIT",
+   "target": "bakery.plush_gait",
+   "claim": "PC04"
+  },
+  {
+   "source": "bakery.plush_walk",
+   "predicate": "REQUIRES",
+   "target": "bakery.plush_shape",
+   "claim": "PC05"
+  },
+  {
+   "source": "bakery.plush_decor",
+   "predicate": "EXCLUDES",
+   "target": "bakery.plush_rig",
+   "claim": "PC06"
+  },
+  {
+   "source": "bakery.plush_check",
+   "predicate": "GATES",
+   "target": "bakery.plush_roster",
+   "claim": "PC07"
+  },
+  {
+   "source": "bakery.plush",
+   "predicate": "HAS_STYLE",
+   "target": "bakery.plush_look",
+   "claim": "PC10"
+  },
+  {
+   "source": "bakery.plush_look",
+   "predicate": "AVOIDS",
+   "target": "bakery.realism",
+   "claim": "PC11"
+  },
+  {
+   "source": "bakery.plush_look",
+   "predicate": "USES",
+   "target": "bakery.silhouette",
+   "claim": "PC12"
+  },
+  {
+   "source": "bakery.plush_look",
+   "predicate": "LIMITS",
+   "target": "bakery.plush_budget",
+   "claim": "PC13"
+  },
+  {
+   "source": "bakery.plush_look",
+   "predicate": "INSPIRED_BY",
+   "target": "bakery.style",
+   "claim": "PC14"
+  },
+  {
+   "source": "bakery.plush_look",
+   "predicate": "TRIAL_MATERIAL",
+   "target": "bakery.fabric",
+   "claim": "PC15"
+  },
+  {
+   "source": "bakery.plush_walk",
+   "predicate": "PROPORTIONED_BY",
+   "target": "bakery.plush_shape",
+   "claim": "PC20"
+  },
+  {
+   "source": "bakery.plush_shape",
+   "predicate": "RESTS_IN",
+   "target": "bakery.plush_rig",
+   "claim": "PC21"
+  },
+  {
+   "source": "bakery.plush_shape",
+   "predicate": "BUILT_WITH",
+   "target": "bakery.round",
+   "claim": "PC22"
+  },
+  {
+   "source": "bakery.plush_walk",
+   "predicate": "HAS_RECIPE",
+   "target": "bakery.teddy",
+   "claim": "PC23"
+  },
+  {
+   "source": "bakery.plush_walk",
+   "predicate": "HAS_RECIPE",
+   "target": "bakery.rabbit",
+   "claim": "PC24"
+  },
+  {
+   "source": "bakery.plush_walk",
+   "predicate": "HAS_RECIPE",
+   "target": "bakery.fox",
+   "claim": "PC25"
+  },
+  {
+   "source": "bakery.teddy",
+   "predicate": "IDENTIFIED_BY",
+   "target": "bakery.plush_look",
+   "claim": "PC26"
+  },
+  {
+   "source": "bakery.rabbit",
+   "predicate": "IDENTIFIED_BY",
+   "target": "bakery.plush_look",
+   "claim": "PC27"
+  },
+  {
+   "source": "bakery.fox",
+   "predicate": "IDENTIFIED_BY",
+   "target": "bakery.plush_look",
+   "claim": "PC28"
+  },
+  {
+   "source": "bakery.plush_walk",
+   "predicate": "IMPLEMENTED_VIA",
+   "target": "bakery.plush_rig",
+   "claim": "PC30"
+  },
+  {
+   "source": "bakery.plush_rig",
+   "predicate": "REQUIRES",
+   "target": "bl.rig.influences",
+   "claim": "PC31"
+  },
+  {
+   "source": "bakery.plush_rig",
+   "predicate": "DIFFERS_FROM",
+   "target": "rbx.rigging",
+   "claim": "PC32"
+  },
+  {
+   "source": "bakery.plush_rig",
+   "predicate": "BOUND_BY",
+   "target": "bakery.plush_shape",
+   "claim": "PC33"
+  },
+  {
+   "source": "bakery.plush_rig",
+   "predicate": "REUSED_ACROSS",
+   "target": "bakery.plush_check",
+   "claim": "PC34"
+  },
+  {
+   "source": "bakery.plush_gait",
+   "predicate": "TIMED_BY",
+   "target": "bakery.plush_rig",
+   "claim": "PC40"
+  },
+  {
+   "source": "bakery.plush_gait",
+   "predicate": "MOVES_LIKE",
+   "target": "bakery.plush_shape",
+   "claim": "PC41"
+  },
+  {
+   "source": "bakery.plush_gait",
+   "predicate": "MATCHED_TO",
+   "target": "bakery.plush_walk",
+   "claim": "PC42"
+  },
+  {
+   "source": "bakery.plush_gait",
+   "predicate": "INCLUDES_IDLE",
+   "target": "bakery.plush_check",
+   "claim": "PC43"
+  },
+  {
+   "source": "bakery.plush_gait",
+   "predicate": "LOOPS_WITH",
+   "target": "rbx.anim.editor",
+   "claim": "PC44"
+  },
+  {
+   "source": "bakery.plush_gait",
+   "predicate": "EXPORTED_AS",
+   "target": "rbx.anim.path",
+   "claim": "PC45"
+  },
+  {
+   "source": "bakery.plush_gait",
+   "predicate": "AUTHORED_AS",
+   "target": "bl.actions",
+   "claim": "PC46"
+  },
+  {
+   "source": "bakery.plush_walk",
+   "predicate": "PLAYED_BY",
+   "target": "rbx.anim.playback",
+   "claim": "PC47"
+  },
+  {
+   "source": "bakery.plush_decor",
+   "predicate": "USES",
+   "target": "bakery.plush_look",
+   "claim": "PC50"
+  },
+  {
+   "source": "bakery.plush_decor",
+   "predicate": "RESTS_ON",
+   "target": "ref.bakery.function",
+   "claim": "PC51"
+  },
+  {
+   "source": "bakery.plush_decor",
+   "predicate": "BUILT_WITH",
+   "target": "bakery.round",
+   "claim": "PC52"
+  },
+  {
+   "source": "bakery.plush_decor",
+   "predicate": "HAS_RECIPE",
+   "target": "bakery.narwhal",
+   "claim": "PC53"
+  },
+  {
+   "source": "bakery.plush_decor",
+   "predicate": "HAS_RECIPE",
+   "target": "bakery.penguin",
+   "claim": "PC54"
+  },
+  {
+   "source": "bakery.plush_decor",
+   "predicate": "HAS_RECIPE",
+   "target": "bakery.sleeping_cat",
+   "claim": "PC55"
+  },
+  {
+   "source": "bakery.narwhal",
+   "predicate": "IDENTIFIED_BY",
+   "target": "bakery.plush_look",
+   "claim": "PC56"
+  },
+  {
+   "source": "bakery.penguin",
+   "predicate": "IDENTIFIED_BY",
+   "target": "bakery.plush_look",
+   "claim": "PC57"
+  },
+  {
+   "source": "bakery.sleeping_cat",
+   "predicate": "IDENTIFIED_BY",
+   "target": "bakery.plush_look",
+   "claim": "PC58"
+  },
+  {
+   "source": "bakery.plush",
+   "predicate": "BUDGETED_BY",
+   "target": "bakery.plush_budget",
+   "claim": "PC60"
+  },
+  {
+   "source": "bakery.plush_budget",
+   "predicate": "CONSTRAINED_BY",
+   "target": "perf.instancing",
+   "claim": "PC61"
+  },
+  {
+   "source": "bakery.plush_budget",
+   "predicate": "CONSTRAINED_BY",
+   "target": "asset.texres",
+   "claim": "PC62"
+  },
+  {
+   "source": "bakery.plush_budget",
+   "predicate": "SCALED_BY",
+   "target": "bakery.plush_check",
+   "claim": "PC63"
+  },
+  {
+   "source": "bakery.furniture",
+   "predicate": "INCLUDES",
+   "target": "bakery.plush_set",
+   "claim": "PC70"
+  },
+  {
+   "source": "bakery.plush_set",
+   "predicate": "USES",
+   "target": "bakery.fabric",
+   "claim": "PC71"
+  },
+  {
+   "source": "bakery.plush_set",
+   "predicate": "USES",
+   "target": "bakery.wood",
+   "claim": "PC72"
+  },
+  {
+   "source": "bakery.plush_set",
+   "predicate": "REQUIRES",
+   "target": "ref.bakery.function",
+   "claim": "PC73"
+  },
+  {
+   "source": "bakery.plush_set",
+   "predicate": "HAS_RECIPE",
+   "target": "bakery.plush_shelf",
+   "claim": "PC74"
+  },
+  {
+   "source": "bakery.plush_set",
+   "predicate": "HAS_RECIPE",
+   "target": "bakery.armchair",
+   "claim": "PC75"
+  },
+  {
+   "source": "bakery.plush_set",
+   "predicate": "HAS_RECIPE",
+   "target": "bakery.tea_table",
+   "claim": "PC76"
+  },
+  {
+   "source": "bakery.plush_set",
+   "predicate": "HAS_RECIPE",
+   "target": "bakery.toy_basket",
+   "claim": "PC77"
+  },
+  {
+   "source": "bakery.plush_shelf",
+   "predicate": "SHAPED_BY",
+   "target": "bakery.round",
+   "claim": "PC78"
+  },
+  {
+   "source": "bakery.armchair",
+   "predicate": "SHAPED_BY",
+   "target": "bakery.round",
+   "claim": "PC79"
+  },
+  {
+   "source": "bakery.tea_table",
+   "predicate": "SHAPED_BY",
+   "target": "bakery.round",
+   "claim": "PC80"
+  },
+  {
+   "source": "bakery.toy_basket",
+   "predicate": "SHAPED_BY",
+   "target": "bakery.round",
+   "claim": "PC81"
+  },
+  {
+   "source": "bakery.plush_set",
+   "predicate": "REVIEWED_IN",
+   "target": "bakery.plush_check",
+   "claim": "PC82"
+  },
+  {
+   "source": "bakery.plush",
+   "predicate": "CHECKED_BY",
+   "target": "bakery.plush_check",
+   "claim": "PC90"
+  },
+  {
+   "source": "bakery.plush_check",
+   "predicate": "TESTS",
+   "target": "bakery.plush_gait",
+   "claim": "PC91"
+  },
+  {
+   "source": "bakery.plush_check",
+   "predicate": "SEPARATES",
+   "target": "bakery.plush_rig",
+   "claim": "PC92"
+  },
+  {
+   "source": "bakery.plush_check",
+   "predicate": "ACCEPTS",
+   "target": "bakery.plush_look",
+   "claim": "PC93"
+  },
+  {
+   "source": "bakery.plush",
+   "predicate": "USES",
+   "target": "ref.paint-light"
+  },
+  {
+   "source": "bakery.plush_walk",
+   "predicate": "CONSTRAINED_BY",
+   "target": "rbx.rigging.collision"
+  },
+  {
+   "source": "bakery.plush_walk",
+   "predicate": "CONSTRAINED_BY",
+   "target": "perf.humanoid"
+  },
+  {
+   "source": "bakery.plush_decor",
+   "predicate": "PLACED_BY",
+   "target": "disc.bakery-slots"
+  },
+  {
+   "source": "bakery.plush_decor",
+   "predicate": "CONSTRAINED_BY",
+   "target": "perf.instancing"
+  },
+  {
+   "source": "bakery.plush_rig",
+   "predicate": "USES",
+   "target": "bl.rig"
+  },
+  {
+   "source": "bakery.plush_rig",
+   "predicate": "USES",
+   "target": "bl.rig.deform"
+  },
+  {
+   "source": "bakery.plush_rig",
+   "predicate": "CONSTRAINED_BY",
+   "target": "asset.specs"
+  },
+  {
+   "source": "bakery.plush_rig",
+   "predicate": "USES",
+   "target": "bl.rig.roblox"
+  },
+  {
+   "source": "bakery.plush_rig",
+   "predicate": "EXPORTED_BY",
+   "target": "asset.export"
+  },
+  {
+   "source": "bakery.plush_gait",
+   "predicate": "BLENDED_WITH",
+   "target": "rbx.animgraph"
+  },
+  {
+   "source": "bakery.plush_set",
+   "predicate": "PROVIDES",
+   "target": "disc.bakery-slots"
+  },
+  {
+   "source": "bakery.plush_set",
+   "predicate": "CHECKED_BY",
+   "target": "disc.furniture-studio"
+  },
+  {
+   "source": "bakery.plush_rig",
+   "predicate": "REFINED_BY",
+   "target": "rbx.bones.import",
+   "claim": "PC31"
+  },
+  {
+   "source": "bakery.plush_gait",
+   "predicate": "CONFIRMED_BY",
+   "target": "rbx.anim.editor",
+   "claim": "PC44"
+  },
+  {
+   "source": "bakery.plush_gait",
+   "predicate": "REFINED_BY",
+   "target": "rbx.anim.path",
+   "claim": "PC45"
+  },
+  {
+   "source": "bakery.plush_gait",
+   "predicate": "CONFIRMED_BY",
+   "target": "bl.actions",
+   "claim": "PC46"
+  },
+  {
+   "source": "bakery.plush_walk",
+   "predicate": "REFINED_BY",
+   "target": "rbx.anim.playback",
+   "claim": "PC47"
+  },
+  {
+   "source": "bakery.plush_budget",
+   "predicate": "REFINED_BY",
+   "target": "rbx.anim.playback",
+   "claim": "PC61"
+  },
+  {
+   "source": "bakery.plush_budget",
+   "predicate": "CONFIRMED_BY",
+   "target": "asset.texres",
+   "claim": "PC62"
+  },
+  {
+   "source": "bakery.plush_walk",
+   "predicate": "REFINED_BY",
+   "target": "bakery.plush_refine",
+   "claim": "PC20"
+  },
+  {
+   "source": "bakery.plush_shape",
+   "predicate": "REFINED_BY",
+   "target": "bakery.plush_body",
+   "claim": "PC22"
+  },
+  {
+   "source": "bakery.plush_gait",
+   "predicate": "REFINED_BY",
+   "target": "bakery.plush_canon",
+   "claim": "PC41"
+  },
+  {
+   "source": "bakery.plush_look",
+   "predicate": "REFINED_BY",
+   "target": "bakery.plush_species",
+   "claim": "PC12"
+  },
+  {
+   "source": "bakery.plush_look",
+   "predicate": "REFINED_BY",
+   "target": "bakery.plush_canon",
+   "claim": "PC11"
+  },
+  {
+   "source": "bakery.plush_decor",
+   "predicate": "REFINED_BY",
+   "target": "bakery.plush_soft",
+   "claim": "PC50"
+  },
+  {
+   "source": "bakery.plush_decor",
+   "predicate": "REFINED_BY",
+   "target": "bakery.plush_static",
+   "claim": "PC52"
+  },
+  {
+   "source": "bakery.sleeping_cat",
+   "predicate": "REFINED_BY",
+   "target": "disc.plush-pod",
+   "claim": "PC58"
+  },
+  {
+   "source": "bakery.plush_check",
+   "predicate": "REFINED_BY",
+   "target": "disc.plush-decisions",
+   "claim": "PC07"
+  },
+  {
+   "source": "bakery.plush_set",
+   "predicate": "SUPERSEDED_BY",
+   "target": "bakery.furniture_brief",
+   "claim": "PC72"
+  }
+ ]
+}

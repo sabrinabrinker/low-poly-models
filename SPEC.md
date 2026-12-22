@@ -13,7 +13,7 @@ cheaply, and put them straight into the open Roblox Studio place.
 | --- | --- |
 | Who builds the models | Claude (LLM first), through the Blender MCP |
 | What "less costly" means | Fewer Claude tokens and tool calls; cheap to render in game; no paid AI mesh generators (everything procedural in Blender) |
-| Model types in v1 | Static props only (no rigs, no moving parts, no modular kits yet) |
+| Model types in v1 | Static props only (no rigs, no moving parts, no modular kits yet). Extended 2026-12-21 by the user's plush brief: `cozy_bakery` also has walking plush toys, one skinned mesh on one shared biped skeleton (`lowpoly/rig.py`) |
 | Coloring | One shared palette texture; each face is UV-mapped onto a color swatch |
 | Palette source | A palette file per game, with named colors; the tool ships a default one |
 | Build method | A small Python building-block library loaded into Blender, plus saved, seeded recipes that take parameters |
@@ -37,5 +37,5 @@ cheaply, and put them straight into the open Roblox Studio place.
 
 ## Out of scope for v1
 
-Rigged characters, animation, multi-part models with moving pivots, modular
+Rigged characters and animation other than the walking plushies, multi-part models with moving pivots, modular
 grid-snapped kits, and Blender UI panels.

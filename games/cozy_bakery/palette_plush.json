@@ -1,0 +1,46 @@
+{
+  "colors": {
+    "ivory": "#F2E8D6",
+    "honey": "#C99C68",
+    "honey_dark": "#A97C4C",
+    "walnut": "#73503E",
+    "sage": "#79A38A",
+    "sage_dark": "#5E846E",
+    "rose": "#C77D89",
+    "rose_deep": "#B5606F",
+    "cream_textile": "#FFF0D8",
+    "rose_textile": "#E2A6A6",
+    "cottage_cream": "#FFF6E6",
+    "cocoa": "#6E4E3E",
+    "lavender": "#A79AC0",
+    "butter": "#F0D3A4",
+    "button": "#2C2627",
+    "thread": "#5A4038"
+  },
+  "ramps": {
+    "cinnamon": {"colors": ["#8F5B3A", "#AD7549", "#C68E60", "#DAAA7E", "#ECC9A3"], "streak": 0.01},
+    "cream": {"colors": ["#CDB08A", "#E3CCA8", "#F2E2C6", "#FAF0DE", "#FFFBF2"], "streak": 0.01},
+    "cocoa": {"colors": ["#3E2A22", "#553A2E", "#6E4E3E", "#8A6855", "#A98873"], "streak": 0.01},
+    "oat": {"colors": ["#9C8570", "#B7A28B", "#CDBAA3", "#DFD0BC", "#F0E6D8"], "streak": 0.01},
+    "rose": {"colors": ["#B56E78", "#CF8B93", "#E2A8AC", "#EFC2C2", "#F9DBD8"], "streak": 0.01},
+    "rust": {"colors": ["#96492A", "#B86137", "#D27C4C", "#E59C6E", "#F4BF9B"], "streak": 0.01},
+    "butter": {"colors": ["#CFA066", "#E2BB83", "#F0D3A4", "#F8E4C3", "#FFF4E1"], "streak": 0.01},
+    "caramel": {"colors": ["#95602F", "#B47A48", "#CD9763", "#E1B688", "#F1D3B1"], "streak": 0.01},
+    "periwinkle": {"colors": ["#6E81AD", "#8A9DC6", "#A7B8DB", "#C4D1E9", "#E0E9F6"], "streak": 0.01},
+    "slate": {"colors": ["#3F4B66", "#546282", "#6D7D9E", "#8C9BBA", "#AFBCD3"], "streak": 0.01},
+    "apricot": {"colors": ["#C2742F", "#DA9150", "#ECAD6F", "#F6C896", "#FCE1C0"], "streak": 0.01},
+    "sage": {"colors": ["#64856F", "#7F9F88", "#9CB8A2", "#B9CEBE", "#D7E4D5"], "streak": 0.01},
+    "lilac": {"colors": ["#84719F", "#9F8DB8", "#B9A9CD", "#D0C4DF", "#E7DFEF"], "streak": 0.01},
+    "button": {"colors": ["#1C1819", "#2A2425", "#3A3233", "#5E5556", "#8E8485"], "streak": 0.0}
+  },
+  "patterns": {
+    "planks_honey": {"kind": "planks", "colors": ["#D6AA74", "#A97C4C", "#6B4A33"], "boards": 5},
+    "gingham_sage": {"kind": "gingham", "colors": ["#FFF6E6", "#A9C8B2", "#6F9A80"], "cells": 12},
+    "gingham_rose": {"kind": "gingham", "colors": ["#FFF6E6", "#EDB1B1", "#C77D89"], "cells": 16},
+    "stripe_rose": {"kind": "stripes", "colors": ["#FFF3E0", "#FFF3E0", "#E2A8AC"], "cells": 12},
+    "weave_honey": {"kind": "weave", "colors": ["#8A5F38", "#B98A55", "#D9B07A", "#EDCF9F"], "cells": 6},
+    "hearts_rose": {"kind": "hearts", "colors": ["#FFF3E0", "#EDB1B1", "#CC7F8A"], "cells": 4},
+    "beadboard_sage": {"kind": "stripes", "colors": ["#C3D3BE", "#C3D3BE", "#C3D3BE", "#B8CAB4", "#93AF97"], "cells": 30},
+    "rust_to_cocoa": {"kind": "fade", "colors": ["#96492A", "#B86137", "#D27C4C", "#E59C6E", "#F4BF9B", "#3E2A22", "#553A2E", "#6E4E3E", "#8A6855", "#A98873"]}
+  }
+}

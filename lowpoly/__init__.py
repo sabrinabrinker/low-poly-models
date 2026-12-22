@@ -8,7 +8,7 @@ Load it inside Blender (through the Blender MCP's execute_blender_code):
 Then build from a recipe or from building blocks:
 
     lp.recipe("pine_tree", seed=3, height=14)     # -> check report
-    p = lp.Prop("Mailbox"); p.box(...); p.finish()
+    p = lp.Prop("Mailbox"); p.box(...); p.finish()   # sheet="plush" picks a game's second palette
     lp.export("PineTree_3")                         # -> GLB + sidecar
 """
 
@@ -17,7 +17,7 @@ import importlib.util
 import os
 import sys
 
-from . import checks, config, exporter, palette, prop
+from . import checks, config, exporter, food, palette, plush, pod, prop, rig, velvet
 
 Prop = prop.Prop
 Palette = palette.Palette
@@ -48,7 +48,7 @@ def recipe(name, seed=0, game="default", obj_name=None, **params):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     default_name = "".join(w.capitalize() for w in name.split("_")) + f"_{seed}"
-    p = Prop(obj_name or default_name, game=game)
+    p = Prop(obj_name or default_name, game=game, sheet=getattr(mod, "SHEET", None))
     mod.build(sys.modules[__name__], p, seed, **params)
     return p.finish(recipe=name, seed=seed, params=params)
 

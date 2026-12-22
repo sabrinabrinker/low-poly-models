@@ -303,7 +303,7 @@ from_lead: Which Studio APIs let a script read memory by category or draw calls?
 sources: https://create.roblox.com/docs/reference/engine/classes/Stats.md
 tags: stats, memory, draw calls, developermemorytag, microprofiler
 
-Stats gives scripts total memory (operating system figure), InstanceCount, MovingPrimitivesCount, frame and network timings, and per-category memory through GetMemoryUsageMbForTag with a DeveloperMemoryTag when MemoryTrackingEnabled is true; the all-categories methods are InternalTest-only. Stats also holds a tree of StatsItem values plugins can read. No documented script API returns draw calls: those come from Render Stats (Shift+F2) and the MicroProfiler. Audits therefore track the instancing ratio and unique textures as draw-call proxies.
+Stats gives scripts total memory (operating system figure), InstanceCount, MovingPrimitivesCount, frame and network timings, and per-category memory through GetMemoryUsageMbForTag with a DeveloperMemoryTag when MemoryTrackingEnabled is true; the all-categories methods are InternalTest-only. Stats also holds a tree of StatsItem values plugins can read. Stats also documents SceneDrawcallCount, SceneTriangleCount, ShadowsDrawcallCount and CPU and GPU render times, readable from a client script; an earlier version of this note wrongly said no script API returns draw calls (corrected 2026-12-21, see disc.bakery-reuse). They describe what the camera sees that frame, so fix the camera first. Audits run in Edit still use the instancing ratio and unique textures.
 
 ## lead.test-selection | Choosing what to test after a change
 topic: LLM-first game development

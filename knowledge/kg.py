@@ -45,6 +45,7 @@ import emeans as em  # noqa: E402
 ROOT = Path(__file__).resolve().parent
 CORPUS = ROOT / "corpus"
 GRAPH = ROOT / "graph.json"
+SOURCES = ROOT / "sources"   # imported packages; relations.json is written by ingest_seed.py
 EVAL = ROOT / "eval" / "queries.json"
 
 DIMS = 96          # LSA dimensions (capped by corpus size)
@@ -71,7 +72,7 @@ it's its' instead rather much many every only also than thus e.g eg i.e ie etc v
 """.split())
 
 HEADER = re.compile(r"^## (?P<id>[\w.\-]+) \| (?P<title>.+)$")
-FIELD = re.compile(r"^(topic|depth|parent|from_lead|sources|tags|leads|kind|path|based_on|answers):\s*(.*)$")
+FIELD = re.compile(r"^(topic|depth|parent|from_lead|sources|tags|leads|kind|path|based_on|answers|scope):\s*(.*)$")
 KINDS = ("research", "artifact", "discovery")
 
 
@@ -91,7 +92,7 @@ def parse_corpus(corpus: Path = CORPUS) -> list[dict]:
                 cur = {"id": m["id"], "title": m["title"].strip(), "file": path.name,
                        "topic": "", "depth": 0, "parent": None, "from_lead": "",
                        "sources": [], "tags": [], "leads": [],
-                       "kind": "research", "path": [], "based_on": [], "answers": []}
+                       "kind": "research", "path": [], "based_on": [], "answers": [], "scope": ""}
                 body = []
                 continue
             if cur is None:
@@ -122,6 +123,11 @@ def parse_corpus(corpus: Path = CORPUS) -> list[dict]:
             cur["text"] = "\n".join(body).strip()
             notes.append(cur)
     return notes
+
+
+def packages() -> list[dict]:
+    """Imported knowledge packages: claims with provenance, and typed relations between notes."""
+    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(SOURCES.glob("*/relations.json"))]
 
 
 def norm_lead(s: str) -> str:
@@ -217,6 +223,13 @@ def lead_edges(notes: list[dict]) -> list[tuple[int, int, str]]:
         for src in n["based_on"]:  # research note -> the artifact or discovery built on it
             if src in idx and idx[src] != j:
                 out.add((idx[src], j, "implements"))
+    linked = {(min(a, b), max(a, b)) for a, b, _ in out}
+    for p in packages():  # typed relations count once per pair of notes
+        for rel in p["relations"]:
+            a, b = idx.get(rel["source"]), idx.get(rel["target"])
+            if a is not None and b is not None and a != b and (min(a, b), max(a, b)) not in linked:
+                linked.add((min(a, b), max(a, b)))
+                out.add((a, b, "claim"))
     return sorted(out)
 
 
@@ -475,7 +488,7 @@ def build() -> dict:
         "k_sweep": ref["sweep"],
         "nodes": [{**{k: n[k] for k in ("id", "title", "topic", "depth", "parent", "from_lead",
                                          "sources", "tags", "leads", "text", "file", "kind", "path",
-                                         "based_on", "answers")},
+                                         "based_on", "answers", "scope")},
                    "community": P.comms[i], "emeans_topic": P.topics[i],
                    "x": round(float(pos[i, 0]), 4), "y": round(float(pos[i, 1]), 4)}
                   for i, n in enumerate(notes)],
@@ -486,6 +499,7 @@ def build() -> dict:
                     for a, b, k in P.tree]
                  + [{"source": notes[a]["id"], "target": notes[b]["id"], "kind": "consensus",
                      "weight": round(c, 2)} for (a, b), c in sorted(cons.items()) if (a, b) not in P.sim],
+        "packages": packages(),
         "communities": community_labels(notes, emb, P.comms),
         "emeans_topics": ref["topics"],
         "bridges": ref["bridges"],
@@ -598,6 +612,14 @@ def check(notes: list[dict]) -> list[str]:
     by_id = {n["id"]: n for n in notes}
     problems = [f"duplicate id {i}" for i, c in ids.items() if c > 1]
     all_leads = {norm_lead(l) for n in notes for l in n["leads"]}
+    for p in packages():
+        for rel in p["relations"]:
+            for end in ("source", "target"):
+                if rel[end] not in by_id:
+                    problems.append(f"{p['package']}: relation {rel['predicate']} points at missing note {rel[end]}")
+        for lid, l in p["leads"].items():
+            if norm_lead(f"{lid}: {l['question']}") not in all_leads:
+                problems.append(f"{p['package']}: lead {lid} is on no note")
     for n in notes:
         p = n["parent"]
         if p and p not in by_id:
@@ -631,10 +653,18 @@ def check(notes: list[dict]) -> list[str]:
     return problems
 
 
+def for_game(idx: Index, hits, game: str | None, k: int):
+    """Drop notes that belong to another game's style. With no game, keep all (they are labelled)."""
+    if game is None:
+        return hits[:k]
+    return [(i, s) for i, s in hits if idx.notes[i]["scope"] in ("", game)][:k]
+
+
 def show(idx: Index, hits, full: bool) -> None:
     for i, s in hits:
         n = idx.notes[i]
-        print(f"[{s:.3f}] {n['id']} | {n['title']}  (c{idx.comms[i]}, depth {n['depth']}, {n['topic']})")
+        only = f"  [{n['scope']} only]" if n["scope"] else ""
+        print(f"[{s:.3f}] {n['id']} | {n['title']}  (c{idx.comms[i]}, depth {n['depth']}, {n['topic']}){only}")
         if full:
             print("   " + n["text"].replace("\n", "\n   "))
             print("   sources: " + " ; ".join(n["sources"]))
@@ -701,6 +731,7 @@ def main() -> None:
     q.add_argument("-g", "--global", dest="glob", action="store_true", help="one note per community")
     q.add_argument("-r", "--routed", action="store_true", help="route through e-means topic centroids")
     q.add_argument("-k", type=int, default=6)
+    q.add_argument("--game", help="leave out notes that only apply to another game")
     q.add_argument("--full", action="store_true", help="print note text and sources")
     q.add_argument("--json", action="store_true")
     sub.add_parser("stats")
@@ -722,10 +753,12 @@ def main() -> None:
               f"{len(g['frontier'])} open leads -> {GRAPH.relative_to(ROOT.parent)}")
     elif a.cmd == "query":
         idx = Index()
-        hits = (idx.global_(a.text, a.k) if a.glob else idx.routed(a.text, a.k) if a.routed
-                else idx.local(a.text, a.k))
+        k = a.k * 4 if a.game else a.k  # spare hits to replace the ones for other games
+        hits = (idx.global_(a.text, k) if a.glob else idx.routed(a.text, k) if a.routed
+                else idx.local(a.text, k))
+        hits = for_game(idx, hits, a.game, a.k)
         if a.json:
-            print(json.dumps([{**{k: idx.notes[i][k] for k in ("id", "title", "text", "sources")},
+            print(json.dumps([{**{k: idx.notes[i][k] for k in ("id", "title", "text", "sources", "scope")},
                                "score": round(s, 3), "community": idx.comms[i]} for i, s in hits], indent=1))
         else:
             show(idx, hits, a.full)

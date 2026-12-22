@@ -1,57 +1,69 @@
 {
- "n": 36,
+ "n": 61,
  "k": 5,
  "vector": {
-  "hit_rate": 0.917,
-  "recall": 0.723,
-  "topics_covered_on_broad": 3.0,
+  "hit_rate": 0.951,
+  "recall": 0.735,
+  "topics_covered_on_broad": 2.0,
   "misses": [
-   "how many triangles can one MeshPart have",
    "how should an LLM agent verify generated 3D models",
-   "what matters most when making Roblox props fast and cheap"
+   "what matters most when making Roblox props fast and cheap",
+   "what is new in Roblox development tooling for AI agents"
   ]
  },
  "graph_local": {
-  "hit_rate": 0.972,
-  "recall": 0.753,
-  "topics_covered_on_broad": 3.5,
+  "hit_rate": 0.967,
+  "recall": 0.733,
+  "topics_covered_on_broad": 2.25,
   "misses": [
+   "how should an LLM agent verify generated 3D models",
    "what matters most when making Roblox props fast and cheap"
   ]
  },
  "emeans_routed": {
-  "hit_rate": 0.889,
-  "recall": 0.635,
-  "topics_covered_on_broad": 3.0,
+  "hit_rate": 0.934,
+  "recall": 0.648,
+  "topics_covered_on_broad": 2.75,
   "misses": [
-   "how many triangles can one MeshPart have",
    "generated Blender script fails with removed attribute after upgrade",
    "how should an LLM agent verify generated 3D models",
-   "what matters most when making Roblox props fast and cheap"
+   "what matters most when making Roblox props fast and cheap",
+   "what is new in Roblox development tooling for AI agents"
   ]
  },
  "global_communities_unrefined": {
-  "hit_rate": 0.833,
-  "recall": 0.352,
-  "topics_covered_on_broad": 3.0,
+  "hit_rate": 0.82,
+  "recall": 0.424,
+  "topics_covered_on_broad": 2.5,
+  "misses": [
+   "how many bones can influence a vertex",
+   "run Blender without a window to build many props",
+   "strict typing in Luau scripts",
+   "how should an LLM agent verify generated 3D models",
+   "what matters most when making Roblox props fast and cheap",
+   "matching chair and table set for the bakery",
+   "sleeping cat toy that sits on a shelf",
+   "furniture that matches the plush toys",
+   "what is the art direction of Build a Plushie Factory",
+   "why is the space under a table solid in Studio",
+   "put a plush on a shelf slot from a script"
+  ]
+ },
+ "global_communities": {
+  "hit_rate": 0.836,
+  "recall": 0.458,
+  "topics_covered_on_broad": 4.0,
   "misses": [
    "how many triangles can one MeshPart have",
    "how many bones can influence a vertex",
    "run Blender without a window to build many props",
    "how should an LLM agent verify generated 3D models",
    "what matters most when making Roblox props fast and cheap",
-   "what is new in Roblox development tooling for AI agents"
-  ]
- },
- "global_communities": {
-  "hit_rate": 0.889,
-  "recall": 0.441,
-  "topics_covered_on_broad": 4.75,
-  "misses": [
-   "how many bones can influence a vertex",
-   "run Blender without a window to build many props",
-   "how should an LLM agent verify generated 3D models",
-   "what matters most when making Roblox props fast and cheap"
+   "sleeping cat toy that sits on a shelf",
+   "furniture that matches the plush toys",
+   "what is the art direction of Build a Plushie Factory",
+   "why is the space under a table solid in Studio",
+   "put a plush on a shelf slot from a script"
   ]
  }
 }

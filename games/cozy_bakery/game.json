@@ -1,0 +1,105 @@
+{
+  "palette": "palette.json",
+  "name": "Build a Plushie Factory",
+  "aliases": [
+    "plushie_factory",
+    "bpf"
+  ],
+  "about": "Build a Plushie Factory (this folder keeps the old technical id cozy_bakery). Permanent art direction: bakery.plushie_factory in the knowledge graph. Older foundation, cozy bakery: furniture, bakery equipment, serving furniture and baked goods. Art direction in references/cozy-bakery-guide.md; colours are the guide's proposed roles, not sampled reference pixels.",
+  "avatar_height": 5,
+  "sheets": {
+    "plush": {
+      "palette": "palette_plush.json"
+    },
+    "decor": {
+      "palette": "palette_decor.json"
+    },
+    "furniture": {
+      "image": "palette_furniture.png",
+      "roughness": "palette_furniture_rough.png",
+      "alpha_mode": "TintMask",
+      "made_by": "lowpoly/furnish.py"
+    }
+  },
+  "budgets": {
+    "small": {
+      "max_size": 4,
+      "tris": 650
+    },
+    "medium": {
+      "max_size": 16,
+      "tris": 1200
+    },
+    "large": {
+      "tris": 2500
+    }
+  },
+  "category_budgets": {
+    "chair": 900,
+    "bench": 1200,
+    "table": 1200,
+    "counter": 850,
+    "display_case": 1800,
+    "oven": 1600,
+    "mixer": 1800,
+    "tableware": 600,
+    "cookie": 650,
+    "bun": 1800,
+    "macaron": 1000,
+    "muffin": 1300,
+    "croissant": 1000,
+    "cake": 1800,
+    "tart": 1800,
+    "plush_walk": 2500,
+    "plush_decor": 2200,
+    "display_shelf": 1800,
+    "armchair": 1200,
+    "tea_table": 1200,
+    "basket": 1200,
+    "furn_chair": 1500,
+    "furn_table": 1500,
+    "furn_armchair": 1800,
+    "furn_shelf": 1200,
+    "furn_basket": 1500
+  },
+  "roblox": {
+    "palette_image_asset_id": "97479880497167",
+    "palette_hash": "5a2bc1ea9cf4",
+    "sheets": {
+      "plush": {
+        "palette_image_asset_id": "111341873834833",
+        "palette_hash": "0cd0813423d7"
+      },
+      "furniture": {
+        "palette_image_asset_id": "133280761804979",
+        "roughness_image_asset_id": "115690565821645",
+        "palette_hash": "496a8c871345",
+        "roughness_hash": "3ee8d6652be6"
+      }
+    },
+    "props": {
+      "CakeSlice_1": "72450920479422",
+      "CinnamonRoll_1": "138791236674710",
+      "Macaron_1": "72693611125570",
+      "Croissant_1": "98464675263661",
+      "BlueberryMuffin_1": "78159706374090",
+      "ChocolateChipCookie_1": "87809248095423",
+      "BakeryChair_1": "88637845735374",
+      "BakeryTable_1": "111565279012958",
+      "PlushTeddyPlain_1": "101762538925291",
+      "FurnArmchair_1": "79265940346073",
+      "FurnDiningChair_1": "113196150580056",
+      "FurnSquareTable_1": "84507858067182",
+      "FurnShortShelf_1": "80750151554950",
+      "FurnWovenBasket_1": "139028867360638"
+    }
+  },
+  "style": {
+    "gradient": 0.22,
+    "gradient_span": "piece",
+    "outline": 0,
+    "outline_color": "charcoal",
+    "sharp_angle": 50,
+    "material": "Plastic"
+  }
+}

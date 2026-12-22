@@ -136,7 +136,7 @@ from_lead: What makes Humanoids expensive?
 sources: https://create.roblox.com/docs/en-us/performance-optimization/improve.md
 tags: humanoid, npc, animation, fastcluster
 
-Humanoids are expensive; disable unused HumanoidStateTypes; static NPCs should use an AnimationController instead; play NPC animations on the client; pool NPCs instead of respawning; spawn only near players; update Motor6D.Transform rather than C0/C1 for procedural animation; avoid size or scale changes at runtime (they rebuild FastClusters; long updateInvalidatedFastClusters tags over 4 ms are a symptom). Moving skinned MeshParts in a Model without a Humanoid force spatial FastCluster rebuilds; embedding a Humanoid makes one unified cluster.
+Humanoids are expensive; disable unused HumanoidStateTypes; static NPCs should use an AnimationController instead; play NPC animations on the client; pool NPCs instead of respawning; spawn only near players; update Motor6D.Transform rather than C0/C1 for procedural animation; avoid size or scale changes at runtime (they rebuild FastClusters; long updateInvalidatedFastClusters tags over 4 ms are a symptom). Moving skinned MeshParts in a Model without a Humanoid force spatial FastCluster rebuilds; embedding a Humanoid makes one unified cluster. Playing on the client is advice for many NPCs; a clip that every player must see together still has to start on the server (see rbx.anim.playback).
 
 ## perf.network | Networking and replication
 topic: Roblox scripting

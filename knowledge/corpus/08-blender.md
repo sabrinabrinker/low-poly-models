@@ -301,10 +301,10 @@ topic: Creating assets for Roblox
 depth: 3
 parent: bl.rig.parenting
 from_lead: How many bone influences per vertex does Roblox allow?
-sources: Roblox skinning guides (art/modeling/skin-a-simple-mesh, index entry) ; common real-time engine limits
+sources: https://create.roblox.com/docs/en-us/art/modeling/specifications.md ; https://create.roblox.com/docs/en-us/art/modeling/skin-a-simple-mesh.md
 tags: skin weights, influences, export
 
-Real-time engines cap the bones influencing each vertex (four is the common limit, and Roblox's skinning guides follow it); extra influences are dropped or renormalised on import, which can cause sudden deformation changes. Before export, limit total weights to four per vertex (Weight Paint, Weights, Limit Total) and normalise them. The deepest rig-specific rules for avatars come from the R15 specification and UGC validation.
+At most four bones may influence a vertex. That is a stated requirement on Roblox's general specifications page, which also bans weights on the root bone. (Corrected 2026-12-21: this note used to credit the skinning guides, but they give no limit; and what the importer does with a fifth influence is not documented there.) Before export, limit total weights to four per vertex (Weight Paint, Weights, Limit Total) and normalise them. The deepest rig-specific rules for avatars come from the R15 specification and UGC validation.
 
 ## bl.rig.roblox | Rigging a simple mesh for Roblox
 topic: Blender rigging

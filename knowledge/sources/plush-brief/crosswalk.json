@@ -1,0 +1,329 @@
+{
+ "about": "How the Plushies and Furniture Production Brief maps into this graph. The brief came as prose, so seed.jsonl was written by hand from it: every claim and lead carries a word-for-word quote from supplement.md (the brief, unchanged). Kinds keep apart what the user decided (user_decision), art direction (project_rule), proposed starting values (heuristic) and what the official pages say (official_fact, all read on the date below). Tested results are not in this package; they are discovery notes that name these notes in based_on.",
+ "scope": "cozy_bakery",
+ "ingested_on": "2026-12-21",
+ "heading": "Plushies and companion furniture",
+ "topic": "Plush and companion furniture",
+ "default_source": "PB",
+ "lead_home": "plush_check",
+ "sources": {
+  "PB": "repo:knowledge/sources/plush-brief/supplement.md",
+  "P1": "user:three plush screenshots named in the brief, 2026-12-21 (not available here, not stored)",
+  "P2": "user:decision in chat, 2026-12-21",
+  "U1": "user:request in chat, 2026-12-21"
+ },
+ "official_checked": {
+  "on": "2026-12-21",
+  "claims": [
+   "PC31",
+   "PC32",
+   "PC44",
+   "PC45",
+   "PC46",
+   "PC47",
+   "PC61",
+   "PC62"
+  ]
+ },
+ "entities": {
+  "plush": {
+   "parent": "bakery.style",
+   "links": [
+    [
+     "USES",
+     "ref.paint-light"
+    ]
+   ],
+   "detail": "Two families of stuffed animals for the cozy_bakery game that must look like one toy collection: walking plushies (rigged, animated) and decorative plushies (static). They are cloth, so they share the pastries' softness and restraint but not the toasted food palette."
+  },
+  "plush_walk": {
+   "parent": "bakery.plush",
+   "links": [
+    [
+     "CONSTRAINED_BY",
+     "rbx.rigging.collision"
+    ],
+    [
+     "CONSTRAINED_BY",
+     "perf.humanoid"
+    ]
+   ],
+   "detail": "Recipes are named plush_walk_<species>. This is the separate class for rigged props; every other prop in the toolkit stays static and rig-free."
+  },
+  "plush_decor": {
+   "parent": "bakery.plush",
+   "links": [
+    [
+     "PLACED_BY",
+     "disc.bakery-slots"
+    ],
+    [
+     "CONSTRAINED_BY",
+     "perf.instancing"
+    ]
+   ],
+   "detail": "Recipes are named plush_decor_<species>. Placement belongs to the shelf or table (named slots), not to the toy."
+  },
+  "plush_look": {
+   "parent": "bakery.plush",
+   "detail": "Face grammar shared by every species: tiny dark button eyes, a modest muzzle or felt patch, close-set simple features. Contrast areas such as ear lining, tummy and soles are painted unless they change the outline."
+  },
+  "plush_shape": {
+   "parent": "bakery.plush_walk"
+  },
+  "plush_rig": {
+   "parent": "bakery.plush_walk",
+   "links": [
+    [
+     "USES",
+     "bl.rig"
+    ],
+    [
+     "USES",
+     "bl.rig.deform"
+    ],
+    [
+     "CONSTRAINED_BY",
+     "asset.specs"
+    ],
+    [
+     "USES",
+     "bl.rig.roblox"
+    ],
+    [
+     "EXPORTED_BY",
+     "asset.export"
+    ]
+   ],
+   "detail": "Order of work: lock the neutral mesh, place pivots inside the volumes, bind, pose the extremes (arms in and out, thigh, knee, head tilt, ears, tail) seen from front, side and back, repair, then export. A rig is not movement or pathfinding."
+  },
+  "plush_gait": {
+   "parent": "bakery.plush_walk",
+   "links": [
+    [
+     "BLENDED_WITH",
+     "rbx.animgraph"
+    ]
+   ],
+   "detail": "Two clips are required per walking plush: Walk (in place) and Idle. Sit, Wave, Happy and Turn are optional later; running and jumping only if asked for."
+  },
+  "plush_budget": {
+   "parent": "bakery.plush"
+  },
+  "plush_check": {
+   "parent": "bakery.plush"
+  },
+  "plush_roster": {
+   "parent": "bakery.plush",
+   "detail": "Walkers: cat (soft triangle ears, curved tail), frog (wide face, eye bumps, waddle), panda (painted eye patches), puppy (floppy ears), fawn (big round ears, no sharp antlers). Decorative: seal, axolotl (simple rounded frill), duck, hedgehog (half oval, no spikes), whale (bean). None should be made yet."
+  },
+  "teddy": {
+   "parent": "bakery.plush_walk",
+   "recipe": "plush_walk_bear",
+   "detail": "It is rigged and checked first; rabbit and fox follow."
+  },
+  "rabbit": {
+   "parent": "bakery.plush_walk",
+   "recipe": "plush_walk_rabbit",
+   "detail": "Its long ears are left out of the standing height, so they need extra headroom."
+  },
+  "fox": {
+   "parent": "bakery.plush_walk",
+   "recipe": "plush_walk_fox",
+   "detail": "Its tail is the one that reaches far behind the body."
+  },
+  "narwhal": {
+   "parent": "bakery.plush_decor",
+   "recipe": "plush_decor_narwhal",
+   "detail": "Its horn is the tallest thing any shelf slot has to clear."
+  },
+  "penguin": {
+   "parent": "bakery.plush_decor",
+   "recipe": "plush_decor_penguin",
+   "detail": "It stands upright without being a walker: wings and feet stay close to the egg."
+  },
+  "sleeping_cat": {
+   "parent": "bakery.plush_decor",
+   "recipe": "plush_decor_cat",
+   "detail": "It is long and low, so it needs slot width and depth more than height. A walking cat is a different, later species."
+  },
+  "plush_set": {
+   "parent": "bakery.furniture",
+   "links": [
+    [
+     "PROVIDES",
+     "disc.bakery-slots"
+    ],
+    [
+     "CHECKED_BY",
+     "disc.furniture-studio"
+    ]
+   ],
+   "detail": "First four: open display shelf, upholstered armchair, round tea table, toy basket. Later, after approval: tiered stand, loveseat or bench, side table, bookshelf or cabinet, crate, flower stand, floor cushion, chest. It joins the approved cottage chair and table, so it follows their wood, colours and thickness."
+  },
+  "plush_shelf": {
+   "parent": "bakery.plush_set",
+   "recipe": "bakery_plush_shelf",
+   "detail": "Give each cubby a named attachment at its floor centre, so a script can place any toy by its pivot."
+  },
+  "armchair": {
+   "parent": "bakery.plush_set",
+   "recipe": "bakery_armchair",
+   "detail": "It carries a named seat anchor and must match the approved cottage chair."
+  },
+  "tea_table": {
+   "parent": "bakery.plush_set",
+   "recipe": "bakery_tea_table",
+   "detail": "It must hold pastries and a small toy, and match the approved cottage table."
+  },
+  "toy_basket": {
+   "parent": "bakery.plush_set",
+   "recipe": "bakery_toy_basket",
+   "detail": "Whatever sits inside needs a named attachment above the basket floor."
+  },
+  "style": {
+   "merge": "bakery.style"
+  },
+  "furniture": {
+   "merge": "bakery.furniture"
+  },
+  "fabric": {
+   "merge": "bakery.fabric"
+  },
+  "wood": {
+   "merge": "bakery.wood"
+  },
+  "silhouette": {
+   "merge": "bakery.silhouette"
+  },
+  "realism": {
+   "merge": "bakery.realism"
+  },
+  "round": {
+   "merge": "bakery.round"
+  },
+  "pivot": {
+   "merge": "ref.bakery.function"
+  },
+  "texture_spec": {
+   "merge": "asset.texres"
+  },
+  "performance": {
+   "merge": "perf.instancing"
+  },
+  "skinning": {
+   "merge": "bl.rig.influences"
+  },
+  "rig_type": {
+   "merge": "rbx.rigging"
+  },
+  "playback": {
+   "merge": "rbx.anim.playback"
+  },
+  "clip_editor": {
+   "merge": "rbx.anim.editor"
+  },
+  "clip_export": {
+   "merge": "rbx.anim.path"
+  },
+  "action_range": {
+   "merge": "bl.actions"
+  }
+ },
+ "claims": {
+  "PC14": {
+   "status": "current",
+   "note": "The screenshots themselves were not available when this was recorded; only the brief's description was used."
+  },
+  "PC31": {
+   "status": "refined",
+   "by": "rbx.bones.import",
+   "note": "The page says all of this. The brief misses one catch: the Importer drops bones that move no vertices unless Keep Zero Influence Bones is on, and it is off by default, so an unweighted Root can disappear."
+  },
+  "PC32": {
+   "status": "confirmed",
+   "note": "The rigging page says so for one-mesh (R1) humanoid characters."
+  },
+  "PC44": {
+   "status": "confirmed",
+   "by": "rbx.anim.editor",
+   "note": "The page also explains why frame 31 must repeat frame 1."
+  },
+  "PC45": {
+   "status": "refined",
+   "by": "rbx.anim.path",
+   "note": "The case study asks for at least 30 frames per second, not exactly 30; at other rates Studio may warn that keys do not line up with its frames."
+  },
+  "PC46": {
+   "status": "confirmed",
+   "by": "bl.actions",
+   "note": "The 5.1 and 5.3 pages agree on this."
+  },
+  "PC47": {
+   "status": "refined",
+   "by": "rbx.anim.playback",
+   "note": "True for replication, but the performance page advises playing NPC clips on each client when there are many, and warns that skinned meshes moving in a Model without a Humanoid cost extra."
+  },
+  "PC61": {
+   "status": "refined",
+   "by": "rbx.anim.playback",
+   "note": "The page says this for identical meshes. It separately warns that skinned meshes moving in a Model without a Humanoid force regrouping work, so do not assume walkers are as cheap as shelf toys."
+  },
+  "PC62": {
+   "status": "confirmed",
+   "by": "asset.texres",
+   "note": "The page still names two maximum sizes, 4096 px in one place and 1024 px in others; see C038."
+  },
+  "PC20": {
+   "status": "refined",
+   "by": "bakery.plush_refine",
+   "note": "The user asked for modestly larger eyes; the check now allows up to 0.10 of the head's width."
+  },
+  "PC22": {
+   "status": "refined",
+   "by": "bakery.plush_body",
+   "note": "For walking plushies the user rejected overlapping parts: the body is one continuous skin with blended shoulders, hips, feet and neck, a flush tummy panel and no eyebrows. Sides, mittens and flat soles still hold."
+  },
+  "PC41": {
+   "status": "refined",
+   "by": "bakery.plush_canon",
+   "note": "The user also wants weight transfer, delayed ears, tail and accessories, and a subtle personality per species; then shorter, lower steps, a quiet head and gestures as separate clips. disc.plush-canon has the reference values, disc.plush-toddle the limits. Each species adds its own subtle secondary motion on the same toddle: the rabbit's ears trail gently, the fox's tail sweeps slowly."
+  },
+  "PC12": {
+   "status": "refined",
+   "by": "bakery.plush_species",
+   "note": "The finished teddy is the canonical reference for construction, rig, walk and finish of every walking plush; each new animal keeps those and gets its own species silhouette, never a recoloured bear. Rabbit: thick round long ears, one folded, full cheeks, large padded hind paws, cotton tail, lavender bow, ears that nod late. Fox: soft wedge head, tall ears with round tips, muzzle running into the cheeks, full round curved tail that sweeps, dark paws dyed softly into the limbs (never gloves or boots), blue bandana. Shared rules do not mean identical bodies; the grey outline alone must name the animal."
+  },
+  "PC11": {
+   "status": "refined",
+   "by": "bakery.plush_canon",
+   "note": "For walking plushies the user removed all visible stitching: no paw marks, belly cross or seam lines, and nothing in their place. No eyebrows either."
+  },
+  "PC50": {
+   "status": "refined",
+   "by": "bakery.plush_soft",
+   "note": "Clearly defined padded volumes blended only where they meet: one dominant body, distinct small limbs, clean outline, small expressive face, light blush, pastels painted like matte velvet with soft contact shade; no four full limbs, no stitching, no raised face patches. Show a grey geometry render beside every textured one."
+  },
+  "PC52": {
+   "status": "refined",
+   "by": "bakery.plush_static",
+   "note": "The user wants one dominant volume and no visible stitching, so it is one closed skin with grown-in parts and flush markings, not a few volumes that look stitched together."
+  },
+  "PC58": {
+   "status": "refined",
+   "by": "disc.plush-pod",
+   "note": "Small paws under the chin read as teeth in tests; the tail wraps to the chin instead. Closed eyes stay as thin dark arcs."
+  },
+  "PC07": {
+   "status": "refined",
+   "by": "disc.plush-decisions",
+   "note": "On 2026-12-21 the user approved and locked the walking teddy, rabbit and fox, and ordered nine static toys: narwhal, penguin and sleeping cat first as calibration, then axolotl, frog, seal, duck, piglet and hedgehog once that style is confirmed. No other walker is approved. The general furniture pilot is approved with an armchair correction (bakery.plushie_factory); the four earlier plush furniture pieces are still unreviewed prototypes."
+  },
+  "PC72": {
+   "status": "superseded",
+   "by": "bakery.furniture_brief",
+   "note": "One fixed palette gave way to two recolourable channels, so the player picks the colours. No thin legs, photoreal wear or needless hardware still holds."
+  }
+ },
+ "leads": {}
+}

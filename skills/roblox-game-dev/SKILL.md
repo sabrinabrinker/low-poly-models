@@ -41,7 +41,7 @@ Work one phase at a time. Each ends with its exit gate and a Git commit.
 
 | Phase | Goal | Exit gate | MODEL.md section |
 |---|---|---|---|
-| 0 Workshop | Tools, MCP connections, permissions, repo | Both MCP servers answer; `get_permissions` for **this** experience lists the export folder in `upload_directories`; `scripts/check.sh` runs | Phase 0, section 7 |
+| 0 Workshop | Tools, MCP connections, permissions, repo | Both MCP servers answer; `get_permissions` for **this** experience allows `asset:read`/`asset:write`, and the export folder is under Local File Access (`upload_directories` can wrongly read `[]`); `scripts/check.sh` runs | Phase 0, section 7 |
 | 1 Brief | `GAME.md`: `new_game.py` writes it from `brief-template.md` | Every milestone has a machine-checkable outcome; user approved | Phase 1 |
 | 2 Skeleton | `new_game.py` scaffold, pushed to Studio; server authority if needed; streaming | Playtest with zero console errors (`logs.luau` both sides); check.sh clean; Lune tests pass | Phase 2, 5.1 |
 | 3 Greybox | Playable core loop with parts, ProceduralModels and near-final props | Scripted playtest completes the loop at 50 to 150 ms simulated latency; user judges it worth continuing | Phase 3 |
@@ -137,6 +137,9 @@ the Loader finds them. Pure logic goes in `src/shared` with a
 - Per-frame work only when essential. Heavy maths outside the data model goes
   to Parallel Luau; hot numeric server code gets `--!native`.
 - Connections and player-keyed tables are cleaned up on PlayerRemoving.
+- Furniture players place: look, collision boxes, grid footprint and decoration
+  surfaces are separate (`studio/FurniturePhysics.luau`), and climbing is off
+  (`studio/NoLadderClimb.client.luau`), or avatars climb tabletops.
 - Static art is anchored, with cheap collision. Nearby static set dressing is
   grouped under one Model with SLIM.
 

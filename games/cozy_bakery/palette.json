@@ -1,0 +1,269 @@
+{
+  "colors": {
+    "ivory": "#F2E8D6",
+    "honey": "#C99C68",
+    "honey_dark": "#A97C4C",
+    "walnut": "#73503E",
+    "sage": "#79A38A",
+    "sage_dark": "#5E846E",
+    "rose": "#C77D89",
+    "cream_textile": "#FFF0D8",
+    "rose_textile": "#E2A6A6",
+    "plum": "#8D526F",
+    "glass": "#C5D9E2",
+    "charcoal": "#3A342F",
+    "pastry_pale": "#F3CB89",
+    "dough": "#D99A54",
+    "toast": "#A85C2F",
+    "toast_deep": "#704022",
+    "berry": "#A44E72",
+    "berry_dark": "#7E3556",
+    "blueberry": "#3E3F73",
+    "cream": "#F5DFB0",
+    "custard": "#F2C35B",
+    "chocolate": "#5A3A2A",
+    "leaf": "#6E9A4F",
+    "ceramic": "#FAF6EE",
+    "cottage_cream": "#FFF6E6",
+    "rose_deep": "#B5606F",
+    "mint": "#5E9145"
+  },
+  "ramps": {
+    "blueberry": {
+      "colors": [
+        "#2A2C63",
+        "#3B4594",
+        "#5868BE",
+        "#8E9CDB",
+        "#CBD2F2"
+      ],
+      "streak": 0.015
+    },
+    "macaron": {
+      "colors": [
+        "#A787C9",
+        "#C3A2DE",
+        "#DCBDEB",
+        "#F0D3EF",
+        "#FDEBF6"
+      ],
+      "streak": 0.012
+    },
+    "mousse": {
+      "colors": [
+        "#D97F93",
+        "#EC9DAD",
+        "#F6B9C3",
+        "#FBD3D8",
+        "#FFE9EA"
+      ],
+      "streak": 0.012
+    },
+    "strawberry": {
+      "colors": [
+        "#B01E34",
+        "#DE3840",
+        "#F2625A",
+        "#FF9C8A"
+      ],
+      "streak": 0.015
+    },
+    "berry_glaze": {
+      "colors": [
+        "#A82B4C",
+        "#CB3F5E",
+        "#E05A74",
+        "#F08A9A",
+        "#FBC3C8"
+      ],
+      "streak": 0.012
+    },
+    "jam": {
+      "colors": [
+        "#6A2442",
+        "#923459",
+        "#B84E74",
+        "#DC7C9B",
+        "#F6BDCD"
+      ],
+      "streak": 0.015
+    },
+    "leaf": {
+      "colors": [
+        "#3F7D3A",
+        "#5FA449",
+        "#86C662",
+        "#BCE28F"
+      ],
+      "streak": 0.01
+    },
+    "custard": {
+      "colors": [
+        "#DC9C44",
+        "#EEC064",
+        "#F6D78E",
+        "#FCEBBC",
+        "#FFF8E6"
+      ],
+      "streak": 0.012
+    },
+    "cream": {
+      "colors": [
+        "#E2BC86",
+        "#F1D7A6",
+        "#FAEACB",
+        "#FFF6E6",
+        "#FFFCF5"
+      ],
+      "streak": 0.012
+    },
+    "croissant": {
+      "colors": [
+        "#FFE6A8",
+        "#F8C877",
+        "#EBA04E",
+        "#D27A38",
+        "#A9562C"
+      ],
+      "streak": 0.015
+    },
+    "cinnamon": {
+      "colors": [
+        "#7A3D22",
+        "#A75B30",
+        "#D08B4A",
+        "#EDB66C",
+        "#FAD79A"
+      ],
+      "streak": 0.012
+    },
+    "chocolate": {
+      "colors": [
+        "#3B2119",
+        "#553024",
+        "#744333",
+        "#9A6350",
+        "#C4937F"
+      ],
+      "streak": 0.01
+    },
+    "wrapper": {
+      "colors": [
+        "#8E5232",
+        "#B97A4B",
+        "#D9A26C",
+        "#EFC797",
+        "#FBE3C1"
+      ],
+      "streak": 0.02
+    }
+  },
+  "patterns": {
+    "crust_bake": {
+      "kind": "bake",
+      "colors": [
+        "#FBE8BC",
+        "#F5CD86",
+        "#E6AD62",
+        "#CD8A48",
+        "#A4602F"
+      ],
+      "speckle": 0.0,
+      "fleck": 0.15,
+      "dust": 0.14,
+      "patches": 0.24,
+      "cells": 24
+    },
+    "gingham_rose": {
+      "kind": "gingham",
+      "colors": [
+        "#FFF6E6",
+        "#EDB1B1",
+        "#C77D89"
+      ],
+      "cells": 16
+    },
+    "gingham_sage": {
+      "kind": "gingham",
+      "colors": [
+        "#FFF6E6",
+        "#A9C8B2",
+        "#6F9A80"
+      ],
+      "cells": 12
+    },
+    "planks_honey": {
+      "kind": "planks",
+      "colors": [
+        "#D6AA74",
+        "#A97C4C",
+        "#6B4A33"
+      ],
+      "boards": 5
+    },
+    "strawberry_cut": {
+      "kind": "strawberry",
+      "colors": [
+        "#DD323B",
+        "#FF9E98",
+        "#FFF3EE",
+        "#F6DB7A"
+      ],
+      "streaks": 0.0
+    },
+    "raspberry": {
+      "kind": "dots",
+      "colors": [
+        "#8A1A3E",
+        "#D0386A",
+        "#F06A92",
+        "#FFD3DE"
+      ],
+      "cells": 4
+    },
+    "mint_leaf": {
+      "kind": "leaf",
+      "colors": [
+        "#4A8240",
+        "#70AC52",
+        "#C6E79E"
+      ]
+    },
+    "strawberry_skin": {
+      "kind": "berry_skin",
+      "colors": [
+        "#C22238",
+        "#E03C44",
+        "#F0625C",
+        "#FBE08E"
+      ],
+      "rows": 5
+    },
+    "swirl_custard": {
+      "kind": "swirl",
+      "colors": [
+        "#DC9C44",
+        "#EEC064",
+        "#F6D78E",
+        "#FCEBBC",
+        "#FFF8E6"
+      ],
+      "arms": 2,
+      "turns": 1.1,
+      "strength": 0.24
+    },
+    "swirl_jam": {
+      "kind": "swirl",
+      "colors": [
+        "#6A2442",
+        "#923459",
+        "#B84E74",
+        "#DC7C9B",
+        "#F6BDCD"
+      ],
+      "arms": 2,
+      "turns": 1.1,
+      "strength": 0.22
+    }
+  }
+}

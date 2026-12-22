@@ -38,7 +38,13 @@ def main():
     names = lp.recipes() if a.all else [a.recipe]
     failed = False
     for name in names:
-        report = lp.recipe(name, seed=a.seed, game=a.game, **params)
+        try:
+            report = lp.recipe(name, seed=a.seed, game=a.game, **params)
+        except KeyError as e:  # a recipe painted with another game's palette
+            if not a.all or "palette" not in str(e):
+                raise
+            print("LOWPOLY " + json.dumps({"name": name, "skipped": f"needs colours the {a.game} palette lacks"}))
+            continue
         if a.export:
             report = lp.export(report["name"])
         failed |= not report["ok"]

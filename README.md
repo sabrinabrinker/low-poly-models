@@ -35,19 +35,27 @@ claude plugin install lowpoly-props@lowpoly-local
 Then ask Claude for a prop, e.g. "make three variations of a snowy pine tree
 for my game". Claude needs the Blender MCP (add-on running) and, for upload,
 the Roblox Studio MCP with `asset:read`/`asset:write` allowed and this repo's
-`exports` and `games` folders added under Studio's Assistant Settings ›
-MCP Permissions › Local file access.
+`exports` and `games` folders added under Studio's Start Page › MCP ›
+Permissions › Local File Access. If uploads fail with an `x-api-key` "too long"
+error, give the experience a shorter permission list on that same page.
 
 ## Layout
 
 | Path | What it is |
 | --- | --- |
-| `lowpoly/` | The Blender library: `Prop`, `recipe`, `check`, `export`, palettes, game config |
-| `recipes/` | Saved prop recipes (`pine_tree`, `rock`, `crate`, `barrel`, `round_tree`, `sword`) |
-| `references/` | `STYLE.md`: the reference packs the user chose for models, UI and effects, and the rules taken from them |
-| `games/<game>/` | `game.json` (budgets, Roblox asset IDs) and `palette.json` per game |
-| `exports/glb/` | Exported GLBs and sidecars |
+| `lowpoly/` | The Blender library: `Prop`, `recipe`, `check`, `export`, palettes, game config, and `food.py`, the shared look and garnishes for baked goods |
+| `lowpoly/plush.py`, `lowpoly/rig.py` | The shared plush-toy look, and the one biped skeleton with its Walk and Idle clips and tests |
+| `lowpoly/pod.py`, `lowpoly/velvet.py` | Static shelf plushies: one padded body, and its hand-painted velvet picture |
+| `lowpoly/furnish.py`, `scripts/furniture.py` | Recolourable two-channel furniture: construction kit, and pictures, checks and export |
+| `scripts/blender_queue.sh` | Runs one headless Blender at a time, for every agent |
+| `recipes/` | Saved prop recipes (`pine_tree`, `rock`, `crate`, `barrel`, `round_tree`, `sword`, and for `cozy_bakery`: `berry_tart`, `cake_slice`, `cinnamon_roll`, `macaron`, `croissant`, `blueberry_muffin`, `chocolate_chip_cookie`, `bakery_chair`, `bakery_table`; the plush set: `plush_walk_bear`, `plush_walk_rabbit`, `plush_walk_fox`, `plush_decor_narwhal`, `plush_decor_penguin`, `plush_decor_cat`, `bakery_plush_shelf`, `bakery_armchair`, `bakery_tea_table`, `bakery_toy_basket`; the furniture pilot: `furn_dining_chair`, `furn_square_table`, `furn_armchair`, `furn_short_shelf`, `furn_woven_basket`) |
+| `references/` | `STYLE.md`: the reference packs the user chose for models, UI and effects, and the rules taken from them; `cozy-bakery-guide.md`: the art direction for bakery furniture and baked goods, with test renders |
+| `games/<game>/` | `game.json` (budgets, category budgets, style, avatar height, Roblox asset IDs) and `palette.json` per game; `cozy_bakery` holds the bakery guide's palette, a second sheet for plush toys (`palette_plush.json`) and `room.json`, the review room |
+| `exports/glb/`, `exports/anim/` | Exported GLBs and sidecars; walking plushies' clips as GLB, FBX and JSON |
+| `models/` | Editable `.blend` files |
 | `studio/place_prop.luau` | Post-insert repair and placement script |
+| `studio/FurniturePhysics.luau`, `studio/NoLadderClimb.client.luau` | Collision boxes, footprint and decoration surfaces for furniture, placement checks; and the script that keeps players from climbing it |
+| `studio/FurnitureColors.luau` | ModuleScript that recolours furniture from its PrimaryColor and AccentColor attributes |
 | `skills/lowpoly-props/` | The skill that tells Claude the workflow |
 | `skills/roblox-game-dev/` | The game-development skill: phases, the build-and-verify loop, approvals, a `GAME.md` brief template |
 | `skills/roblox-game-dev/template/` | The game scaffold: Rojo project, strict Luau config, shared runtime modules (`Loader`, `Cleanup`, `Tags`, `PlayerScope`, `RateLimit`, `Remotes`) and a Lune test harness |
@@ -56,7 +64,13 @@ MCP Permissions › Local file access.
 | `skills/roblox-verify/scripts/baseline.py` | Records audits and probes per build and flags regressions |
 | `hooks/` | Automations: check every Luau edit, ask before permanent Roblox actions, brief each session from `GAME.md`, keep the knowledge graph's catalog complete |
 | `knowledge/` | The research knowledge graph (`kg.py`), its viewer, `catalog.py` (artifact coverage) and `MODEL.md`, the development model the game skill follows |
+| `knowledge/brief.py` | What to know before building an asset: `python3 knowledge/brief.py "fruit tart" --game cozy_bakery` |
+| `knowledge/ingest_seed.py` | Imports an outside knowledge package from `knowledge/sources/<name>/` |
+| `scripts/style_check.py` | Compares recipes with their stored look (outline and colours, no rendering) |
 | `scripts/build_prop.py` | Build or export recipes without opening Blender |
+| `scripts/build_plush.py` | Build a walking plush, rig it, make its clips, test them and export |
+| `scripts/contact_sheet.py` | Several props in one picture from the same six views, in colour or grey |
+| `scripts/room_scene.py` | Stage a whole set in one room from a layout file, and list items that cut into each other |
 
 ## Automations
 

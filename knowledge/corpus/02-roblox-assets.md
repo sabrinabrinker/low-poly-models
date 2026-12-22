@@ -10,16 +10,16 @@ leads: What are the general mesh specifications? ;; How are rigged meshes repres
 
 Custom 3D assets are made in third-party tools such as Blender or Maya and imported as MeshPart objects (descendants of BasePart). A basic mesh is at least one mesh object plus one texture. After import, rendering properties such as textures, level of detail and collision fidelity can be customised. Avatar bodies, accessories and clothing have extra specifications and export settings and can be sold on the Marketplace. Alternative sources: the Creator Store, and Studio's own generators (generate_mesh, generate_procedural_model, Material and Texture Generators).
 
-## asset.specs | General mesh specifications
+## asset.specs | General mesh specifications and the triangle limit per MeshPart
 topic: Creating assets for Roblox
 depth: 1
 parent: asset
 from_lead: What are the general mesh specifications?
 sources: https://create.roblox.com/docs/en-us/art/modeling/specifications.md
-tags: specifications, triangles, watertight, rigging
+tags: triangles per MeshPart, triangle limit, specifications, triangles, watertight, rigging
 leads: Why do N-gons matter if exporters triangulate? ;; What are the cage mesh rules?
 
-Geometry: an individual mesh can't exceed 20,000 triangles (avatar items have their own lower budgets); all geometry must be watertight with no exposed holes or backfaces; no N-gons (quads where possible); meshes need volume, not zero thickness. Rigging: bones frozen with scale 1,1,1 and rotation 0,0,0; root bone at 0,0,0; at most 4 bone influences per vertex; no influences on the root bone; keep influences symmetric. Textures: basic colour textures and PBR. Animation: one animation track per .fbx export. Inner and outer cages (non-rendered meshes used by WrapLayer and WrapTarget) are named <Mesh>_InnerCage and <Mesh>_OuterCage; their vertices and UVs must not be altered.
+Geometry: one mesh, and so one MeshPart, can have at most 20,000 triangles (avatar items have their own lower budgets); all geometry must be watertight with no exposed holes or backfaces; no N-gons (quads where possible); meshes need volume, not zero thickness. Rigging: bones frozen with scale 1,1,1 and rotation 0,0,0; root bone at 0,0,0; at most 4 bone influences per vertex; no influences on the root bone; keep influences symmetric. Textures: basic colour textures and PBR. Animation: one animation track per .fbx export. Inner and outer cages (non-rendered meshes used by WrapLayer and WrapTarget) are named <Mesh>_InnerCage and <Mesh>_OuterCage; their vertices and UVs must not be altered.
 
 ## asset.ngons | N-gons, triangulation and import
 topic: Creating assets for Roblox
@@ -72,7 +72,7 @@ sources: https://create.roblox.com/docs/en-us/studio/importer.md ; https://creat
 tags: importer, gltf, fbx, settings
 leads: How does glTF import differ from FBX import? ;; Which naming conventions does the Importer convert?
 
-The Importer (File, Import) brings in images, meshes (.fbx, .obj, .gltf/.glb), audio and video. FBX and glTF support multiple meshes and hierarchies, basic and PBR textures, cages, rigs, avatar components, animation and vertex colours. Key settings: Import Only As Model (on), Upload to Roblox (on; turn off to iterate without adding inventory copies), Import as Package (off), Creator, Add to Workspace (also grants the game permission for the asset), Insert Using Scene Position (off), Set Pivot to Scene Origin (on), Anchored (off), Uses Cage, Rig Type (R15, Custom, No Rig), World Forward and World Up, Scale Unit (Studs), Merge Meshes (off), Invert Negative Faces, per-object Use Imported Pivot, Make Double Sided (off; double sided costs more), Ignore Vertex Colors (off). Presets can be saved; an import queue handles bulk files. The Asset Manager bulk-imports but not rigged, skinned or animated meshes.
+The Importer (File, Import) brings in images, meshes (.fbx, .obj, .gltf/.glb), audio and video. FBX and glTF support multiple meshes and hierarchies, basic and PBR textures, cages, rigs, avatar components, animation and vertex colours. Key settings: Import Only As Model (on), Upload to Roblox (on; turn off to iterate without adding inventory copies), Import as Package (off), Creator, Add to Workspace (also grants the game permission for the asset), Insert Using Scene Position (off), Set Pivot to Scene Origin (on), Anchored (off), Uses Cage, Keep Zero Influence Bones (off, so bones with no weights are removed; see rbx.bones.import), Rig Type (R15, Custom, No Rig), World Forward and World Up, Scale Unit (Studs), Merge Meshes (off), Invert Negative Faces, per-object Use Imported Pivot, Make Double Sided (off; double sided costs more), Ignore Vertex Colors (off). Presets can be saved; an import queue handles bulk files. The Asset Manager bulk-imports but not rigged, skinned or animated meshes.
 
 ## asset.gltf-hierarchy | glTF versus FBX import hierarchy
 topic: Creating assets for Roblox
