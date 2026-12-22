@@ -1,0 +1,1674 @@
+{
+ "package": "factory-plan",
+ "scope": "cozy_bakery",
+ "ingested_on": "2026-12-22",
+ "sources": {
+  "MP2": {
+   "title": "Build a Plushie Factory: Master Plan v2.0",
+   "type": "package_document",
+   "where": "repo:knowledge/sources/factory-plan/supplement.md",
+   "retrieved_on": null
+  }
+ },
+ "entities": {
+  "factory_plan": {
+   "note": "bakery.factory_plan",
+   "merged": false,
+   "name": "Master plan v2: the authority for the game",
+   "type": "GameDesign",
+   "recipe": null,
+   "aliases": [
+    "master plan",
+    "game design",
+    "canonical plan",
+    "mvp scope"
+   ]
+  },
+  "factory_loop": {
+   "note": "bakery.factory_loop",
+   "merged": false,
+   "name": "Core loop and first session",
+   "type": "GameSystem",
+   "recipe": null,
+   "aliases": [
+    "core loop",
+    "onboarding",
+    "first sale",
+    "tutorial"
+   ]
+  },
+  "factory_production": {
+   "note": "bakery.factory_production",
+   "merged": false,
+   "name": "Workbench, sewing machine and jobs",
+   "type": "GameSystem",
+   "recipe": null,
+   "aliases": [
+    "workbench",
+    "sewing machine",
+    "kit",
+    "batch",
+    "timer",
+    "ingredient slots"
+   ]
+  },
+  "factory_recipes": {
+   "note": "bakery.factory_recipes",
+   "merged": false,
+   "name": "Recipes, Recipe Book and discovery",
+   "type": "GameSystem",
+   "recipe": null,
+   "aliases": [
+    "recipe book",
+    "discovery",
+    "recipe group",
+    "ingredients",
+    "materials"
+   ]
+  },
+  "factory_market": {
+   "note": "bakery.factory_market",
+   "merged": false,
+   "name": "Materials and furniture stores",
+   "type": "GameSystem",
+   "recipe": null,
+   "aliases": [
+    "market",
+    "store",
+    "shop rotation",
+    "stock",
+    "quota",
+    "refresh"
+   ]
+  },
+  "factory_products": {
+   "note": "bakery.factory_products",
+   "merged": false,
+   "name": "Mutations and ownership of finished plushies",
+   "type": "GameSystem",
+   "recipe": null,
+   "aliases": [
+    "mutation",
+    "huge",
+    "shiny",
+    "golden",
+    "inventory",
+    "retail stock",
+    "ownership"
+   ]
+  },
+  "factory_customers": {
+   "note": "bakery.factory_customers",
+   "merged": false,
+   "name": "Customers, checkout and cash",
+   "type": "GameSystem",
+   "recipe": null,
+   "aliases": [
+    "npc customer",
+    "checkout",
+    "register",
+    "cash",
+    "economy",
+    "price"
+   ]
+  },
+  "factory_workers": {
+   "note": "bakery.factory_workers",
+   "merged": false,
+   "name": "Three worker roles",
+   "type": "GameSystem",
+   "recipe": null,
+   "aliases": [
+    "worker",
+    "cashier",
+    "production worker",
+    "stocking worker",
+    "automation",
+    "hire"
+   ]
+  },
+  "factory_building": {
+   "note": "bakery.factory_building",
+   "merged": false,
+   "name": "Furnishing, plots, visits and likes",
+   "type": "GameSystem",
+   "recipe": null,
+   "aliases": [
+    "build mode",
+    "decorating",
+    "placement",
+    "visit",
+    "like",
+    "plot",
+    "furniture catalog"
+   ]
+  },
+  "factory_interface": {
+   "note": "bakery.factory_interface",
+   "merged": false,
+   "name": "Screens, touch and readability",
+   "type": "GameSystem",
+   "recipe": null,
+   "aliases": [
+    "hud",
+    "ui",
+    "menu",
+    "mobile",
+    "touch target",
+    "gamepad"
+   ]
+  },
+  "factory_code": {
+   "note": "bakery.factory_code",
+   "merged": false,
+   "name": "Server rules, saves and reliability",
+   "type": "GameArchitecture",
+   "recipe": null,
+   "aliases": [
+    "server authority",
+    "idempotency",
+    "profile",
+    "session lock",
+    "data store",
+    "rate limit",
+    "remotes"
+   ]
+  },
+  "factory_phases": {
+   "note": "bakery.factory_phases",
+   "merged": false,
+   "name": "Build order and gates",
+   "type": "GameProcess",
+   "recipe": null,
+   "aliases": [
+    "phase",
+    "milestone",
+    "acceptance test",
+    "release gate",
+    "regression matrix"
+   ]
+  },
+  "factory_scope": {
+   "note": "bakery.factory_scope",
+   "merged": false,
+   "name": "Removed and postponed ideas: do not build",
+   "type": "GameScope",
+   "recipe": null,
+   "aliases": [
+    "obsolete",
+    "superseded",
+    "out of scope",
+    "backlog",
+    "deferred",
+    "stuffing station",
+    "stuffing grade",
+    "skill grade",
+    "cotton field",
+    "decoration score",
+    "pattern library",
+    "rebirth",
+    "conveyor",
+    "monetization"
+   ]
+  },
+  "plushie_factory": {
+   "note": "bakery.plushie_factory",
+   "merged": true,
+   "name": "Build a Plushie Factory",
+   "type": "GameIdentity",
+   "recipe": null,
+   "aliases": []
+  }
+ },
+ "claims": {
+  "FP01": {
+   "subject": "factory_plan",
+   "predicate": "DECIDES",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "Decorating and self-expression are the main long-term focus; making and selling plushies pay for it.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP02": {
+   "subject": "factory_plan",
+   "predicate": "DECIDES",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "Collecting is the second motivation: recipes are discovered, and their ingredients are always shown.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP03": {
+   "subject": "factory_plan",
+   "predicate": "DECIDES",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "Play is low-stress: two production stations and no timing or stuffing minigame.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP04": {
+   "subject": "factory_plan",
+   "predicate": "DECIDES",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "There is one earned currency, cash.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP05": {
+   "subject": "factory_plan",
+   "predicate": "STARTS_WITH",
+   "object": "plushie_factory",
+   "kind": "heuristic",
+   "statement": "Launch targets: 25 to 40 plushie designs, 50 to 80 furniture and decor items, 6 to 8 shop plots per server, 2 to 3 building expansions.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-22",
+   "status": "refined",
+   "by": "bakery.factory_customization",
+   "note": "Expansion now means patio columns first; larger shells stay a target."
+  },
+  "FP06": {
+   "subject": "factory_plan",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "Later explicit user decisions outrank this plan; record the decision and update every affected note instead of starting a second specification.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP07": {
+   "subject": "factory_loop",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "The loop: buy materials, prepare a kit, sew it, collect and reveal, stock or keep, check out and collect cash, buy more or furnish.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP08": {
+   "subject": "factory_loop",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "A new player starts with a finished open shop, one workbench, one level 1 machine, one stand, one checkout, some furniture and enough for a first batch.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP09": {
+   "subject": "factory_loop",
+   "predicate": "STARTS_WITH",
+   "object": "plushie_factory",
+   "kind": "heuristic",
+   "statement": "Aim for a first sale within about two minutes on a phone, with a tutorial that can be skipped.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP10": {
+   "subject": "factory_production",
+   "predicate": "DECIDES",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "The workbench turns a known bill of materials into a kit and takes the materials once. An invalid recipe costs nothing.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP11": {
+   "subject": "factory_production",
+   "predicate": "DECIDES",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "The machine takes a kit, the player picks one of its outputs for the whole batch, and every choice is open from the start.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP12": {
+   "subject": "factory_production",
+   "predicate": "DECIDES",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "Machines are upgraded one at a time with cash, and each upgrade adds exactly one ingredient slot to that machine.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP13": {
+   "subject": "factory_production",
+   "predicate": "STARTS_WITH",
+   "object": "plushie_factory",
+   "kind": "heuristic",
+   "statement": "Machine levels 1 to 5 hold 2 to 6 different ingredients; yields start at 4 for simple recipes and 2 for complex ones.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP14": {
+   "subject": "factory_production",
+   "predicate": "DECIDES",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "The batch size belongs to the recipe group. It is never rolled or upgraded.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP15": {
+   "subject": "factory_production",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "A finished batch waits in the machine until someone collects it, even if the player leaves or the inventory is full. Leaving never loses a kit or rerolls a result.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP16": {
+   "subject": "factory_recipes",
+   "predicate": "DECIDES",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "Every plushie design has its own book entry with ingredients, machine level and batch size shown; model, full name and price stay hidden until it is first collected.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP17": {
+   "subject": "factory_recipes",
+   "predicate": "DECIDES",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "Each design pays a small cash reward once, on first discovery. Mutated versions pay nothing extra.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP18": {
+   "subject": "factory_recipes",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "Prototype with Classic Bear, both strawberry animals, one recipe with more slots and one complex batch of two before adding content.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP19": {
+   "subject": "factory_recipes",
+   "predicate": "STARTS_WITH",
+   "object": "plushie_factory",
+   "kind": "heuristic",
+   "statement": "Material names and classes, bills, costs and timers are placeholders.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP20": {
+   "subject": "factory_market",
+   "predicate": "DECIDES",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "Players walk to a Materials Store and a Furniture Store on a shared plaza; there is no remote shop.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP21": {
+   "subject": "factory_market",
+   "predicate": "DECIDES",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "Everyone sees the same rotation, and each player has their own quantity, so nobody can buy out somebody else.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP22": {
+   "subject": "factory_market",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "Basic materials are always for sale, so the first recipe can never be blocked.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP23": {
+   "subject": "factory_market",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "Changing servers during a rotation does not refill a player's quota.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP24": {
+   "subject": "factory_market",
+   "predicate": "STARTS_WITH",
+   "object": "plushie_factory",
+   "kind": "heuristic",
+   "statement": "Start with a new material rotation every five minutes; furniture has its own rhythm.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP25": {
+   "subject": "factory_products",
+   "predicate": "DECIDES",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "Exactly three mutations, Huge, Shiny and Golden, and a plushie has at most one. The server rolls each unit separately.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP26": {
+   "subject": "factory_products",
+   "predicate": "STARTS_WITH",
+   "object": "plushie_factory",
+   "kind": "heuristic",
+   "statement": "Starting odds 94, 4, 1.5 and 0.5 percent and price factors 1, 2, 3 and 5 for normal, Huge, Shiny and Golden; Huge is 1.4 to 1.6 times the size.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP27": {
+   "subject": "factory_products",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "A finished plushie is in exactly one state: inventory, retail stock, reserved by a customer, decoration, or sold. Moving it never makes a copy.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP28": {
+   "subject": "factory_products",
+   "predicate": "DECIDES",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "Players can keep any plushie as decoration, and customers never buy from decoration.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP29": {
+   "subject": "factory_products",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "Mutated plushies are sold only when the player asks for it; workers leave them alone by default.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP30": {
+   "subject": "factory_customers",
+   "predicate": "DECIDES",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "Decoration is only for looks. It never changes traffic, buying or prices.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP31": {
+   "subject": "factory_customers",
+   "predicate": "DECIDES",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "Takings collect in the register, and the player picks them up by hand even after hiring a cashier.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP32": {
+   "subject": "factory_customers",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "Customers walk in, take one plushie from a stand, queue, pay and leave. If something blocks them they give up after a while and the plushie goes back.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP33": {
+   "subject": "factory_customers",
+   "predicate": "STARTS_WITH",
+   "object": "plushie_factory",
+   "kind": "heuristic",
+   "statement": "Check of the first batch: four plushies at $10 against a bill of $24 leave $16.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "medium",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP34": {
+   "subject": "factory_customers",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "Even a batch without mutations must make a profit, and the cashier should be the first and cheapest hire.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP35": {
+   "subject": "factory_workers",
+   "predicate": "DECIDES",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "Three roles, hired in this order: cashier, production worker, stocking worker.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP36": {
+   "subject": "factory_workers",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "Workers cost cash once. No wages, levels or skills, and the species is only a look.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP37": {
+   "subject": "factory_workers",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "The production worker repeats a design the player has already discovered; new discoveries stay the player's own.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP38": {
+   "subject": "factory_workers",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "Workers use the same checked operations as the player and never work while the player is away.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP39": {
+   "subject": "factory_building",
+   "predicate": "DECIDES",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "The shop building is given. Players furnish it and do not build walls, stairs or roofs.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "refined",
+   "by": "bakery.factory_customization",
+   "note": "The shape stays fixed. Since 2026-12-22 the owner also colours it, lays its floors, names it and widens the patio."
+  },
+  "FP40": {
+   "subject": "factory_building",
+   "predicate": "DECIDES",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "Furniture has two colours to choose, one for the structure and one accent, and recolouring owned pieces is free.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP41": {
+   "subject": "factory_building",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "Things standing on furniture move with it, or the move is refused. Nothing is lost or copied.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP42": {
+   "subject": "factory_building",
+   "predicate": "DECIDES",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "Only the owner can change a shop; visitors look and like.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP43": {
+   "subject": "factory_building",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "One like for each visitor and shop, which can be taken back, never for oneself, and worth nothing in cash.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP44": {
+   "subject": "factory_interface",
+   "predicate": "DECIDES",
+   "object": "plushie_factory",
+   "kind": "user_decision",
+   "statement": "Phones come first, with readable versions for PC and gamepad.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP45": {
+   "subject": "factory_interface",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "Panels belong to a station and open there. When something is missing they say what and what to do next.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP46": {
+   "subject": "factory_code",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "The server decides purchases, recipes, timing, mutations, sales and placement; the client only asks and previews.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP47": {
+   "subject": "factory_code",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "Every step of the economy can happen once only, also when a save or request is retried.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP48": {
+   "subject": "factory_code",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "Saves have a version, a session lock, retries and separate test stores, and a migration never drops owned things.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP49": {
+   "subject": "factory_code",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "Check type, range, ownership, distance and state of every request, and limit its rate. A proximity prompt proves nothing.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP50": {
+   "subject": "factory_phases",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "Five phases: foundation, production, furnishing, automation and content, closed beta. Each has a gate and is finished before the next.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP51": {
+   "subject": "factory_phases",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "Gate of phase 1: a first sale and clear cash collection on phone and desktop, with nothing charged or granted twice.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "implemented",
+   "by": "disc.factory-first-sale",
+   "note": "Played through in Studio on 2026-12-22, desktop and emulated phone. Rejoining and two players are not tested."
+  },
+  "FP52": {
+   "subject": "factory_phases",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "A picture is no proof that the game works: say what was tested by hand, what by script and what not at all.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP53": {
+   "subject": "factory_phases",
+   "predicate": "RECOMMENDS",
+   "object": "plushie_factory",
+   "kind": "project_rule",
+   "statement": "No mass production of assets until producing, furnishing and saving have been proved.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP54": {
+   "subject": "factory_scope",
+   "predicate": "REMOVES",
+   "object": "plushie_factory",
+   "kind": "removed",
+   "statement": "Do not build a stuffing station, quality grades or streaks. Sewing is a timed job and nothing else.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP55": {
+   "subject": "factory_scope",
+   "predicate": "REMOVES",
+   "object": "plushie_factory",
+   "kind": "removed",
+   "statement": "Do not add slots to the workbench. The single sewing machine gains the slot.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP56": {
+   "subject": "factory_scope",
+   "predicate": "REMOVES",
+   "object": "plushie_factory",
+   "kind": "removed",
+   "statement": "Do not sell or unlock sewing patterns, and do not generate names by formula.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP57": {
+   "subject": "factory_scope",
+   "predicate": "REMOVES",
+   "object": "plushie_factory",
+   "kind": "removed",
+   "statement": "Do not hide recipes behind riddles or secret times.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP58": {
+   "subject": "factory_scope",
+   "predicate": "REMOVES",
+   "object": "plushie_factory",
+   "kind": "removed",
+   "statement": "Do not make separate sewing and crafting workers or a cotton picker, and do not follow the older hiring order.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP59": {
+   "subject": "factory_scope",
+   "predicate": "REMOVES",
+   "object": "plushie_factory",
+   "kind": "removed",
+   "statement": "Do not score decoration or let it raise prices or traffic.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP60": {
+   "subject": "factory_scope",
+   "predicate": "REMOVES",
+   "object": "plushie_factory",
+   "kind": "removed",
+   "statement": "Do not add full construction, more currencies or rebirths.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP61": {
+   "subject": "factory_scope",
+   "predicate": "REMOVES",
+   "object": "plushie_factory",
+   "kind": "removed",
+   "statement": "Do not carry over the old paid advantages: VIP stock, double cash, lucky thread, paint zones.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP62": {
+   "subject": "factory_scope",
+   "predicate": "REMOVES",
+   "object": "plushie_factory",
+   "kind": "removed",
+   "statement": "Do not advertise with the stitched icon or a Perfect grade.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP63": {
+   "subject": "factory_scope",
+   "predicate": "POSTPONES",
+   "object": "plushie_factory",
+   "kind": "deferred",
+   "statement": "Postponed: packaging and tag press, building together, trading, conveyor belts, events, extra layout slots.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP64": {
+   "subject": "factory_scope",
+   "predicate": "POSTPONES",
+   "object": "plushie_factory",
+   "kind": "deferred",
+   "statement": "Postponed: weekly leaderboard and photo mode.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  },
+  "FP65": {
+   "subject": "factory_scope",
+   "predicate": "POSTPONES",
+   "object": "plushie_factory",
+   "kind": "deferred",
+   "statement": "Selling anything for Robux is a later decision of the user. Nothing is built for it until the core works and the user approves.",
+   "sources": [
+    "MP2"
+   ],
+   "scope": "project",
+   "confidence": "high",
+   "recorded_on": "2026-12-22",
+   "status": "current"
+  }
+ },
+ "leads": {
+  "FL1": {
+   "question": "Which static bear is sold as the Classic Bear, when only the walking teddy exists?",
+   "steps": "Show the approved teddy at product size beside a new shelf bear; let the user choose.",
+   "done_when": "the user's choice, and a model named ClassicBear in ServerStorage.Assets",
+   "priority": "high",
+   "entities": [
+    "factory_recipes"
+   ],
+   "sources": [
+    "MP2"
+   ]
+  },
+  "FL2": {
+   "question": "How many placed items and customers can a server with eight shops hold on a low-end phone?",
+   "steps": "Fill the shops with approved furniture, measure frame time, memory and draw calls with one to eight clients.",
+   "done_when": "measured caps in the game's config",
+   "priority": "medium",
+   "entities": [
+    "factory_building"
+   ],
+   "sources": [
+    "MP2"
+   ]
+  },
+  "FL3": {
+   "question": "Do saves survive leaving in the middle of sewing, a crash and a quick rejoin on a real server?",
+   "steps": "Play on the uploaded test place with data store access; leave with a job running, a kit in hand and cash in the register.",
+   "done_when": "a repeat of disc.factory-first-sale with saved profiles",
+   "priority": "high",
+   "entities": [
+    "factory_code"
+   ],
+   "sources": [
+    "MP2"
+   ]
+  }
+ },
+ "relations": [
+  {
+   "source": "bakery.factory_plan",
+   "predicate": "DECIDES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP01"
+  },
+  {
+   "source": "bakery.factory_plan",
+   "predicate": "DECIDES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP02"
+  },
+  {
+   "source": "bakery.factory_plan",
+   "predicate": "DECIDES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP03"
+  },
+  {
+   "source": "bakery.factory_plan",
+   "predicate": "DECIDES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP04"
+  },
+  {
+   "source": "bakery.factory_plan",
+   "predicate": "STARTS_WITH",
+   "target": "bakery.plushie_factory",
+   "claim": "FP05"
+  },
+  {
+   "source": "bakery.factory_plan",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP06"
+  },
+  {
+   "source": "bakery.factory_loop",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP07"
+  },
+  {
+   "source": "bakery.factory_loop",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP08"
+  },
+  {
+   "source": "bakery.factory_loop",
+   "predicate": "STARTS_WITH",
+   "target": "bakery.plushie_factory",
+   "claim": "FP09"
+  },
+  {
+   "source": "bakery.factory_production",
+   "predicate": "DECIDES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP10"
+  },
+  {
+   "source": "bakery.factory_production",
+   "predicate": "DECIDES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP11"
+  },
+  {
+   "source": "bakery.factory_production",
+   "predicate": "DECIDES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP12"
+  },
+  {
+   "source": "bakery.factory_production",
+   "predicate": "STARTS_WITH",
+   "target": "bakery.plushie_factory",
+   "claim": "FP13"
+  },
+  {
+   "source": "bakery.factory_production",
+   "predicate": "DECIDES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP14"
+  },
+  {
+   "source": "bakery.factory_production",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP15"
+  },
+  {
+   "source": "bakery.factory_recipes",
+   "predicate": "DECIDES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP16"
+  },
+  {
+   "source": "bakery.factory_recipes",
+   "predicate": "DECIDES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP17"
+  },
+  {
+   "source": "bakery.factory_recipes",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP18"
+  },
+  {
+   "source": "bakery.factory_recipes",
+   "predicate": "STARTS_WITH",
+   "target": "bakery.plushie_factory",
+   "claim": "FP19"
+  },
+  {
+   "source": "bakery.factory_market",
+   "predicate": "DECIDES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP20"
+  },
+  {
+   "source": "bakery.factory_market",
+   "predicate": "DECIDES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP21"
+  },
+  {
+   "source": "bakery.factory_market",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP22"
+  },
+  {
+   "source": "bakery.factory_market",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP23"
+  },
+  {
+   "source": "bakery.factory_market",
+   "predicate": "STARTS_WITH",
+   "target": "bakery.plushie_factory",
+   "claim": "FP24"
+  },
+  {
+   "source": "bakery.factory_products",
+   "predicate": "DECIDES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP25"
+  },
+  {
+   "source": "bakery.factory_products",
+   "predicate": "STARTS_WITH",
+   "target": "bakery.plushie_factory",
+   "claim": "FP26"
+  },
+  {
+   "source": "bakery.factory_products",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP27"
+  },
+  {
+   "source": "bakery.factory_products",
+   "predicate": "DECIDES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP28"
+  },
+  {
+   "source": "bakery.factory_products",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP29"
+  },
+  {
+   "source": "bakery.factory_customers",
+   "predicate": "DECIDES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP30"
+  },
+  {
+   "source": "bakery.factory_customers",
+   "predicate": "DECIDES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP31"
+  },
+  {
+   "source": "bakery.factory_customers",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP32"
+  },
+  {
+   "source": "bakery.factory_customers",
+   "predicate": "STARTS_WITH",
+   "target": "bakery.plushie_factory",
+   "claim": "FP33"
+  },
+  {
+   "source": "bakery.factory_customers",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP34"
+  },
+  {
+   "source": "bakery.factory_workers",
+   "predicate": "DECIDES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP35"
+  },
+  {
+   "source": "bakery.factory_workers",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP36"
+  },
+  {
+   "source": "bakery.factory_workers",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP37"
+  },
+  {
+   "source": "bakery.factory_workers",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP38"
+  },
+  {
+   "source": "bakery.factory_building",
+   "predicate": "DECIDES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP39"
+  },
+  {
+   "source": "bakery.factory_building",
+   "predicate": "DECIDES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP40"
+  },
+  {
+   "source": "bakery.factory_building",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP41"
+  },
+  {
+   "source": "bakery.factory_building",
+   "predicate": "DECIDES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP42"
+  },
+  {
+   "source": "bakery.factory_building",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP43"
+  },
+  {
+   "source": "bakery.factory_interface",
+   "predicate": "DECIDES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP44"
+  },
+  {
+   "source": "bakery.factory_interface",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP45"
+  },
+  {
+   "source": "bakery.factory_code",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP46"
+  },
+  {
+   "source": "bakery.factory_code",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP47"
+  },
+  {
+   "source": "bakery.factory_code",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP48"
+  },
+  {
+   "source": "bakery.factory_code",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP49"
+  },
+  {
+   "source": "bakery.factory_phases",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP50"
+  },
+  {
+   "source": "bakery.factory_phases",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP51"
+  },
+  {
+   "source": "bakery.factory_phases",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP52"
+  },
+  {
+   "source": "bakery.factory_phases",
+   "predicate": "RECOMMENDS",
+   "target": "bakery.plushie_factory",
+   "claim": "FP53"
+  },
+  {
+   "source": "bakery.factory_scope",
+   "predicate": "REMOVES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP54"
+  },
+  {
+   "source": "bakery.factory_scope",
+   "predicate": "REMOVES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP55"
+  },
+  {
+   "source": "bakery.factory_scope",
+   "predicate": "REMOVES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP56"
+  },
+  {
+   "source": "bakery.factory_scope",
+   "predicate": "REMOVES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP57"
+  },
+  {
+   "source": "bakery.factory_scope",
+   "predicate": "REMOVES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP58"
+  },
+  {
+   "source": "bakery.factory_scope",
+   "predicate": "REMOVES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP59"
+  },
+  {
+   "source": "bakery.factory_scope",
+   "predicate": "REMOVES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP60"
+  },
+  {
+   "source": "bakery.factory_scope",
+   "predicate": "REMOVES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP61"
+  },
+  {
+   "source": "bakery.factory_scope",
+   "predicate": "REMOVES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP62"
+  },
+  {
+   "source": "bakery.factory_scope",
+   "predicate": "POSTPONES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP63"
+  },
+  {
+   "source": "bakery.factory_scope",
+   "predicate": "POSTPONES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP64"
+  },
+  {
+   "source": "bakery.factory_scope",
+   "predicate": "POSTPONES",
+   "target": "bakery.plushie_factory",
+   "claim": "FP65"
+  },
+  {
+   "source": "bakery.factory_plan",
+   "predicate": "RELATES_TO",
+   "target": "art.skill.gamedev"
+  },
+  {
+   "source": "bakery.factory_plan",
+   "predicate": "RELATES_TO",
+   "target": "art.brief"
+  },
+  {
+   "source": "bakery.factory_loop",
+   "predicate": "TESTED_BY",
+   "target": "disc.factory-first-sale"
+  },
+  {
+   "source": "bakery.factory_production",
+   "predicate": "RELATES_TO",
+   "target": "bakery.machinery"
+  },
+  {
+   "source": "bakery.factory_production",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "disc.factory-ledger"
+  },
+  {
+   "source": "bakery.factory_recipes",
+   "predicate": "RELATES_TO",
+   "target": "bakery.plush_static"
+  },
+  {
+   "source": "bakery.factory_products",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "disc.factory-ledger"
+  },
+  {
+   "source": "bakery.factory_customers",
+   "predicate": "TESTED_BY",
+   "target": "disc.factory-first-sale"
+  },
+  {
+   "source": "bakery.factory_workers",
+   "predicate": "RELATES_TO",
+   "target": "bakery.plush_species"
+  },
+  {
+   "source": "bakery.factory_building",
+   "predicate": "RELATES_TO",
+   "target": "art.furniture-physics"
+  },
+  {
+   "source": "bakery.factory_building",
+   "predicate": "RELATES_TO",
+   "target": "bakery.furniture_layers"
+  },
+  {
+   "source": "bakery.factory_building",
+   "predicate": "RELATES_TO",
+   "target": "bakery.scale_anchor"
+  },
+  {
+   "source": "bakery.factory_building",
+   "predicate": "RELATES_TO",
+   "target": "bakery.factory_customization"
+  },
+  {
+   "source": "bakery.factory_code",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "disc.factory-ledger"
+  },
+  {
+   "source": "bakery.factory_code",
+   "predicate": "RELATES_TO",
+   "target": "art.template"
+  },
+  {
+   "source": "bakery.factory_phases",
+   "predicate": "RELATES_TO",
+   "target": "art.skill.verify"
+  },
+  {
+   "source": "bakery.factory_phases",
+   "predicate": "RELATES_TO",
+   "target": "art.skill.gamedev"
+  },
+  {
+   "source": "bakery.factory_phases",
+   "predicate": "IMPLEMENTED_BY",
+   "target": "disc.factory-first-sale",
+   "claim": "FP51"
+  },
+  {
+   "source": "bakery.factory_building",
+   "predicate": "REFINED_BY",
+   "target": "bakery.factory_customization",
+   "claim": "FP39"
+  },
+  {
+   "source": "bakery.factory_plan",
+   "predicate": "REFINED_BY",
+   "target": "bakery.factory_customization",
+   "claim": "FP05"
+  }
+ ]
+}

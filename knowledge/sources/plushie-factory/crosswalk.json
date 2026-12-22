@@ -171,7 +171,7 @@
      "gd.style"
     ]
    ],
-   "detail": "Nothing is built yet. Judge a wall or floor with plushies and furniture in front of it, never alone."
+   "detail": "The first shop, the toy shop, is approved and locked (bakery.architecture). Judge a wall or floor with plushies and furniture in front of it, never alone."
   },
   "machinery": {
    "parent": "bakery.plushie_factory",

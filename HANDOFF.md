@@ -2,17 +2,18 @@
 
 Written 2026-12-22. The game is **Build a Plushie Factory** (technical id
 `cozy_bakery`, aliases `plushie_factory`, `bpf`). Until now the work was the
-model pipeline and its rules. The next session builds the game itself, from the
-**user's own master plan**. That plan is not in this repo and has not been seen
-here: ask the user for it, follow it, and don't write a competing one.
+model pipeline and its rules. Since then the game itself is being built from the
+**user's own master plan v2**, in its own project next to this repo:
+`../build-a-plushie-factory` (state in its `GAME.md`). The plan is in the graph as
+`bakery.factory_plan`; follow it and don't write a competing one.
 
 ## Where things are
 
 | What | Where |
 | --- | --- |
 | Repo | `/Users/sabrina.brinker/Claude Code/Blender and Roblox MCPs/low-poly-models`, branch `main`, no remote |
-| Knowledge graph, readable notes | `knowledge/corpus/*.md` (source of truth, 430 notes) |
-| Knowledge graph, built | `knowledge/graph.json` (3,578 edges); 3D viewer `knowledge/viewer/index.html` |
+| Knowledge graph, readable notes | `knowledge/corpus/*.md` (source of truth, 457 notes) |
+| Knowledge graph, built | `knowledge/graph.json` (3,836 edges); 3D viewer `knowledge/viewer/index.html` |
 | How to develop a Roblox game | `knowledge/MODEL.md`, and the skills `roblox-game-dev` and `roblox-verify` |
 | Art direction | graph note `bakery.plushie_factory` first, then `references/STYLE.md` |
 | Asset IDs, palettes, budgets | `games/cozy_bakery/game.json` |
@@ -76,8 +77,11 @@ The test place is saved as version 12 and not published. It holds:
 
 Waiting on the user:
 
-1. The master plan (file or text).
-2. Where the game project should live, and whether to use "build experiments" or a new place.
+1. Studio access to API services for the game (File > Experience Settings > Security), so saving
+   and rejoining can be tested. The toy shop itself is approved in Studio and locked (model
+   135106435096734, `disc.toy-shop-in-studio`). Which building comes next is the user's choice.
+2. Which model is sold as the Classic Bear, and what to do with the recipe animals nobody
+   has made (`bakery.factory_recipes`).
 3. Review of the refitted armchair (`references/furniture-pilot-studio.jpg`).
 4. Review of the narwhal, penguin and cat (`references/plush-decor-views.jpg`).
 

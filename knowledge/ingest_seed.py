@@ -34,7 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CORPUS = ROOT / "corpus"
 OUT = {"cozy-bakery": "25-bakery-style.md", "plush-brief": "27-plush-brief.md",
-       "plushie-factory": "32-plushie-factory.md"}
+       "plushie-factory": "32-plushie-factory.md", "factory-plan": "34-factory-plan.md"}
 NEED = {
     "source": ("id", "title", "source_type", "note"),
     "entity": ("id", "entity_type", "name", "aliases", "namespace"),
@@ -42,8 +42,10 @@ NEED = {
     "research_lead": ("id", "question", "decompose_into", "completion_artifact", "priority", "related_entities", "seed_sources", "status", "namespace"),
 }
 # user_decision: the user said it. project_rule: art direction. heuristic: a proposed starting value.
+# deferred: do not build yet. removed: an older idea that a newer plan drops; worded as a prohibition.
 # source_claim: what a cited page about somebody else's work says; never a fact about our own platform.
-CLAIM_KINDS = {"official_fact", "source_claim", "user_decision", "project_rule", "project_evidence", "heuristic", "diagnostic"}
+CLAIM_KINDS = {"official_fact", "source_claim", "user_decision", "project_rule", "project_evidence", "heuristic", "diagnostic",
+               "deferred", "removed"}
 UNLISTED = {"package_document", "session_request"}  # sources a narrative can't list in its own register
 STATUSES = {"current", "confirmed", "refined", "implemented", "superseded", "contradicted"}
 HEADER = re.compile(r"^## ([\w.\-]+) \| ")

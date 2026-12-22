@@ -189,7 +189,7 @@ based_on: llm.kg, art.kg, lead.provenance
 tags: ingestion, crosswalk, provenance, claims, relations, idempotent, validation, dangling references
 leads: Can the importer re-check official claims against their pages and flag the ones that changed?
 
-Turns an outside package (seed.jsonl, supplement.md) into notes and typed relations. crosswalk.json, written by hand, says which entity becomes a new note, which merges into an existing one, and which claims later work refined, superseded or contradicted. It stops without writing if a record is malformed, an id repeats, a reference dangles, an official fact lacks a web source, or the narrative and the records disagree. Output depends only on the inputs, so a second run changes nothing. First package: 175 records, 49 entities (14 merged into existing notes), 62 claims, 32 leads.
+Turns an outside package (seed.jsonl, supplement.md) into notes and typed relations. crosswalk.json, written by hand, says which entity becomes a new note, which merges into an existing one, and which claims later work refined, superseded or contradicted. It stops without writing if a record is malformed, an id repeats, a reference dangles, an official fact lacks a web source, or the narrative and the records disagree. Output depends only on the inputs, so a second run changes nothing. A claim kind says who stands behind it; since 2026-12-22 there are also deferred (not yet) and removed (an older idea a newer plan drops, worded as a prohibition), so an obsolete rule can be found but not mistaken for a current one. First package: 175 records, 49 entities (14 merged into existing notes), 62 claims, 32 leads.
 
 ## art.asset-brief | Asset brief (knowledge/brief.py)
 kind: artifact

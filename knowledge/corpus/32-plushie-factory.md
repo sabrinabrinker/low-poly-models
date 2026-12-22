@@ -55,7 +55,7 @@ sources: repo:knowledge/sources/plushie-factory/supplement.md ; https://www.4gam
 tags: wall, floor, wallpaper, window, door, shop interior, environment, bakery
 leads: AL3: How calm must walls and floors be before every plushie stands out in every colour theme?
 
-Nothing is built yet. Judge a wall or floor with plushies and furniture in front of it, never alone.
+The first shop, the toy shop, is approved and locked (bakery.architecture). Judge a wall or floor with plushies and furniture in front of it, never alone.
 [AD45 project_rule; AD] Walls and floors are warm, simple in outline and quiet in texture, so plushies and furniture stand out; the player may still make the shop bright or muted.
 [AD46 source_claim; AC-S3, AX1] Walls and floors may run from symbolic to realistic, but their brightness and grain are set so that they carry the furniture and characters in front of them.
 [AD47 source_claim; AX1, AX3] Modelled grass over the ground pattern hid the weeds players should pick, so the ground became a pattern with real blades only beside objects.

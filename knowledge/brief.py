@@ -199,6 +199,8 @@ def brief(graph: dict, request: str, game: str | None) -> dict:
             families = set()  # one named toy or shelf, not its whole collection
         for f in sorted((REPO / "exports" / "glb" / game).glob("*.json")):
             car = json.loads(f.read_text(encoding="utf-8"))
+            if "recipe" not in car:
+                continue  # a building, not a recipe
             if car.get("recipe") in wanted or families & families_of(car.get("category")):
                 out["recipes"].append({"recipe": car["recipe"], "seed": car.get("seed"), "triangles": car["tris"],
                                        "ceiling": cfg.get("category_budgets", {}).get(car.get("category")),

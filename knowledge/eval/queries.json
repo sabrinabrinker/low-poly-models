@@ -59,5 +59,13 @@
  {"q": "why is the space under a table solid in Studio", "expect": ["disc.furniture-collision", "art.furniture-physics"]},
  {"q": "avatars climb up the edge of furniture", "expect": ["disc.ladder-climb", "art.no-ladder-climb"]},
  {"q": "why does the furniture look paler in Roblox than in Blender", "expect": ["disc.studio-paler", "disc.furniture-real-meshes"]},
- {"q": "put a plush on a shelf slot from a script", "expect": ["art.furniture-physics", "disc.furniture-collision"]}
+ {"q": "put a plush on a shelf slot from a script", "expect": ["art.furniture-physics", "disc.furniture-collision"]},
+ {"q": "what is the core loop of the plushie factory game", "expect": ["bakery.factory_loop", "bakery.factory_plan"]},
+ {"q": "should we build a stuffing station with quality grades", "expect": ["bakery.factory_scope", "bakery.factory_production"]},
+ {"q": "which workers can the player hire and in what order", "expect": ["bakery.factory_workers"]},
+ {"q": "does decorating the shop bring more customers or higher prices", "expect": ["bakery.factory_customers", "bakery.factory_scope"]},
+ {"q": "stop a double click from selling or paying twice", "expect": ["disc.factory-ledger", "disc.playtest-traps", "bakery.factory_code"]},
+ {"q": "my rebuilt place file still has the old scripts in Studio", "expect": ["disc.studio-place-cycle"]},
+ {"q": "which parts of the shop building can a player recolour", "expect": ["bakery.factory_customization", "bakery.architecture"]},
+ {"q": "how does the patio grow and what happens to the furniture on it", "expect": ["bakery.factory_customization"]}
 ]

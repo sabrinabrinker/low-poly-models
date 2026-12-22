@@ -91,6 +91,9 @@ counts or shaders, because no source describes them.
 8. **Correct, don't restart.** Fix the named fault on an approved model and compare it with
    the approved render. Never smooth or redesign the whole set.
 9. **Studio is the proof.** A render shows the look, not collision, scale or placement.
+10. **Buildings are art too.** Real roofs, windows, trim and planting at the furniture's level:
+    [building-standards.md](building-standards.md) (approved with the toy shop on 2026-12-22; each further building needs its own approval).
+    Boxes made of Parts are temporary and marked so.
 
 ## Cozy bakery: furniture and baked goods
 

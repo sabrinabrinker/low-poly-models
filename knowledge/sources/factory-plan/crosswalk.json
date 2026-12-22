@@ -1,0 +1,182 @@
+{
+ "about": "How master plan v2 maps into this graph. supplement.md is the user's plan, unchanged. Kinds: user_decision = Confirmed, project_rule = Recommended, heuristic = Tunable, deferred = Deferred, removed = an older idea the plan drops. The plan's outside sources are already in the plushie-factory and roblox notes.",
+ "scope": "cozy_bakery",
+ "ingested_on": "2026-12-22",
+ "heading": "Build a Plushie Factory: master plan v2",
+ "topic": "Plushie Factory game design",
+ "default_source": "MP2",
+ "lead_home": "factory_plan",
+ "sources": {
+  "MP2": "repo:knowledge/sources/factory-plan/supplement.md"
+ },
+ "official_checked": {
+  "on": "2026-12-22",
+  "claims": []
+ },
+ "entities": {
+  "factory_plan": {
+   "parent": "bakery.plushie_factory",
+   "links": [
+    [
+     "RELATES_TO",
+     "art.skill.gamedev"
+    ],
+    [
+     "RELATES_TO",
+     "art.brief"
+    ]
+   ],
+   "detail": "The current game design, v2.0 of 2026-12-21, stored unchanged as supplement.md; the living copy is docs/master-plan-v2.md in the build-a-plushie-factory folder, amended as v2.1 on 2026-12-22 (section 09A: shop colours, floors, signs, patio). It replaces the plan of 2026-12-20. How to read the claims below: user_decision is Confirmed by the user, project_rule is Recommended, heuristic is Tunable (a starting value to playtest, never a promise), deferred must not be built for the first release without a new decision, removed is an older idea that must not come back. When code, notes and plan disagree, the plan wins unless the user has decided something later."
+  },
+  "factory_loop": {
+   "parent": "bakery.factory_plan",
+   "links": [
+    [
+     "TESTED_BY",
+     "disc.factory-first-sale"
+    ]
+   ],
+   "detail": "Where money comes from and what it is for. Implemented so far: one recipe from buying to collecting the cash (disc.factory-first-sale)."
+  },
+  "factory_production": {
+   "parent": "bakery.factory_plan",
+   "links": [
+    [
+     "RELATES_TO",
+     "bakery.machinery"
+    ],
+    [
+     "IMPLEMENTED_BY",
+     "disc.factory-ledger"
+    ]
+   ],
+   "detail": "Two stations only. The workbench takes the materials, the machine takes the time."
+  },
+  "factory_recipes": {
+   "parent": "bakery.factory_plan",
+   "links": [
+    [
+     "RELATES_TO",
+     "bakery.plush_static"
+    ]
+   ],
+   "detail": "The plan's matrix of 23 groups and 30 outputs is a seed, not a final list. It names animals nobody has modelled (sheep, frog, duckling, panda, calf, turtle, bat, whale, axolotl, moth, dragon), while the queued shelf toys seal, piglet and hedgehog appear in no recipe: ask the user before modelling either."
+  },
+  "factory_market": {
+   "parent": "bakery.factory_plan",
+   "links": [],
+   "detail": "Physical stalls on the plaza, one rotation for everybody, a quota for each player."
+  },
+  "factory_products": {
+   "parent": "bakery.factory_plan",
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "disc.factory-ledger"
+    ]
+   ],
+   "detail": "A plushie is one record in one place. Implemented as one table entry with a state field (disc.factory-ledger)."
+  },
+  "factory_customers": {
+   "parent": "bakery.factory_plan",
+   "links": [
+    [
+     "TESTED_BY",
+     "disc.factory-first-sale"
+    ]
+   ],
+   "detail": "A sale and the pickup of its cash are two separate steps."
+  },
+  "factory_workers": {
+   "parent": "bakery.factory_plan",
+   "links": [
+    [
+     "RELATES_TO",
+     "bakery.plush_species"
+    ]
+   ],
+   "detail": "The approved walking bear, rabbit and fox are the workers. Only the teddy is uploaded and rigged so far."
+  },
+  "factory_building": {
+   "parent": "bakery.factory_plan",
+   "links": [
+    [
+     "RELATES_TO",
+     "art.furniture-physics"
+    ],
+    [
+     "RELATES_TO",
+     "bakery.furniture_layers"
+    ],
+    [
+     "RELATES_TO",
+     "bakery.scale_anchor"
+    ],
+    [
+     "RELATES_TO",
+     "bakery.factory_customization"
+    ]
+   ],
+   "detail": "The long-term goal of play. Studio modules for placement and colours exist already."
+  },
+  "factory_interface": {
+   "parent": "bakery.factory_plan",
+   "links": [],
+   "detail": "Station panels open at the station. Look rules stay in references/STYLE.md."
+  },
+  "factory_code": {
+   "parent": "bakery.factory_plan",
+   "links": [
+    [
+     "IMPLEMENTED_BY",
+     "disc.factory-ledger"
+    ],
+    [
+     "RELATES_TO",
+     "art.template"
+    ]
+   ],
+   "detail": "The way it was built is in disc.factory-ledger."
+  },
+  "factory_phases": {
+   "parent": "bakery.factory_plan",
+   "links": [
+    [
+     "RELATES_TO",
+     "art.skill.verify"
+    ],
+    [
+     "RELATES_TO",
+     "art.skill.gamedev"
+    ]
+   ],
+   "detail": "Against the phases of the roblox-game-dev skill: plan phase 1 covers skill phases 1 to 3, plan phases 2 and 3 are the vertical slice (3 to 4), plan 4 is production (5), plan 5 is QA to launch (6 to 8). Progress is in GAME.md of the game project."
+  },
+  "factory_scope": {
+   "parent": "bakery.factory_plan",
+   "links": [],
+   "detail": "Search hits here are prohibitions. An idea in this list is not a requirement, whatever an older document says."
+  },
+  "plushie_factory": {
+   "merge": "bakery.plushie_factory"
+  }
+ },
+ "claims": {
+  "FP51": {
+   "status": "implemented",
+   "by": "disc.factory-first-sale",
+   "note": "Played through in Studio on 2026-12-22, desktop and emulated phone. Rejoining and two players are not tested."
+  },
+  "FP39": {
+   "status": "refined",
+   "by": "bakery.factory_customization",
+   "note": "The shape stays fixed. Since 2026-12-22 the owner also colours it, lays its floors, names it and widens the patio."
+  },
+  "FP05": {
+   "status": "refined",
+   "by": "bakery.factory_customization",
+   "note": "Expansion now means patio columns first; larger shells stay a target."
+  }
+ },
+ "leads": {}
+}
