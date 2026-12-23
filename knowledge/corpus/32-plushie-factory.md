@@ -55,7 +55,7 @@ sources: repo:knowledge/sources/plushie-factory/supplement.md ; https://www.4gam
 tags: wall, floor, wallpaper, window, door, shop interior, environment, bakery
 leads: AL3: How calm must walls and floors be before every plushie stands out in every colour theme?
 
-The first shop, the toy shop, is approved and locked (bakery.architecture). Judge a wall or floor with plushies and furniture in front of it, never alone.
+USER, 2026-12-23, permanent (architectural visibility): walls, ceilings, roofs, windows and trim of the player's building stay visible whatever the camera's angle, zoom or position. No roof hiding, wall cutaway, transparency override or occlusion script; an obstructed camera moves or zooms closer instead. Window glass and the folding doors stay as designed. Future buildings must not hide walls or roofs automatically unless the user asks for it. This replaces the older rule that hid the roof for whoever is inside; how it is done: disc.building-visibility. The first shop, the toy shop, is approved and locked (bakery.architecture). Judge a wall or floor with plushies and furniture in front of it, never alone.
 [AD45 project_rule; AD] Walls and floors are warm, simple in outline and quiet in texture, so plushies and furniture stand out; the player may still make the shop bright or muted.
 [AD46 source_claim; AC-S3, AX1] Walls and floors may run from symbolic to realistic, but their brightness and grain are set so that they carry the furniture and characters in front of them.
 [AD47 source_claim; AX1, AX3] Modelled grass over the ground pattern hid the weeds players should pick, so the ground became a pattern with real blades only beside objects.
@@ -115,7 +115,7 @@ scope: cozy_bakery
 sources: repo:knowledge/sources/plushie-factory/supplement.md
 tags: material grammar, upholstery, painted wood, ceramic, metal, wicker, material_grammar, bakery
 
-The kit already does this: lowpoly/furnish.py gives timber one bevel segment with flat faces and a lighter edge line, cloth a padded curve with the pattern laid flat, wicker real coils with painted strands (values in disc.furniture-build).
+USER, 2026-12-22, permanent: fuller shapes must keep the structural logic of the material they show. Fabric is continuous flowing volume, never separately attached spheres or pillows; more cartoon must not cost recognising the material (rejected example and cure: disc.valance-one-cloth). The kit already does this: lowpoly/furnish.py gives timber one bevel segment with flat faces and a lighter edge line, cloth a padded curve with the pattern laid flat, wicker real coils with painted strands (values in disc.furniture-build).
 [AD27 project_rule; AD] Softness depends on the material: narrow bevels and straight parallel edges on wood, plump and yielding cloth, smooth profiles on ceramics, firm metal.
 [AD28 project_rule; AD] Wood: broad warm variation, soft readable grain along the plank, a restrained edge light, joints where they help. No photo scans, hard black grain, many knots or a flat beige.
 [AD29 project_rule; AD] Upholstery touches and presses into its frame, with broad matte tone and a readable pattern. No pillow on pillow, gaps, floating cushions, gloss or dense fibres.

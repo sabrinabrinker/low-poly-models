@@ -82,7 +82,10 @@ counts or shaders, because no source describes them.
    ones keep a convincing structure, so that both look like one set.
 4. **Each material has its own edge.** Wood: straight, narrow bevel, soft grain along the
    plank. Cloth: plump and pressed where it touches. Wicker: broad segments. Painted wood:
-   opaque and crisp, not shiny. Ceramic smooth, metal firm.
+   opaque and crisp, not shiny. Ceramic smooth, metal firm. **Fuller must stay true to the
+   material** (the user's permanent rule, 2026-12-22): fabric is one continuous, flowing
+   volume with folds that run on, never spheres or pillows set side by side. More cartoon
+   never costs recognising the material.
 5. **Personality within one world.** Each piece gets its own outline; shared scale, paint
    and edge rules hold the set together, not a repeated heart or bow.
 6. **The player decorates.** Versatile pieces, two free colours, finished backs and sides,
@@ -96,6 +99,18 @@ counts or shaders, because no source describes them.
     Boxes made of Parts are temporary and marked so.
 11. **One interface, one typeface.** Cream, cocoa, sage, strawberry and honey; the user's artwork
     with live text; Fredoka everywhere: [ui-standards.md](ui-standards.md).
+12. **Finished from every side** (the user's permanent asset standards, 2026-12-22). Every visible
+    surface, indoors and out, has a deliberate material: no flat single-tone wall, ceiling or
+    soffit. Parts meet cleanly: mitred, covered or let in, never crossing, floating or gaping. A
+    detailed outside gets an equally finished inside. Fabric accessories are made like fabric (a
+    bow is loops, knot, tails and a band). Textures stay neutral, so player colours still work.
+    Look from every angle a player can have, not only the promotional one.
+13. **Architecture is always visible** (the user's permanent rule, 2026-12-23). Walls, ceilings,
+    roofs, windows and trim stay visible at every camera angle, zoom and player position. No
+    roof hiding, wall cutaway, transparency override or occlusion script, in this and every
+    future building, unless the user asks for it. A camera in the way comes closer or moves.
+    So every inside, ceiling and roof is modelled to be seen, and every building brings the
+    unseen camera walls that stop the camera: [building-standards.md](building-standards.md).
 
 ## Cozy bakery: furniture and baked goods
 

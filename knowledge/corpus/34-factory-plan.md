@@ -98,7 +98,8 @@ sources: repo:knowledge/sources/factory-plan/supplement.md
 tags: market, store, shop rotation, stock, quota, refresh, factory_market, bakery
 
 Physical stalls on the plaza, one rotation for everybody, a quota for each player.
-[FP20 user_decision; MP2] Players walk to a Materials Store and a Furniture Store on a shared plaza; there is no remote shop.
+SUPERSEDED in part (user, 2026-12-22): the single Materials Store and its catalog gave way to four discovery-gated stands in a garden, bakery.market_proposal and bakery.market_garden. The rules below still count for them.
+[FP20 user_decision; MP2] Players walk to the market and to a Furniture Store; there is no remote shop. The Furniture Store has no place yet.
 [FP21 user_decision; MP2] Everyone sees the same rotation, and each player has their own quantity, so nobody can buy out somebody else.
 [FP22 project_rule; MP2] Basic materials are always for sale, so the first recipe can never be blocked.
 [FP23 project_rule; MP2] Changing servers during a rotation does not refill a player's quota.

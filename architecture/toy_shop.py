@@ -11,6 +11,8 @@ Groups, each one mesh per colour channel:
   WallFront, WallBack, WallPlusX, WallMinusX   named after Roblox's axes; the game hides
         the ones between a player inside and their camera
   Roof, Sign    everything above the walls; hidden for a player who is inside
+  OpenSign      plaque over the door; the game writes Open or Closed on it
+  DoorLeaf      one panel of the folding doors, three a side; DoorPull: its handle
   Inside*       one floor for the room per pattern
   Patio*, Lawn  one 6 x 12 column in front of the shop: bought, or not yet
   PatioSide     the edging that moves outwards when the patio grows
@@ -34,14 +36,17 @@ GZ = 11.3  # height of its eaves
 BAY = (-15.4, -7.9, 2.7, 7.9)  # display window x0 x1 z0 z1
 FLAT = (8.4, 15.0, 3.5, 8.5)
 SIDEWIN = (-6.0, 0.5, 3.9, 8.5)
+ATTIC = (-1.5, 1.5, 14.2, 17.2)  # high in both gable ends
 COLUMN, DEEP = 6.0, 12.0  # one patio column
+RAIL = (6.1, -15.6)  # folding doors: x of the outer hinge, y of their street face
+LEAF = (6.1 / 3, 0.2, 9.15, 3)  # width, thickness, height, panels a side
 PITCH_X = 48.0  # shop to shop along the street
 
 # What a player may colour. Everything in FIXED stays as painted.
 LOOKS = {
-    "coral": {"Wall": "#F4E3C1", "Inner": "#F7EBD3", "Panel": "#8DB79F", "Accent": "#7FAE95", "Timber": "#D9A76C", "Roof": "#C96F5F", "Awning": "#8DBB9E", "Curtain": "#F0B9B4", "Floor": "#D8AC7A", "Patio": "#D9CBB4"},
-    "slate": {"Wall": "#F0D9D0", "Inner": "#E9E3F0", "Panel": "#B9A3D8", "Accent": "#B9656F", "Timber": "#8A5A3C", "Roof": "#6F8296", "Awning": "#D98C92", "Curtain": "#8E9FD6", "Floor": "#B98A66", "Patio": "#B9BCC4"},
-    "moss": {"Wall": "#F6EBD3", "Inner": "#F3E2B8", "Panel": "#D9A76C", "Accent": "#D79A4A", "Timber": "#A9623F", "Roof": "#6F9377", "Awning": "#EBC46C", "Curtain": "#93BC97", "Floor": "#E3C08D", "Patio": "#CFA58A"},
+    "coral": {"Wall": "#F4E3C1", "Inner": "#F7EBD3", "Ceiling": "#E3BB88", "Panel": "#8DB79F", "Accent": "#7FAE95", "Timber": "#D9A76C", "Roof": "#C96F5F", "Awning": "#8DBB9E", "Curtain": "#F0B9B4", "Floor": "#D8AC7A", "Patio": "#D9CBB4"},
+    "slate": {"Wall": "#F0D9D0", "Inner": "#E9E3F0", "Ceiling": "#A9744F", "Panel": "#B9A3D8", "Accent": "#B9656F", "Timber": "#8A5A3C", "Roof": "#6F8296", "Awning": "#D98C92", "Curtain": "#8E9FD6", "Floor": "#B98A66", "Patio": "#B9BCC4"},
+    "moss": {"Wall": "#F6EBD3", "Inner": "#F3E2B8", "Ceiling": "#C98F5C", "Panel": "#D9A76C", "Accent": "#D79A4A", "Timber": "#A9623F", "Roof": "#6F9377", "Awning": "#EBC46C", "Curtain": "#93BC97", "Floor": "#E3C08D", "Patio": "#CFA58A"},
 }
 FIXED = {"Trim": "#FCF5E6", "Thread": "#E7A0A5", "Stone": "#CFC2AE", "Metal": "#5C5550", "Lamp": "#FFE9AE", "Leaf": "#86B45F", "LeafDark": "#55813F", "Tile": "#FBF1DF", "Joint": "#A08A72",
          "Rose": "#EE9FA6", "Butter": "#F2CF73", "White": "#FFF8EA", "Lilac": "#B9A3D8", "Soil": "#7D5A43", "Path": "#D9CBB4", "Grout": "#B9A88F", "Grass": "#9CC070", "Bark": "#A67B55",
@@ -76,19 +81,19 @@ def wall(b, wide, deep, holes, door=None, yaw=0):
     x = wide / 2
     b.use("Wall").siding(-x, x, 1.3, H, -deep, holes)
     hall = x - T
-    b.use("Panel").sheet_wall(-hall, hall, 0.35, 3.1, -deep + T - 0.06, holes, tile="beadboard")
+    b.use("Panel").sheet_wall(-hall, hall, 0.35, 3.1, -deep + T - 0.06, [h for h in holes if h[2] < 2.5], tile="beadboard")  # runs on below every window
     b.use("Inner").sheet_wall(-hall, hall, 3.1, H, -deep + T, holes)
-    gaps = [(-hall, hall)]
-    for h in holes:
-        if h[2] < 3.1:
+    # Rail and skirting break only at the door.
+    for (d, t, z), look in (((0.24, 0.3, 3.0), {}), ((0.2, 0.5, 0), {"low": 0.76})):
+        gaps = [(-hall, hall)]
+        for h in holes:
             if h is door:
-                h = (h[0] - 0.7, h[1] + 0.7)
-            gaps = [g for a, c in gaps for g in (((a, h[0]), (h[1], c)) if a < h[0] and h[1] < c else ((a, c),))]
-    for a, c in gaps:
-        if c - a > 0.1:
-            b.use("Trim").board((c - a, 0.24, 0.3), ((a + c) / 2, -deep + T - 0.02, 3.0), bevel=0.06).coat()
-            b.board((c - a, 0.2, 0.5), ((a + c) / 2, -deep + T - 0.02, 0), bevel=0.05).coat(0.76)
-    b.use("Timber").board((wide - 0.1, T + 0.24, 0.55), (0, -deep + T / 2, H - 0.45), bevel=0.08, row=2)
+                gaps = [g for a, c in gaps for g in (((a, h[0] - 0.7), (h[1] + 0.7, c)) if a < h[0] and h[1] < c else ((a, c),))]
+        for a, c in gaps:
+            if c - a > 0.1:
+                b.use("Trim").board((c - a, d, t), ((a + c) / 2, -deep + T - 0.02, z), bevel=0.06 if z else 0.05)
+                b.coat(*look.values())
+    b.use("Timber").board((wide - 0.1, T + 0.38, 0.55), (0, -deep + T / 2 + 0.07, H - 0.45), bevel=0.08, row=2)
     # Stone foot: big cushioned blocks, broken by the doorway.
     b.use("Stone")
     runs = [(-x - 0.2, -DOOR / 2 - 1.0), (DOOR / 2 + 1.0, x + 0.2)] if not yaw else [(-x - 0.2, x + 0.2)]
@@ -147,24 +152,9 @@ def wall_front(look, glass):
     b.use("Timber")
     for s in (-1, 1):
         b.board((1.0, 1.3, 10.0), (s * (DOOR / 2 + 0.5), FRONT + 0.3, 0), bevel=0.12, row=1 + s)
-    b.board((DOOR + 2.6, 1.4, 0.9), (0, FRONT + 0.3, 9.55), bevel=0.13, row=2)
-    # Folded shop doors standing open against the posts, glazed above a panel.
-    for s in (-1, 1):
-        m = b.mark()
-        for leaf, dx in ((0, 0.0), (1, 0.26)):
-            w, h, t = 1.95, 9.2, 0.2
-            b.use("Accent")
-            for e in (-1, 1):
-                b.board((0.36, t, h), (e * (w / 2 - 0.18), dx, 0.12), bevel=0.05).coat(0.80, thin=0.09)
-            for z, hh in ((0.12, 0.6), (3.2, 0.42), (h - 0.38, 0.5)):
-                b.board((w - 0.6, t - 0.02, hh), (0, dx, z), bevel=0.05).coat(0.80, thin=0.09)
-            b.board((w - 0.66, 0.1, 2.6), (0, dx, 0.66), bevel=0).coat(0.70)
-            b.use("Trim").board((0.12, 0.12, h - 3.9), (0, dx, 3.6), bevel=0).coat(0.86)
-            b.board((w - 0.66, 0.12, 0.12), (0, dx, 6.2), bevel=0).coat(0.86)
-        b.place(m, Matrix.Translation((s * (DOOR / 2 + 0.52), FRONT - 1.35, 0)) @ Matrix.Rotation(math.radians(90 * s), 4, "Z"))
-        glass.append((s * (DOOR / 2 + 0.52), FRONT - 1.35, 6.2, 1.3, 0.05, 5.2, 90))
-        b.use("Metal").p.sphere(r=0.17, detail=1, at=(s * (DOOR / 2 + 0.24), FRONT - 2.05, 4.2), color="").smooth()
-        b.tone(lambda co, n: 0.75 + 0.2 * n.z)
+    b.board((DOOR + 2.6, 1.4, 1.15), (0, FRONT + 0.3, 9.55), bevel=0.13, row=2)  # its top edge ends inside the wall plate: an edge that looks up catches the sun as a white line
+    # The rail the folding doors hang from; the doors are groups of their own.
+    b.board((2 * RAIL[0] + 0.5, 0.42, 0.24), (0, RAIL[1] + 0.12, 9.33), bevel=0.06, row=1)
 
     # Display bay: panelled counter, corner posts, shallow deck for plushies.
     x0, x1, z0, z1 = BAY
@@ -183,11 +173,11 @@ def wall_front(look, glass):
         a = x0 - 0.4 + (wide + 0.8) * (i + 0.5) / 3
         p.box(((wide + 0.8) / 3 - 0.06, out + 0.62, 0.62), (a, FRONT - out / 2 + 0.02, 0), color="").bevel(0.12)
         b.tone(lambda co, q: 0.66 + 0.22 * max(0, q.z))
-    b.use("Timber").board((wide + 1.0, out + 1.35, 0.34), (mid, FRONT - out / 2 + 0.42, z0 - 0.32), bevel=0.09, row=1)
+    b.use("Timber").board((wide + 1.0, out + 0.95, 0.34), (mid, FRONT - out / 2 + 0.22, z0 - 0.32), bevel=0.09, row=1)
     b.use("Trim")
     for xx in (x0 + 0.02, x1 - 0.02):
         b.board((0.42, 0.42, z1 - z0 + 0.1), (xx, yf + 0.12, z0), bevel=0.08).coat()
-        b.board((0.42, 1.0, z1 - z0 + 0.1), (xx, FRONT + 0.32, z0), bevel=0.07).coat()
+        b.board((0.42, 0.88, z1 - z0 + 0.1), (xx, FRONT + 0.26, z0), bevel=0.07).coat()
         b.board((0.16, out, 0.2), (xx, FRONT - out / 2, 6.45), bevel=0).coat(0.86)
         glass.append((xx, FRONT - out / 2, (z0 + z1) / 2, out, 0.05, z1 - z0, 90))
     for i in (1, 2):
@@ -217,8 +207,11 @@ def wall_front(look, glass):
         b.flower((fx - fw / 2 + 0.35 + (fw - 0.7) * i / 11, FRONT - 0.95 + 0.42 * (i % 2), 2.9), 0.33, c, "Butter" if c != "Butter" else "Timber", lean=(rng.uniform(-0.3, 0.3), -0.25), stem=0.55 + 0.25 * (i % 2))
 
     # Curtains behind both windows; the display deck stays free in front of them.
-    for q in (BAY, FLAT):
-        b.curtain(*q, FRONT + T, look=1)
+    # Indoors the bay lines up with the other windows: same rail, same rod, same hems. The
+    # deck lies lower than the rail, so the rail runs on in front of it.
+    b.use("Panel").board((BAY[1] - BAY[0], 0.08, 0.5), ((BAY[0] + BAY[1]) / 2, FRONT + T - 0.13, BAY[2] - 0.05), bevel=0).coat(0.8)  # its back, seen from the street
+    b.curtain(BAY[0], BAY[1], FLAT[2], FLAT[3], FRONT + T, look=1, part=0.29, drop=1.5)
+    b.curtain(*FLAT, FRONT + T, look=1)
 
     # Awnings: the same cloth, deeper over the bay.
     b.awning(BAY[0] - 0.75, BAY[1] + 0.75, FRONT - 0.1, 9.75, 3.7, 1.55, 9, ("Awning", "White"))
@@ -246,8 +239,55 @@ def lantern(b, at, s=1.0):
 # ---- roof -------------------------------------------------------------------
 
 
+def rake(b, channel, at, end, thick, top, low, bevel, line=None):
+    """One board that climbs a gable and comes down again, mitred at the peak and cut
+    upright at both ends. at(along, z) -> point; top, low: its edges above the roof's own
+    line (the main roof's unless line is given)."""
+    line = line or main_z
+    mid, half = (top + low) / 2, (top - low) / 2
+    a, c = Vector(at(0, 0)), Vector(at(1, 0))
+    side = (c - a).cross(Vector((0, 0, 1)))
+    b.use(channel).beam([(at(x, line(x) + mid), thick, half) for x in (-end, 0, end)], side, (0, 0, 1), bevel=bevel).coat()
+
+
+def soffit(b, z, x0, x1, y0, y1, along, parts):
+    """Boards under a roof's overhang, so its underside is not one flat tone. z(x, y): height."""
+    b.use("Timber")
+    p0, p1 = (x0, x1) if along == "x" else (y0, y1)
+    for i in range(parts):
+        a, c = p0 + (p1 - p0) * i / parts + 0.02, p0 + (p1 - p0) * (i + 1) / parts - 0.02
+        V = [(a, y0), (c, y0), (c, y1), (a, y1)] if along == "x" else [(x0, a), (x0, c), (x1, c), (x1, a)]
+        u = b.rng.random() * 0.2
+        b.raw([(x, y, z(x, y)) for x, y in V], [(0, 1, 2, 3)], [u, u + abs(c - a) / 14, u + abs(c - a) / 14, u], [0.12, 0.12, 0.88, 0.88], out=(0, 0, -1), tile=f"board{i % 2}")
+
+
+def ceiling(b, zr, wide=1.56, groove=0.05, low=0.61):
+    """Broad boards under the main roof, laid along the ridge over the rafters: quiet
+    grain, staggered joints and a soft V between two boards. A channel of its own."""
+    x1, y1 = W / 2 - 0.3, D / 2 - T - 0.1
+    n = round(y1 / wide)
+    b.use("Ceiling")
+    for s in (-1, 1):
+        for i in range(n):
+            a, c = y1 * i / n, y1 * (i + 1) / n
+            x, k = -x1, i + (2 if s > 0 else 0)
+            while x < x1 - 0.05:
+                L = (9.0, 12.0, 7.0)[k % 3] * (0.55 if x == -x1 and i % 2 else 1)
+                d = x1 if x + L > x1 - 2.5 else x + L
+                q = lambda u, v, deep: (u, s * v, main_z(v) - low + deep)
+                g = groove
+                V = [q(x, a, g), q(d, a, g), q(d, c, g), q(x, c, g), q(x + g, a + g, 0), q(d - g, a + g, 0), q(d - g, c - g, 0), q(x + g, c - g, 0)]
+                u0 = b.rng.uniform(0.62, 0.78)  # each board a little lighter or darker, one or two soft grain lines
+                v0 = b.rng.choice((0.03, 0.20, 0.27, 0.50, 0.66))
+                b.raw(V[4:], [(0, 1, 2, 3)], [u0, u0 + 0.10, u0 + 0.10, u0], [v0, v0 + 0.02, v0 + 0.28, v0 + 0.26], out=(0, 0, -1), tile="wood")
+                t = b.rng.uniform(0.40, 0.48)
+                b.raw(V, [(e, (e + 1) % 4, 4 + (e + 1) % 4, 4 + e) for e in range(4)], [t - 0.08] * 4 + [t + 0.14] * 4, out=(0, 0, -1))
+                x, k = d, k + 1
+    b.use("Timber").board((2 * x1 - 0.2, 0.56, 0.36), (0, 0, zr - 0.78), bevel=0.07, row=0)  # ridge board, where both sides meet
+
+
 def roof(look, glass):
-    b = arch.Build("Roof", pick(look, "Roof Timber Wall Inner Trim Accent Stone Thread Metal Lamp"), seed=6)
+    b = arch.Build("Roof", pick(look, "Roof Timber Ceiling Wall Inner Trim Accent Stone Thread Metal Lamp"), seed=6)
     p = b.p
     half = W / 2 + SIDE
     ye, zr = D / 2 + OVER, main_z(0)
@@ -267,30 +307,51 @@ def roof(look, glass):
     b.tone(lambda co, n: 0.62, lambda co: 0.24)
     for s in (-1, 1):  # fascia along the eaves, barge boards up the gable ends
         b.use("Trim")
-        for a, c in ([(-half, half)] if s > 0 else [(-half, 0.7 - GH), (GH - 0.7, half)]):
+        for a, c in ([(-half, half)] if s > 0 else [(-half, 1.0 - GH), (GH - 1.0, half)]):
             b.board((c - a, 0.24, 0.72), ((a + c) / 2, s * (ye + 0.04), main_z(ye) - 0.62), bevel=0.07).coat()
-        for t in (-1, 1):
-            a, c = Vector((s * (half + 0.02), t * (ye + 0.1), main_z(ye) - 0.22)), Vector((s * (half + 0.02), 0, zr - 0.15))
-            b.beam([(a, 0.17, 0.5), (c, 0.17, 0.5)], (1, 0, 0), Vector((0, -t * PITCH, 1)).normalized(), bevel=0.08).coat()
+        rake(b, "Trim", lambda y, z: (s * (half + 0.02), y, z), ye + 0.2, 0.17, 0.50, -0.62, 0.08)
 
     def seen(q):  # main shingles that the entrance gable does not cover
         return not (q.y < 0 and abs(q.x) < GH - 0.4 and gable_z(q.x) > q.z + 0.5)
 
+    # Where the two roofs meet, their shingles end in one clean valley.
+    dip = lambda x: (gable_z(x) - H - 0.45) / PITCH - D / 2
+    fall = [((0, dip(0), 0), (s * GP / PITCH, 1, 0)) for s in (-1, 1)] + [((0, 0, 0), (1, 0, 0))]
+    m = b.mark()
     b.use("Roof").shingles((-half, -ye - 0.18, main_z(ye) - 0.13), (1, 0, 0), up, 2 * half, slope + 0.1, keep=seen, k=5)
+    b.carve(m, fall + [((s * (GH - 0.6), 0, 0), (1, 0, 0)) for s in (-1, 1)], lambda c: abs(c.x) < GH - 0.6 and c.y < dip(c.x))
     b.shingles((half, ye + 0.18, main_z(ye) - 0.13), (-1, 0, 0), Vector((0, -1, PITCH)).normalized(), 2 * half, slope + 0.1, k=4)
-    b.ridge((-half - 0.1, 0, zr - 0.28), (half + 0.1, 0, zr - 0.28), r=0.85)
+    b.ridge((0.25 - half, 0, zr - 0.28), (half - 0.12, 0, zr - 0.28), r=0.85, pitch=PITCH, rest=0.28)
+    for s in (-1, 1):  # the last cap sits on the tips of the barge boards
+        b.ridge((s * (half + 0.2), 0, zr - 0.28), (s * (half - 0.25), 0, zr - 0.28), r=0.85, pitch=PITCH, rest=0.78, sink=0.12)
 
     # Gable ends of the main roof.
     for yaw in (90, -90):
         m = b.mark()
         width = lambda z: max(0.0, (main_z(0) - 0.5 - z) / PITCH)
-        b.use("Wall").siding(-D / 2, D / 2, H, zr - 0.5, -W / 2, top=width)
-        b.use("Inner").raw([(-D / 2, -W / 2 + 0.3, H), (D / 2, -W / 2 + 0.3, H), (0, -W / 2 + 0.3, zr - 0.6)], [(0, 1, 2)], [0.8, 0.8, 0.7], out=(0, 1, 0))
-        b.window(-1.5, 1.5, 14.2, 17.2, -W / 2, 2, 2, deep=0.7)
-        b.use("Lamp").raw([(-1.5, -W / 2 - 0.2, 14.2), (1.5, -W / 2 - 0.2, 14.2), (1.5, -W / 2 - 0.2, 17.2), (-1.5, -W / 2 - 0.2, 17.2)], [(0, 1, 2, 3)], [0.62, 0.62, 0.8, 0.8], out=(0, -1, 0))
-        b.place(m, Matrix.Rotation(math.radians(yaw), 4, "Z"))
+        b.use("Wall").siding(-D / 2, D / 2, H, zr - 0.5, -W / 2, [ATTIC], top=width)
+        rake(b, "Trim", lambda x, z: (x, -W / 2 - 0.13, z), D / 2 + 0.1, 0.17, -0.50, -1.02, 0.04)  # covers the boards' ends under the roof
+        # Indoors the same beadboard as the wall panelling, board above board, in the wall's own colour.
+        y, wall_end = -W / 2 + 0.3, D / 2 - T
+        step = 2 * wall_end / math.ceil(2 * wall_end / 3.2)
+        lid = lambda x: main_z(x) - 0.58
+        x0, x1, z0, z1 = ATTIC
+        end = D / 2 - 0.2
+        cuts = sorted({-end, end, x0, x1, 0.0} | {q for i in range(-9, 10) if -end < (q := -wall_end + step * (i + 9 - 1)) < end})
+        for a, c in zip(cuts, cuts[1:]):
+            col = math.floor(((a + c) / 2 + wall_end) / step)
+            u = lambda x, col=col: (x + wall_end) / step - col
+            for low, high in ([(H, z0), (z1, None)] if x0 < (a + c) / 2 < x1 else [(H, None)]):
+                V = [(a, y, low), (c, y, low), (c, y, high or lid(c)), (a, y, high or lid(a))]
+                b.use("Inner").raw(V, [(0, 1, 2, 3)], [u(q[0]) for q in V], [0.24 + 0.5 * (q[2] - H) / (zr - H) for q in V], out=(0, 1, 0), tile="beadboard")
+        rake(b, "Trim", lambda x, z: (x, y + 0.07, z), end, 0.09, -0.55, -0.98, 0.04)
+        panes = []  # a real opening: one frame, one set of bars and one pane, the same from both sides
+        b.window(*ATTIC, -W / 2, 2, 2, deep=0.7, glass=panes)
+        turn(b, m, yaw, glass, panes)
 
     # Entrance gable: runs back into the main slope.
+    into = ((0, 0, main_z(0) - 0.25), (0, -PITCH, 1))  # inside the thickness of the main roof's front slope
+    m = b.mark()
     peak = gable_z(0)
     back = -(D / 2 - (peak - H - 0.45) / PITCH) + 0.6
     x1 = GH
@@ -299,7 +360,7 @@ def roof(look, glass):
     p.loft([[(x, y, z) for x, z in c] + [(x, y, z - 0.34) for x, z in reversed(c)] for y in (GY, back)], color="")
     b.tone(0.30)
     b.use("Timber")
-    p.loft([[(x * 0.985, y, z - 0.34) for x, z in c] + [(x * 0.985, y, z - 0.54) for x, z in reversed(c)] for y in (GY + 0.12, back)], color="")
+    p.loft([[(x * 0.985, y, z - 0.34) for x, z in c] + [(x * 0.985, y, z - 0.54) for x, z in reversed(c)] for y in (GY + 0.01, back)], color="")
     b.tone(lambda co, n: 0.62, lambda co: 0.24)
     run = math.hypot(GH, GH * GP)
     above = lambda q: q.z > main_z(q.y) - 0.5
@@ -310,31 +371,37 @@ def roof(look, glass):
             b.use("Roof").shingles((start.x, back, start.z), (0, -1, 0), u, back - GY + 0.1, run + 0.1, keep=above, k=5)
         else:
             b.use("Roof").shingles((start.x, GY - 0.1, start.z), (0, 1, 0), u, back - GY + 0.1, run + 0.1, keep=above, k=5)
-        # Scalloped barge board, like the pinked edge of a cloth.
+        lip = [(start.x - s * q, y, start.z + GP * q) for q, y in ((0, GY - 0.05), (0.7, GY - 0.05), (0.7, back), (0, back))]
+        b.raw(lip, [(0, 1, 2, 3)], [0.3] * 4, out=(0, 0, -1))  # the lowest row overhangs: close it from below
+        # Scalloped barge board, like the pinked edge of a cloth; both are mitred at the peak.
         k = 7
-        L = run + 0.42
-        pts = [(0.0, 0.62), (L, 0.62), (L, 0.05)]
+        L, low = run + 0.42, -0.03
+        pts = [(0.0, 0.62), (L + 0.8, 0.62), (L + 0.8, low), (L, low)]
         for i in range(k):
             a = L - L * i / k
-            pts += [(a - L / k * q, 0.05 - 0.36 * math.sin(math.pi * q)) for q in (0.2, 0.5, 0.8)] + [(a - L / k, 0.05)]
-        b.use("Trim").cutout(pts[:-1] + [(0.0, 0.05)], 0.26, bevel=0.05)
+            pts += [(a - L / k * q, low - 0.34 * math.sin(math.pi * q)) for q in (0.2, 0.5, 0.8)] + [(a - L / k, low)]
+        edge = b.mark()
+        b.use("Trim").cutout(pts[:-1] + [(0.0, low)], 0.26, bevel=0.05)
         b.coat(0.84, 0.99, thin=0.09)
         ang = math.degrees(math.atan(GP))
-        m = b.mark()
         new = {v for f in p.last for v in f.verts}
         flip = Matrix.Scale(-1, 4, (1, 0, 0)) if s > 0 else Matrix.Identity(4)
         M = flip @ Matrix.Translation((-GH - 0.25, GY - 0.12, GZ - 0.62)) @ Matrix.Rotation(math.radians(-ang), 4, "Y")
         bmesh.ops.transform(p.bm, matrix=M, verts=list(new))
         if s > 0:
             bmesh.ops.reverse_faces(p.bm, faces=p.last)
+        b.cut_below(edge, (0, 0, 0), (s, 0, 0))
     b.use("Trim").p.cylinder(r=0.62, h=0.34, sides=16, at=(0, GY + 0.04, peak - 0.42), rot=(90, 0, 0), color="").bevel(0.08)
     b.tone(lambda co, n: 0.84 - 0.12 * n.y)
-    b.use("Roof").ridge((0, GY - 0.15, peak - 0.30), (0, back + 0.4, peak - 0.30), r=0.74)
-    b.use("Timber").turned([(0.16, -0.7, 0.7), (0.24, -0.2, 0.8), (0.17, 0.2, 0.8), (0.34, 0.75, 0.95), (0.36, 1.0, 0.98), (0.20, 1.35, 0.9), (0.0, 1.45, 0.98)], (0, GY - 0.1, peak + 0.2), sides=10)
+    b.use("Roof").ridge((0, GY + 0.25, peak - 0.30), (0, back + 0.4, peak - 0.30), r=0.74, pitch=GP, rest=0.30)
+    b.ridge((0, GY - 0.23, peak - 0.30), (0, GY + 0.35, peak - 0.30), r=0.74, pitch=GP, rest=0.75, sink=0.12)
+    b.cut_below(m, *into)  # nothing of this gable hangs in the room
+    b.use("Timber").turned([(0.20, 0.14, 0.7), (0.17, 0.24, 0.8), (0.34, 0.75, 0.95), (0.36, 1.0, 0.98), (0.20, 1.35, 0.9), (0.0, 1.45, 0.98)], (0, GY - 0.1, peak + 0.2), sides=10)
     # Its face: boards above a head beam on two posts' brackets.
     yf = GY + 1.45
     b.use("Wall").siding(-GH, GH, 10.9, peak - 0.6, yf, top=lambda z: max(0.0, (peak - 0.55 - z) / GP))
     b.use("Inner").raw([(-GH + 0.3, yf + 0.25, 10.9), (GH - 0.3, yf + 0.25, 10.9), (0, yf + 0.25, peak - 0.6)], [(0, 1, 2)], [0.7] * 3, out=(0, 1, 0))
+    rake(b, "Trim", lambda x, z: (x, yf - 0.13, z), GH - 0.55, 0.17, -0.48, -0.98, 0.04, gable_z)  # as on the main gables
     b.use("Timber").board((2 * GH - 1.0, 0.62, 0.8), (0, yf - 0.02, 10.35), bevel=0.1, row=2)
     b.use("Trim").board((2 * GH - 1.9, 0.4, 0.95), (0, yf + 0.02, 9.5), bevel=0.08).coat()
     b.use("Timber")
@@ -344,8 +411,8 @@ def roof(look, glass):
         b.beam([((s * (GH - 0.85), y, z), 0.2, 0.24) for y, z in arc], (1, 0, 0), (0, 0.6, 0.8), bevel=0.05, row=0)
 
     for s in (-1, 1):  # lanterns under the ends of the head beam, clear of the doorway
-        b.use("Metal").board((0.09, 0.09, 0.7), (s * 6.55, yf - 0.1, 8.95), bevel=0).coat(0.6)
-        lantern(b, (s * 6.55, yf - 0.1, 7.45), 1.05)
+        b.use("Metal").board((0.09, 0.09, 0.7), (s * 6.65, yf - 0.1, 8.95), bevel=0).coat(0.6)
+        lantern(b, (s * 6.65, yf - 0.1, 7.45), 1.05)
     # Button window: a turned rim and four round panes.
     zc = 15.55
     ring = lambda ro, ri, d, u: p.lathe([(ri, 0), (ro - 0.06, 0), (ro, 0.08), (ro, d - 0.1), (ro - 0.12, d), (ri + 0.12, d), (ri, d - 0.12), (ri, 0.001)], sides=24, at=(0, yf, zc), rot=(90, 0, 0), color="").smooth() and b.tone(u)
@@ -364,11 +431,13 @@ def roof(look, glass):
     cx, cy = 11.4, -3.6
     base = main_z(cy)
     b.use("Stone")
+    m = b.mark()
     for i in range(-1, 3):
         for j, (dx, w) in enumerate(((-0.62, 1.2), (0.62, 1.2)) if i % 2 else ((-0.9, 0.66), (0.36, 1.8))):
             p.box((w, 2.4, 1.12), (cx + dx, cy, base - 2.3 + i * 1.15), color="").bevel(0.1)
             t = b.rng.uniform(0.6, 0.74)
             b.tone(lambda co, n, t=t: t + 0.2 * max(0, n.z))
+    b.cut_below(m, *into)  # the stack ends in the roof, not under the ceiling
     b.use("Metal").board((2.95, 0.3, 0.34), (cx, cy - 1.28, main_z(cy - 1.28) + 0.16), bevel=0.06).coat(0.86)  # flashing
     z = base + 1.15
     b.use("Timber").turned([(1.62, 0, 0.55), (1.72, 0.10, 0.9), (1.72, 0.42, 0.9), (1.55, 0.55, 0.98), (1.1, 0.56, 0.4)], (cx, cy, z), sides=22)
@@ -380,8 +449,21 @@ def roof(look, glass):
     b.tone(lambda co, n: 0.62 + 0.36 * max(0.0, math.hypot(co.x - cx, co.y - cy) - 1.14) / 0.13)
     b.use("Timber").turned([(1.1, 2.72, 0.4), (1.58, 2.74, 0.6), (1.72, 2.86, 0.9), (1.72, 3.18, 0.9), (1.56, 3.32, 0.98), (0.72, 3.34, 0.9), (0.62, 3.1, 0.1), (0, 3.08, 0.05)], (cx, cy, z), sides=22)
 
-    # Two open trusses, for whoever looks up from the street.
+    ceiling(b, zr)
+    under = lambda x, y: main_z(y) - 0.58
+    for s in (-1, 1):
+        for t in (-1, 1):
+            soffit(b, under, *sorted((s * (W / 2 + 0.28), s * (half - 0.16))), *sorted((0, t * (ye - 0.14))), "y", 2)
+        soffit(b, under, -W / 2 - 0.2, W / 2 + 0.2, *sorted((s * (D / 2 + 0.05), s * (ye - 0.12))), "x", 4)
+        for y0, y1 in ((GY + 0.03, yf - 0.3), (yf + 0.27, FRONT)):
+            soffit(b, lambda x, y: peak - 0.56 - (peak - GZ) * abs(x) / (GH * 0.985), *sorted((0, s * (GH * 0.985 - 0.05))), y0, y1, "x", 2)
+
+    # Boards that close the line between the ceiling and the walls below it.
     b.use("Timber")
+    for s in (-1, 1):
+        b.board((W - 2 * T + 0.1, 0.3, 0.9), (0, s * (D / 2 - T - 0.25), H - 0.02), bevel=0.06, row=1 + s)  # its top edge ends inside the roof, for the same reason
+
+    # Two open trusses, for whoever looks up from the street.
     for x in (-9.5, 9.5):
         b.board((0.5, D - 1.0, 0.6), (x, 0, H - 0.1), bevel=0, row=1)
         b.board((0.5, 0.5, zr - H - 1.0), (x, 0, H + 0.4), bevel=0, row=0)
@@ -392,6 +474,7 @@ def roof(look, glass):
 
 BOARD = (0.0, 12.53, 4.7, 1.18)  # centre x, centre z, half width, half height
 FACE = GY + 1.45  # street face of the entrance gable
+PLAQUE = (0.0, FACE - 0.24, 9.95)  # Open or Closed, on the board over the door
 
 
 def sign(look, glass):
@@ -416,6 +499,70 @@ def sign(look, glass):
         b.use("Metal").p.sphere(r=0.11, detail=1, at=(cx + s * (sw - 0.52), FACE - 0.96, cz), color="").smooth()
         b.tone(lambda co, q: 0.75 + 0.2 * q.z)
     return b.finish()
+
+
+def open_sign(look, glass):
+    """A small empty plaque on the board over the door: the game writes Open or Closed."""
+    b = arch.Build("OpenSign", pick(look, "Trim Accent Metal"), seed=9)
+    x, y, z = PLAQUE
+    ring = lambda w, h: [(math.copysign(abs(math.cos(t)) ** 0.45, math.cos(t)) * w, math.copysign(abs(math.sin(t)) ** 0.6, math.sin(t)) * h) for t in (math.tau * (i + 0.5) / 20 for i in range(20))]
+    for ch, w, h, dy, base in (("Accent", 1.72, 0.50, 0.0, 0.72), ("Trim", 1.58, 0.38, -0.12, 0.88)):
+        b.use(ch).cutout(ring(w, h), 0.16, at=(x, y + dy, z), bevel=0.05)
+        b.coat(base, 0.99, thin=0.09)
+    for s in (-1, 1):
+        b.use("Metal").p.sphere(r=0.07, detail=1, at=(x + s * 1.36, y - 0.2, z), color="").smooth()
+        b.tone(lambda co, q: 0.75 + 0.2 * q.z)
+    return b.finish()
+
+
+# ---- folding doors ----------------------------------------------------------
+
+
+def door_leaf(look, glass):
+    """One panel, the same from both sides: glazed above, panelled below, hinges at its +x edge."""
+    b = arch.Build("DoorLeaf", pick(look, "Accent Trim Metal"), seed=3)
+    w, t, h, _ = LEAF
+    w -= 0.03
+    b.use("Accent")
+    for e in (-1, 1):
+        b.board((0.38, t, h), (e * (w / 2 - 0.19), 0, 0.12), bevel=0.05).coat(0.80, thin=0.09)
+    for z, hh in ((0.12, 0.6), (3.2, 0.42), (h - 0.38, 0.5)):
+        b.board((w - 0.64, t - 0.02, hh), (0, 0, z), bevel=0.05).coat(0.80, thin=0.09)
+    b.board((w - 0.7, 0.08, 2.6), (0, 0, 0.66), bevel=0).coat(0.70)
+    b.board((w - 1.06, 0.15, 1.9), (0, 0, 1.0), bevel=0.05).coat(0.80, thin=0.09)
+    b.use("Trim").board((0.12, 0.12, h - 3.9), (0, 0, 3.6), bevel=0).coat(0.86)
+    b.board((w - 0.7, 0.12, 0.12), (0, 0, 6.2), bevel=0).coat(0.86)
+    b.use("Metal")
+    for z in (1.2, 4.6, 8.0):
+        b.p.cylinder(r=0.085, h=0.5, sides=6, at=(w / 2 + 0.01, 0, z), color="")
+        b.tone(0.8)
+    return b.finish()
+
+
+def door_pull(look, glass):
+    """Round knobs on both faces, at the free edge (-x) of the third panel."""
+    b = arch.Build("DoorPull", pick(look, "Metal"), seed=3)
+    for s in (-1, 1):
+        b.use("Metal").p.sphere(r=0.17, detail=1, at=(-LEAF[0] / 2 + 0.24, s * 0.2, 4.2), color="").smooth()
+        b.tone(lambda co, n: 0.75 + 0.2 * n.z)
+    return b.finish()
+
+
+def door_poses(k):
+    """Where the six panels stand: [(side, number, matrix)], k 0 closed .. 1 folded away.
+    The pins sit on the faces that meet, so folded panels lie flat against each other.
+    The game does the same sums in src/shared/Rules/Doors.luau."""
+    out = []
+    w, t, _, n = LEAF
+    for side in (-1, 1):
+        M = Matrix.Identity(4)
+        for i in range(n):
+            pin = Vector((side * (RAIL[0] - i * w), RAIL[1] + (t if i % 2 else 0), 0))
+            turn = side * (90 if i == 0 else -180 if i % 2 else 180) * k
+            M = M @ Matrix.Translation(pin) @ Matrix.Rotation(math.radians(turn), 4, "Z") @ Matrix.Translation(-pin)
+            home = Matrix.Translation((side * (RAIL[0] - (i + 0.5) * w), RAIL[1] + t / 2, 0)) @ Matrix.Rotation(0 if side > 0 else math.pi, 4, "Z")
+            out.append((side, i + 1, M @ home))
+    return out
 
 
 def pavement_sign(look, glass):
@@ -635,13 +782,14 @@ def hedge(b, x0, x1, y, rng):
 def build(look, glass, want=None):
     """Every group as {name: (object, report)}. want: only these names."""
     make = {"WallFront": wall_front, "WallBack": wall_back, "WallMinusX": lambda k, g: wall_side("WallMinusX", 90, k, g), "WallPlusX": lambda k, g: wall_side("WallPlusX", -90, k, g),
-            "Roof": roof, "Sign": sign, "Garden": garden, "Lawn": lawn_column, "PatioSide": patio_side, "PavementSign": pavement_sign}
+            "Roof": roof, "Sign": sign, "OpenSign": open_sign, "DoorLeaf": door_leaf, "DoorPull": door_pull, "Garden": garden, "Lawn": lawn_column, "PatioSide": patio_side, "PavementSign": pavement_sign}
     make.update({"Inside" + s: (lambda k, g, s=s: inside_floor(s, k, g)) for s in INSIDE})
     make.update({"Patio" + s: (lambda k, g, s=s: patio_column(s, k, g)) for s in PATIO})
     return {n: f(look, glass) for n, f in make.items() if want is None or n in want}
 
 
-BUILDING = ("WallFront", "WallBack", "WallMinusX", "WallPlusX", "Roof", "Sign")
+BUILDING = ("WallFront", "WallBack", "WallMinusX", "WallPlusX", "Roof", "Sign", "OpenSign")
+LOOSE = ("PavementSign", "DoorLeaf", "DoorPull")  # built round their own origin, placed by the game
 
 
 def columns(n):
@@ -657,7 +805,7 @@ def collision():
     side = (W - DOOR) / 2
     out = [((0, D / 2 - T / 2, H / 2), (W, T, H))]
     for s in (-1, 1):
-        out += [((s * (W / 2 - T / 2), 0, H / 2), (T, D, H)), ((s * (DOOR / 2 + side / 2), FRONT + T / 2, H / 2), (side, T, H)), ((s * (DOOR / 2 + 0.55), FRONT - 1.2, 4.7), (0.9, 2.2, 9.4))]
+        out += [((s * (W / 2 - T / 2), 0, H / 2), (T, D, H)), ((s * (DOOR / 2 + side / 2), FRONT + T / 2, H / 2), (side, T, H))]
     out += [((0, FRONT + T / 2, 10.3), (DOOR, T, 1.4)), (((BAY[0] + BAY[1]) / 2, FRONT - 0.95, 4.4), (8.4, 1.9, 8.8))]
     out += [((-19.7, -25.4, 4), (1.6, 1.6, 8)), ((21.9, -20.4, 4), (1.6, 1.6, 8)), ((21.2, -24.6, 1.0), (5.4, 1.9, 2.0)), ((-21.3, -17.0, 1.1), (5.0, 2.0, 2.2))]
     return out
@@ -671,3 +819,4 @@ ROUTES = {
     "out": [(10, -8), (0, -12), (0, -17), (-4, -30)],
 }
 SIGN = {"at": (BOARD[0], FACE - 1.10, BOARD[1]), "size": (2 * (BOARD[2] - 0.95), 2 * (BOARD[3] - 0.38))}  # where the name goes
+OPEN = {"at": (PLAQUE[0], PLAQUE[1] - 0.22, PLAQUE[2]), "size": (2.5, 0.66)}  # where Open or Closed goes

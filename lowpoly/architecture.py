@@ -217,8 +217,10 @@ class Build(furnish.Kit):
                 self.raw(V, F, u, out=lambda c, n=N, l=U: n - l * 0.35)
         return self
 
-    def ridge(self, a, b, r=0.62, step=1.9):
-        """Half-round caps along a ridge, each lapping the next."""
+    def ridge(self, a, b, r=0.62, step=1.9, pitch=0.7, rest=0.3, sink=0.10):
+        """Round caps along a ridge, each lapping the next. Their sides reach down to the
+        roof (rest: its peak above the axis a-b, pitch: its slope) and sink into it, so no
+        light shows below them."""
         a, b = Vector(a), Vector(b)
         L = (b - a).length
         n = max(1, round(L / step))
@@ -226,13 +228,15 @@ class Build(furnish.Kit):
         side = d.cross(Vector((0, 0, 1))).normalized()
         for i in range(n):
             p0, p1 = a + d * (L * i / n - 0.12), a + d * (L * (i + 1) / n)
-            ring = lambda c, q: [c + side * (q * math.cos(t)) + Vector((0, 0, q * math.sin(t) * 0.85)) for t in [math.pi * j / 6 for j in range(7)]]
-            r0, r1 = ring(p0, r + 0.10), ring(p1, r - 0.02)
-            V = r0 + r1 + [p0, p1]
-            F = [(j, j + 1, 8 + j, 7 + j) for j in range(6)] + [tuple(range(7)), tuple(range(7, 14))]
+            arc = lambda c, q: [c + side * (q * math.cos(t)) + Vector((0, 0, q * math.sin(t) * 0.85)) for t in [math.pi * j / 6 for j in range(7)]]
+            foot = lambda c, q: [c + side * w + Vector((0, 0, rest - sink - pitch * abs(w))) for w in (-q, 0.0, q)]
+            V = arc(p0, r + 0.10) + foot(p0, r + 0.10) + arc(p1, r - 0.02) + foot(p1, r - 0.02)
+            F = [(j, j + 1, 11 + j, 10 + j) for j in (0, 1, 2, 3, 4, 5, 6, 9 - 10)][:7] + [(9, 0, 10, 19), tuple(range(10)), tuple(range(10, 20))]
             q = self.rng.uniform(-0.05, 0.05)
-            c = (p0 + p1) / 2 - Vector((0, 0, 0.2))
-            self.raw(V, F, [0.96] * 7 + [0.62 + q] * 7 + [0.5, 0.5], out=lambda m, c=c: m - c)
+            c = (p0 + p1) / 2 + Vector((0, 0, r * 0.45))
+            self.raw(V, F, [0.96] * 7 + [0.7] * 3 + [0.62 + q] * 7 + [0.5] * 3, out=lambda m, c=c: (m - c) if abs((m - c).dot(d)) < 0.2 * L / n else d * (m - c).dot(d))
+            # The hollow underside faces down: whoever stands below the gable sees it.
+            self.raw(foot(p0, r + 0.10) + foot(p1, r - 0.02), [(0, 1, 4, 3), (1, 2, 5, 4)], [0.7] * 3 + [0.5] * 3, out=(0, 0, -1))
         return self
 
     def awning(self, x0, x1, y, z, reach, drop, stripes, pair, valance=0.95):
@@ -367,51 +371,167 @@ class Build(furnish.Kit):
 
     # ---- cloth hangings
 
-    def curtain(self, x0, x1, z0, z1, y, look=1, frame="Timber", cloth="Curtain", part=0.25):
-        """Two gathered curtains tied back at a window, under a short valance on a rod.
-        y: the wall face; look 1 hangs them towards +Y (the room). Seen from both sides."""
+    def curtain(self, x0, x1, z0, z1, y, look=1, frame="Timber", cloth="Curtain", part=0.33, hem=-0.3, folds=3, puff=0.46, drop=1.25):
+        """Two plump curtains tied back at a window under one gathered valance on a rod.
+        y: the wall face; look 1 hangs them towards +Y (the room). Every panel is a closed
+        body of broad round folds, so it has volume from both sides of the glass. part: share
+        of the window one panel covers at the top; hem: where it ends against z0; puff: how
+        far a fold stands out; drop: how deep the valance hangs."""
         w, h = x1 - x0, z1 - z0
-        self.use(frame).p.cylinder(r=0.09, h=w + 1.1, sides=8, at=(x0 - 0.55, y + look * 0.24, z1 + 0.42), rot=(0, 90, 0), color="")
+        Y = lambda d: y + look * d
+        self.use(frame).p.cylinder(r=0.13, h=w + 1.5, sides=8, at=(x0 - 0.75, Y(0.34), z1 + 0.5), rot=(0, 90, 0), color="")
         self.tone(0.8)
-        for x in (x0 - 0.6, x1 + 0.6):
-            self.p.sphere(r=0.16, detail=1, at=(x, y + look * 0.24, z1 + 0.42), color="").smooth()
-            self.tone(0.85)
-        self.use(cloth)
-        k = 9
-
-        def hang(rows):  # rows: (z, from x, to x, fold depth, shade)
-            V, U = [], []
-            for z, a, c, d, u in rows:
-                for i in range(k):
-                    f = math.cos(math.pi * i)
-                    V.append((a + (c - a) * i / (k - 1), y + look * (0.24 + d * f), z))
-                    U.append(u + 0.10 * f)
-            F = [(j * k + i, j * k + i + 1, (j + 1) * k + i + 1, (j + 1) * k + i) for j in range(len(rows) - 1) for i in range(k - 1)]
-            self.raw(V, F, U, out=(0, look, 0), smooth=True)
-            self.raw(V, F, [q - 0.10 for q in U], out=(0, -look, 0), smooth=True)
-
+        for x in (x0 - 0.86, x1 + 0.86):
+            self.p.sphere(r=0.25, detail=1, at=(x, Y(0.34), z1 + 0.5), color="").smooth()
+            self.tone(0.88)
+        top, low, tie = z1 + 0.42, z0 + hem, z0 + h * 0.36
+        ease = lambda t: t * t * (3 - 2 * t)
         for s in (-1, 1):
-            e = x0 - 0.42 if s < 0 else x1 + 0.42  # outer edge, over the casing
-            q = lambda t: e - s * w * t
-            pair = lambda t: (min(e, q(t)), max(e, q(t)))
-            tie = z0 + h * 0.36
-            hang([(z1 + 0.45, *pair(part), 0.08, 0.74), (z0 + h * 0.66, *pair(part * 0.94), 0.10, 0.84), (tie + 0.12, *pair(part * 0.42), 0.05, 0.62),
-                  (tie - 0.12, *pair(part * 0.42), 0.05, 0.62), (z0 + h * 0.14, *pair(part * 0.62), 0.09, 0.82), (z0 - 0.42, *pair(part * 0.66), 0.10, 0.88)])
-            a, c = pair(part * 0.46)
-            self.use("Trim").board((c - a + 0.06, 0.2, 0.2), ((a + c) / 2, y + look * 0.24, tie - 0.1), bevel=0.05).coat(0.9)
-            self.use(cloth)
-        n = max(4, round(w / 0.85))
-        V, U, F = [], [], []
-        top, drop, wide = z1 + 0.62, 0.95, (w + 0.9) / n
-        for i in range(n):  # scalloped valance
-            a = x0 - 0.45 + i * wide
-            o = len(V)
-            V += [(a, y + look * 0.36, top), (a + wide / 2, y + look * 0.44, top), (a + wide, y + look * 0.36, top), (a + wide, y + look * 0.36, top - drop * 0.66),
-                  (a + wide * 0.82, y + look * 0.42, top - drop * 0.9), (a + wide / 2, y + look * 0.46, top - drop), (a + wide * 0.18, y + look * 0.42, top - drop * 0.9), (a, y + look * 0.36, top - drop * 0.66)]
-            U += [0.70, 0.84, 0.70, 0.80, 0.92, 0.96, 0.92, 0.80]
-            F += [(o, o + 1, o + 5, o + 6, o + 7), (o + 1, o + 2, o + 3, o + 4, o + 5)]
-        self.raw(V, F, U, out=(0, look, 0))
-        self.raw(V, F, [q - 0.10 for q in U], out=(0, -look, 0))
+            e = x0 - 0.55 if s < 0 else x1 + 0.55  # outer edge, over the casing
+            full, neck, foot = w * part + 0.13, w * part * 0.44, w * part * 0.80
+            rows = []  # height, width, how far the folds stand out, shade
+            for t, d in ((0, 0.40), (0.25, 0.66), (0.5, 1.0), (0.72, 0.98), (0.88, 0.85), (1, 0.56)):
+                rows.append((top + (tie + 0.2 - top) * t, full + (neck - full) * ease(max(0, (t - 0.25) / 0.75)), d, 0.84 - 0.16 * (t > 0.95) - 0.12 * (t == 0)))
+            for t, d in ((0, 0.56), (0.3, 0.88), (0.62, 1.0), (0.86, 1.0), (0.96, 0.72), (1, 0.22)):
+                rows.append((tie - 0.2 + (low - tie + 0.2) * t, neck + (foot - neck) * ease(min(1, t / 0.75)), d, 0.86 - 0.16 * (t == 0) - 0.10 * (t == 1)))
+
+            def body(k, sign):
+                """One side of the panel: every fold its own skin, so the light turns round
+                it and the crease between two stays a dark line."""
+                hem_line = []
+                for c in range(folds):
+                    V, U = [], []
+                    for r, (z, wide, d, u) in enumerate(rows):
+                        for i in range(k + 1):
+                            f = math.sin(math.pi * i / k) ** 0.6 if 0 < i < k else 0.0
+                            f = f if (c == 0 and i == 0) or (c == folds - 1 and i == k) else max(f, 0.18)  # outer edges close, creases stay cloth
+                            reach = 0.34 + (puff * f * d if sign > 0 else -0.24 * f * min(1, d * 1.2))
+                            drop_at = -0.12 * f if r >= len(rows) - 3 else 0
+                            V.append((e - s * wide * (c + i / k) / folds, Y(reach), z + drop_at))
+                            U.append(u - 0.30 * (1 - f) - (0.14 if sign < 0 else 0))
+                    F = [(q * (k + 1) + i, q * (k + 1) + i + 1, (q + 1) * (k + 1) + i + 1, (q + 1) * (k + 1) + i) for q in range(len(rows) - 1) for i in range(k)]
+                    self.use(cloth).raw(V, F, U, out=(0, look * sign, 0.0), smooth=True)
+                    hem_line += V[(len(rows) - 1) * (k + 1) + (1 if c else 0) :]
+                return hem_line
+
+            a, c = body(5, 1), body(2, -1)
+            # close the hem from below
+            self.raw(a + c[::-1], [tuple(range(len(a) + len(c)))], [0.5] * (len(a) + len(c)), out=(0, 0, -1))
+            self.tieback(e, s, neck, tie, Y, folds, puff * 0.56)
+        self.valance(x0 - 0.65, x1 + 0.65, z1 + 0.86, drop, Y, cloth)
+        return self
+
+    def tieback(self, e, s, neck, tie, Y, folds, puff, cloth="Trim"):
+        """A cloth band that follows the gathered folds, tied in a small bow: two soft
+        loops, a knot and two curved tails. e: outer edge of the panel, s: its side, neck:
+        its width at the tie, puff: how far its folds stand out there."""
+        self.use(cloth)
+        cx = e - s * neck / 2
+        # Band: one closed skin round the panel; it dips a little into every crease.
+        line, k = [], 3 * folds
+        for i in range(k + 1):
+            f = math.sin(math.pi * (i / 3 % 1)) ** 0.6 if i % 3 else 0.5
+            line.append((e - s * neck * i / k, 0.34 + puff * f + 0.03, f))
+        line += [(e - s * (neck + 0.05), 0.34, 0.4)] + [(e - s * neck * q, 0.15, 0.2) for q in (0.85, 0.5, 0.15)] + [(e + s * 0.05, 0.34, 0.4)]
+        m = len(line)
+        V, U = [], []
+        for dz, g, u in ((-0.21, -0.03, 0.58), (-0.12, 0.05, 0.76), (0.10, 0.06, 0.86), (0.20, -0.02, 0.74)):
+            for x, d, f in line:
+                V.append((x + (g if x > cx else -g) * min(1, abs(x - cx) / neck * 2), Y(d + (g if d > 0.34 else -g if d < 0.34 else 0)), tie + dz))
+                U.append(u + 0.13 * f)
+        F = [(j * m + i, j * m + (i + 1) % m, (j + 1) * m + (i + 1) % m, (j + 1) * m + i) for j in range(3) for i in range(m)]
+        self.raw(V, F, U, out=lambda q, o=Vector((cx, Y(0.38), tie)): Vector(((q.x - o.x) * 0.5, q.y - o.y, 0)), smooth=True)
+        at = 0.80  # how far the bow stands from the wall
+        for g in (-1, 1):
+            # Loop: a puffed ribbon, pinched and creased at the knot, open at its outer fold.
+            V, U = [], []
+            path = ((0.05, 0.00, 0.075, 0.06, 0.45, 0.50), (0.16, 0.035, 0.145, 0.115, 0.55, 0.74), (0.31, 0.055, 0.215, 0.15, 0.32, 0.92), (0.46, 0.04, 0.235, 0.145, 0.14, 0.97), (0.57, 0.015, 0.195, 0.115, 0.04, 0.93), (0.63, 0.00, 0.12, 0.05, 0.0, 0.80))
+            for x, z, hh, hd, crease, u in path:
+                for i in range(8):
+                    a = math.tau * i / 8
+                    d = hd * math.cos(a) * (1 - (crease if i == 0 else 0))
+                    V.append((cx + g * x, Y(at - 0.08 * x * x / 0.38 + d), tie + z + hh * math.sin(a)))
+                    U.append(u - (crease * 0.75 if i == 0 else 0) - (0.16 if math.cos(a) < -0.1 else 0) - 0.05 * max(0, -math.sin(a)))
+            V.append((cx + g * 0.54, Y(at - 0.07), tie))
+            U.append(0.34)
+            n = 8 * len(path)
+            F = [(j * 8 + i, j * 8 + (i + 1) % 8, (j + 1) * 8 + (i + 1) % 8, (j + 1) * 8 + i) for j in range(len(path) - 1) for i in range(8)]
+            axis = lambda q: Vector((0, q.y - Y(at - 0.03), q.z - tie - 0.02))
+            self.raw(V, F, U, out=axis, smooth=True)
+            rim = [V[n - 8 + i] for i in range(8)] + [V[n]]
+            self.raw(rim, [(i, (i + 1) % 8, 8) for i in range(8)], [0.70] * 8 + [0.30], out=(g, 0, 0), smooth=True)
+            # Tail: a flat ribbon that swings out and ends in a cut notch.
+            V, U = [], []
+            for r, (x, z, wide, d, u) in enumerate(((0.05, -0.06, 0.06, 0.80, 0.60), (0.12, -0.28, 0.105, 0.81, 0.86), (0.23, -0.50, 0.135, 0.84, 0.90), (0.27, -0.73, 0.15, 0.83, 0.96))):
+                last = r == 3
+                for q, t in ((-1, 0), (0, 0.045), (1, 0), (0, -0.02)):
+                    V.append((cx + g * x + q * wide, Y(d + t), tie + z + (0.10 if last and q == 0 else 0) + q * g * 0.03))
+                    U.append(u - (0.12 if t > 0 else 0.0) - (0.2 if t < 0 else 0))
+            self.raw(V, [(r * 4 + i, r * 4 + (i + 1) % 4, r * 4 + 4 + (i + 1) % 4, r * 4 + 4 + i) for r in range(3) for i in range(4)] + [(12, 13, 15), (13, 14, 15)], U,
+                     out=lambda c, g=g: Vector((0, 0, -1)) if c.z < tie - 0.69 else Vector((0, Y(1) - Y(0), 0)) * (1 if abs(c.y - Y(0)) > 0.815 else -1), smooth=True)
+        rings = [[(cx + r * w * math.cos(math.tau * i / 8), Y(at + 0.02 + r * 0.15 * math.sin(math.tau * i / 8)), tie + z) for i in range(8)] for z, r, w in ((-0.15, 0.55, 0.12), (-0.08, 1.0, 0.125), (0.08, 1.0, 0.125), (0.15, 0.55, 0.12))]
+        self.p.loft(rings, color="").smooth()
+        self.tone(lambda co, n: 0.84 + 0.12 * n.z)
+        return self
+
+    def valance(self, x0, x1, top, drop, Y, cloth="Curtain", fold=1.3, k=6):
+        """One length of gathered cloth over a rod: a single closed skin whose broad folds
+        start small at the gather, open towards the hem and end in a gentle scallop. Cloth
+        is one continuous piece; never build it from separate pillows or spheres."""
+        rng = random.Random(round((x1 - x0) * 10))
+        n = max(4, round((x1 - x0) / fold))
+        wide = [1 + rng.uniform(-0.13, 0.13) for _ in range(n)]
+        unit = (x1 - x0) / sum(wide)
+        at, x = [(x0, 0.0, 0.0)], x0  # x, how far on the crest of a fold, how far from the ends
+        for i, w in enumerate(wide):
+            full = rng.uniform(0.86, 1.0)
+            for c in range(k + 1 if i == n - 1 else k):
+                q = c / k
+                f = full * (0.5 - 0.5 * math.cos(math.tau * q)) ** 0.7
+                at.append((max(x0 + 0.14, min(x1 - 0.14, x + q * w * unit)), f, 1.0))
+            x += w * unit
+        at.append((x1, 0.0, 0.0))
+        V, U = [], []
+        for x, f, e in at:
+            hem = top - drop * (0.80 + 0.20 * f)
+            fall = lambda t, a=top - 0.30: a + (hem - a) * t
+            ring = [  # out from the wall, height, shade: up the back, over the rod, down the front, round the hem
+                (0.50, hem + 0.10, 0.44), (0.46, top - 0.12, 0.48), (0.55, top + 0.06 * f, 0.74 + 0.18 * f),
+                (0.64 + 0.11 * f, top - 0.10, 0.62 + 0.30 * f), (0.61 + 0.08 * f, top - 0.29, 0.46 + 0.24 * f),
+                (0.62 + 0.25 * f, fall(0.30), 0.42 + 0.48 * f), (0.63 + 0.33 * f, fall(0.64), 0.42 + 0.53 * f),
+                (0.65 + 0.36 * f, hem + 0.16, 0.46 + 0.49 * f), (0.64 + 0.33 * f, hem + 0.03, 0.46 + 0.38 * f), (0.58 + 0.20 * f, hem - 0.03, 0.38 + 0.14 * f)]
+            for d, z, u in ring:
+                V.append((x, Y(d if e else min(d, 0.50) + 0.25 * max(0, d - 0.50)), z))
+                U.append(u - 0.08 * (1 - e))
+        m = len(ring)
+        F = [(a * m + b, a * m + (b + 1) % m, (a + 1) * m + (b + 1) % m, (a + 1) * m + b) for a in range(len(at) - 1) for b in range(m)]
+        F += [tuple(range(m))[::-1], tuple((len(at) - 1) * m + b for b in range(m))]
+        inside = 0.0  # signed volume: tells which way round the skin looks outwards
+        for face in F:
+            a = Vector(V[face[0]])
+            inside += sum(a.dot(Vector(V[face[i]]).cross(Vector(V[face[i + 1]]))) for i in range(1, len(face) - 1))
+        self.use(cloth).raw(V, F if inside > 0 else [face[::-1] for face in F], U, smooth=True)
+        return self
+
+    def carve(self, mark, planes, drop):
+        """Split what was made since mark() along planes [(point, normal)], then delete the
+        faces whose middle drop(point) names: roofs that meet in a clean valley."""
+        bm = self.p.bm
+        for at, normal in planes:
+            faces = [f for f in bm.faces if not any(v in mark for v in f.verts)]
+            geom = list({v for f in faces for v in f.verts}) + list({e for f in faces for e in f.edges}) + faces
+            bmesh.ops.bisect_plane(bm, geom=geom, dist=1e-4, plane_co=Vector(at), plane_no=Vector(normal))
+        gone = [f for f in bm.faces if not any(v in mark for v in f.verts) and drop(f.calc_center_median())]
+        bmesh.ops.delete(bm, geom=gone, context="FACES")
+        return self
+
+    def cut_below(self, mark, at, normal):
+        """Cut away whatever was made since mark() on the far side of a plane: roofs that
+        run into each other, a chimney that ends inside the roof."""
+        bm = self.p.bm
+        new = {v for v in bm.verts if v not in mark}
+        geom = list(new) + [e for e in bm.edges if e.verts[0] in new] + [f for f in bm.faces if f.verts[0] in new]
+        bmesh.ops.bisect_plane(bm, geom=geom, dist=1e-4, plane_co=Vector(at), plane_no=Vector(normal), clear_inner=True)
         return self
 
     # ---- floors: flat, top at z, each fills its rectangle to straight edges

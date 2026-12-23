@@ -4,6 +4,7 @@
     ... --grey          the same without paint, to judge the shape alone
     ... --check         sizes, triangles and clearances only, no picture
     ... --export        one GLB with a mesh per group and colour channel, and its .json
+    ... --doors 0.5     folding doors: 0 closed .. 1 folded away
     ... --patio 4 --inside Parquet --outside Brick     how the shop is furnished
 
 Prints BUILD <json>: triangles per group and channel, whether the doorway, the room,
@@ -49,6 +50,32 @@ SHOTS = {  # from, to, lens, width / height
     "back": ((34.0, 50.0, 26.0), (0.0, 0.0, 8.0), 40, 1.6),
     "sign": ((2.0, -34.0, 9.0), (0.0, -17.0, 12.2), 50, 1.6),
     "aboard": ((8.6, -33.0, 4.6), (4.4, -25.2, 1.5), 45, 1.4),
+    "curtains": ((4.0, 4.0, 6.2), (11.9, -14.0, 6.0), 30, 1.5),
+    "bay": ((-3.0, 1.5, 6.4), (-12.6, -14.0, 5.6), 30, 1.5),
+    "sidewin": ((-4.0, 6.0, 6.2), (-17.6, 2.5, 6.2), 30, 1.5),
+    "door": ((-5.0, -36.0, 6.4), (0.0, -15.0, 6.2), 34, 1.5),
+    "doorin": ((3.0, 6.0, 5.6), (0.0, -15.0, 5.4), 26, 1.5),
+    "ceil1": ((0.0, 13.0, 4.0), (0.0, -8.0, 14.5), 17, 1.3),
+    "ceil2": ((-13.0, 10.0, 4.0), (12.0, -6.0, 15.0), 17, 1.3),
+    "ceil3": ((13.0, 10.0, 4.0), (-12.0, -6.0, 15.0), 17, 1.3),
+    "ceil4": ((0.0, -12.5, 4.0), (0.0, 9.0, 15.0), 17, 1.3),
+    "valance": ((9.6, -7.6, 7.4), (11.6, -14.0, 7.7), 32, 1.5),
+    "drape": ((13.6, -8.6, 6.3), (9.0, -14.0, 6.2), 34, 1.1),
+    "atticin": ((9.5, 3.0, 13.6), (18.0, 0.0, 15.5), 36, 1.3),
+    "atticout": ((31.0, -9.0, 14.0), (18.0, 0.0, 15.2), 42, 1.3),
+    "peak": ((33.0, -9.0, 24.5), (19.0, 0.0, 21.2), 52, 1.3),
+    "peakup": ((27.0, 4.5, 14.5), (19.4, 0.0, 21.0), 38, 1.3),
+    "ridgetop": ((17.0, -15.0, 33.0), (5.0, 0.0, 21.0), 34, 1.4),
+    "porchpeak": ((-6.5, -31.0, 21.5), (0.0, -18.0, 18.6), 52, 1.3),
+    "porchup": ((3.6, -23.0, 4.6), (-1.0, -16.5, 14.0), 24, 1.3),
+    "valley": ((-19.0, -29.0, 25.0), (-5.5, -10.0, 15.5), 44, 1.4),
+    "eaves": ((30.0, -19.0, 15.0), (18.6, -16.2, 11.0), 48, 1.3),
+    "eavesback": ((-28.0, 28.0, 14.5), (-18.8, 16.2, 11.0), 48, 1.3),
+    "gable": ((-3.0, 5.0, 7.0), (-17.7, 0.0, 14.6), 24, 1.3),
+    "porcheave": ((12.0, -24.5, 9.0), (8.2, -17.2, 10.7), 62, 1.3),
+    "underpeak": ((25.0, -4.0, 20.0), (18.8, 0.0, 21.5), 60, 1.3),
+    "bow": ((9.7, -10.4, 5.6), (9.0, -14.0, 5.2), 46, 1.2),
+    "bowside": ((12.2, -12.0, 5.9), (9.2, -14.0, 5.2), 46, 1.2),
     "patio": ((0.0, -52.0, 24.0), (0.0, -20.0, 1.5), 40, 1.6),
 }
 
@@ -111,6 +138,7 @@ def export(name, look, mod, made, glass):
             bm = bmesh.new()
             bm.from_mesh(o.data)
             bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index != i], context="FACES")
+            bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")  # else the box in the sidecar is too big
             bm.to_mesh(o.data)
             bm.free()
             mat = obj.data.materials[i]
@@ -144,7 +172,8 @@ def export(name, look, mod, made, glass):
     wrong = sorted(names ^ set(back)) + [n for n in names & set(back) if back[n] != info[n]["tris"]]
     side = {"name": title, "game": "cozy_bakery", "kind": "building", "sheet": "furniture", "glb": os.path.relpath(path, ROOT), "tints": mod.tints(look), "meshes": info,
             "glass": [[*rb((x, y, z)), sx, sz, sy, yaw] for x, y, z, sx, sy, sz, yaw in glass], "solid": [[*rb(c), s[0], s[2], s[1]] for c, s in mod.collision()],
-            "sign": {"at": rb(mod.SIGN["at"]), "size": mod.SIGN["size"]}}
+            "sign": {"at": rb(mod.SIGN["at"]), "size": mod.SIGN["size"]}, "open": {"at": rb(mod.OPEN["at"]), "size": mod.OPEN["size"]},
+            "door": {"x": mod.RAIL[0], "z": mod.RAIL[1], "leaf": round(mod.LEAF[0], 4), "thick": mod.LEAF[1], "leaves": mod.LEAF[3], "height": mod.LEAF[2]}}
     with open(path[:-4] + ".json", "w", encoding="utf-8") as f:
         json.dump(side, f, indent=1)
     print("EXPORT " + json.dumps({"glb": path, "kb": os.path.getsize(path) // 1024, "meshes": len(info), "tris": sum(i["tris"] for i in info.values()), "biggest": max(i["tris"] for i in info.values()), "round_trip": wrong or "same"}))
@@ -163,6 +192,7 @@ def main():
     ap.add_argument("--patio", type=int, default=2)
     ap.add_argument("--inside", default="Planks")
     ap.add_argument("--outside", default="Pavers")
+    ap.add_argument("--doors", type=float, default=1.0)
     ap.add_argument("--sign", default="Plushie Shop")
     a = ap.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     for o in list(bpy.data.objects):
@@ -172,24 +202,86 @@ def main():
     spec = importlib.util.spec_from_file_location(a.name, os.path.join(ROOT, "architecture", a.name + ".py"))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    glass_at, want = [], None if a.export or a.check else set(mod.BUILDING) | {"Garden", "Lawn", "PatioSide", "PavementSign", "Inside" + a.inside, "Patio" + a.outside}
+    glass_at, want = [], None if a.export or a.check else set(mod.BUILDING) | set(mod.LOOSE) | {"Garden", "Lawn", "PatioSide", "Inside" + a.inside, "Patio" + a.outside}
     made = mod.build(a.look, glass_at, want)
     reports = [r for _, r in made.values()]
     ground = [n for n in made if n.startswith(("Inside", "Patio", "Lawn"))]
-    trees = {n: BVHTree.FromPolygons([v.co.copy() for v in o.data.vertices], [tuple(f.vertices) for f in o.data.polygons]) for n, (o, _) in made.items() if n not in ground and n != "PavementSign"}
+    trees = {n: BVHTree.FromPolygons([v.co.copy() for v in o.data.vertices], [tuple(f.vertices) for f in o.data.polygons]) for n, (o, _) in made.items() if n not in ground and n not in mod.LOOSE}
     door = [h for x in (-5.3, -3, 0, 3, 5.3) for h in blocked(trees, (x, -20), (x, -10), 0.0, (0.3, 3, 6, 9))]
     routes = {k: [h for p, q in zip(v, v[1:]) for h in blocked(trees, p, q, 1.6)] for k, v in mod.ROUTES.items()}
     walls = [v.co for n in mod.BUILDING if n in made for v in made[n][0].data.vertices]
     inside = [tuple(round(c, 1) for c in v) for v in walls if abs(v.x) < mod.W / 2 - mod.T - 0.6 and mod.FRONT + 1.4 < v.y < mod.D / 2 - mod.T - 0.6 and 0.05 < v.z < mod.H - 0.6]
+    inside = [q for q in inside if q[2] < 2.7 or mod.W / 2 - mod.T - abs(q[0]) > 1.2 and q[1] - mod.FRONT - mod.T > 1.2]  # curtains may stand out a little
+    # Under the ceiling only timber may show: anything else there is a roof or chimney that runs through.
+    lid = made["Roof"][0]
+    hang = sorted({lid["lp_channels"][f.material_index] for f in lid.data.polygons if (c := f.center).z < mod.main_z(c.y) - 0.60 and abs(c.x) < mod.W / 2 - 0.9 and abs(c.y) < mod.D / 2 - mod.T} - {"Timber", "Ceiling"})
+    # The folding doors on their whole way, against everything that stands still.
+    swing = set()
+    for k in (0, 0.2, 0.4, 0.6, 0.8, 1):
+        for side, i, M in mod.door_poses(k):
+            leaf = made["DoorLeaf"][0].data
+            t = BVHTree.FromPolygons([M @ v.co for v in leaf.vertices], [tuple(f.vertices) for f in leaf.polygons])
+            swing |= {f"doors at {k} touch {n}" for n, o in trees.items() if t.overlap(o)}
+            if k == 1 and min(abs((M @ v.co).x) for v in leaf.vertices) < mod.DOOR / 2 - 0.06:
+                swing.add(f"folded panel {i} stands in the doorway")
+    # Two faces in one place flicker: look for them where the room shows them.
+    double = set()
+    flat = [(n, o, f, f.normal.copy(), f.center.copy()) for n, (o, _) in made.items() if n in mod.BUILDING for f in o.data.polygons if f.area > 0.05]
+    flat = [q for q in flat if abs(q[4].x) < mod.W / 2 - 0.3 and abs(q[4].y) < mod.D / 2 - 0.3 and q[4].z > 0.05]
+    for n, o, f, normal, c in flat:
+        for m, t in trees.items():
+            for loc, other, index, dist in t.find_nearest_range(c, 0.004):
+                if other.dot(normal) > 0.999 and not (m == n and index == f.index) and (m != n or not set(o.data.polygons[index].vertices) & set(f.vertices)):
+                    double.add(f"doubled surface: {n} {o['lp_channels'][f.material_index]} with {m} at {tuple(round(v, 1) for v in c)}")
+    # Roblox draws only the front of a face, so a line of sight that passes a back and goes on is a
+    # hole: look at the whole roof from all round, from below its eaves, and from the room.
+    holes, seen_at = {}, []
+    spots = [(x, y, min(mod.main_z(y), mod.main_z(0)) + dz) for x in [q * 1.31 - 19.6 for q in range(31)] for y in [q * 1.37 - 18.9 for q in range(28)] for dz in (-0.45, 0.35)]
+    top = mod.main_z(0)
+    spots += [(x, y, top + dz) for x in [q * 0.33 - 19.8 for q in range(121)] for y, dz in ((-0.97, -0.55), (-0.97, -0.40), (-0.97, -0.30), (0.97, -0.55), (0.97, -0.40), (0.97, -0.30), (0, 0.1))]  # closely along the ridge
+    for up in (-0.12, 0.15, 0.5, 1.1):
+        seen_at += [(48 * math.cos(t) * math.cos(up), 48 * math.sin(t) * math.cos(up), 15 + 48 * math.sin(up)) for t in [math.tau * i / 14 for i in range(14)]]
+    # From close by, all round and from below: the three gable peaks and the porch's two eaves.
+    near = []
+    for c in [(k * (mod.W / 2 + mod.SIDE), 0, top) for k in (-1, 1)] + [(0, mod.GY, mod.gable_z(0))] + [(k * mod.GH, mod.GY + 0.8, mod.GZ - 0.6) for k in (-1, 1)]:
+        cloud = [Vector(c) + Vector((i * 0.21, j * 0.21, k * 0.13)) for i in range(-3, 4) for j in range(-6, 7) for k in range(-7, 6)]
+        if c[1]:
+            cloud = [Vector(c) + Vector((q.y - c[1], q.x - c[0], q.z - c[2])) for q in cloud]
+        eyes = [Vector(c) + 9 * Vector((math.cos(t) * math.cos(up), math.sin(t) * math.cos(up), math.sin(up))) for up in (-0.75, -0.3, 0.1, 0.5) for t in [math.tau * (i + 0.5) / 10 for i in range(10)]]
+        near += [(e, cloud) for e in eyes if abs(e.x) > mod.W / 2 + mod.SIDE + 0.5 or e.y < mod.GY - 0.5 or e.z > max(mod.main_z(e.y), mod.gable_z(e.x)) + 1 and math.dist(e[:2], (11.4, -3.6)) > 2.5]  # not from within the shop or its chimney
+    for eye, points in [(e, spots) for e in seen_at] + near + [((x, y, 5.0), [q for q in spots if abs(q[0]) < 17.4 and abs(q[1]) < 13.6]) for x in (-13, 0, 13) for y in (-10, 10)]:
+        for q in points:
+            d = (Vector(q) - Vector(eye)).normalized()
+            start, first = Vector(eye), None
+            for _ in range(8):  # a back is not drawn: what stands behind it is what one sees
+                hit = min(((h[3], n, h[1], h[0]) for n, t in trees.items() if n in mod.BUILDING and (h := t.ray_cast(start, d, 90))[0] is not None), key=lambda h: h[0], default=None)
+                if hit is None or hit[2].dot(d) < 0:
+                    break
+                first = first or hit
+                start = hit[3] + d * 0.002
+            if first and (hit is None or hit[1] != first[1] or (hit[3] - first[3]).length > 3):  # the slit between two shingles shows the roof just below it
+                holes.setdefault((first[1], tuple(round(v) for v in first[3])), []).append(first[3])
+    holes = [f"hole in {k[0]} near {tuple(round(v, 1) for v in w[0])}, seen {len(w)} times" for k, w in sorted(holes.items(), key=lambda q: -len(q[1])) if len(w) > 8]  # a few grazing looks along the slit between two shingles do not show; a cap that floats 0.3 gives 17
+    # Every pane must be glass alone: look through it beside the bars, both ways.
+    shut = set()
+    for x, y, z, sx, _, sz, yaw in glass_at:
+        turn = Matrix.Rotation(math.radians(yaw), 3, "Z")
+        for q in (-0.08, 0.08):
+            for way in (-1, 1):
+                start, d = Vector((x, y, z - 0.1 * sz)) + turn @ Vector((q * sx, -1.5 * way, 0)), turn @ Vector((0, way, 0))
+                shut |= {f"window at {round(x, 1), round(y, 1), round(z, 1)} is blocked by {n}" for n, t in trees.items() if t.ray_cast(start, d, 3.0)[0] is not None}
     planted = [tuple(round(c, 1) for c in v.co) for v in made["Garden"][0].data.vertices if abs(v.co.x) < 18 and mod.FRONT - mod.DEEP < v.co.y < mod.FRONT and v.co.z < 6]
     raised = [f"{n} {round(max(v.co.z for v in made[n][0].data.vertices), 3)}" for n in ground if n != "Lawn" and max(v.co.z for v in made[n][0].data.vertices) > 0.03]
-    fault = [r["name"] + ": " + q for r in reports for q in r["problems"]] + [f"doorway: {h}" for h in door[:3]] + [f"route {k}: {h}" for k, v in routes.items() for h in v[:3]] + [f"in the room: {q}" for q in inside[:3]]
+    fault = [r["name"] + ": " + q for r in reports for q in r["problems"]] + [f"doorway: {h}" for h in door[:3]] + [f"route {k}: {h}" for k, v in routes.items() for h in v[:3]] + [f"in the room: {q}" for q in inside[:3]] + [f"through the ceiling: {q}" for q in hang] + sorted(swing) + sorted(shut) + sorted(double)[:12] + holes[:14]
     fault += [f"on the patio's ground: {q}" for q in planted[:3]] + [f"a step in the floor: {q}" for q in raised]
     print("BUILD " + json.dumps({"tris": {r["name"]: r["tris"] for r in reports}, "meshes": sum(len(r["channels"]) for r in reports), "building_tris": sum(made[n][1]["tris"] for n in mod.BUILDING), "faults": fault}))
     if a.export:
         export(a.name, a.look, mod, made, glass_at)
     if a.check or a.export:
         sys.exit(1 if fault else 0)
+    for o, _ in made.values():  # Roblox draws only the front of a face, so a hole must show here too
+        for m in o.data.materials:
+            m.use_backface_culling = True
     glass = panes(glass_at)
 
     def put(group, x, y, turn=0):
@@ -205,7 +297,12 @@ def main():
     put("PatioSide", max(bought) + 3, mod.FRONT)
     put("PatioSide", min(bought) - 3.4, mod.FRONT)
     put("PavementSign", 4.5, -25.0, 12)
-    for n in ("Patio" + a.outside, "Lawn", "PatioSide", "PavementSign"):
+    for side, i, M in mod.door_poses(a.doors):
+        for n in ("DoorLeaf",) + (("DoorPull",) if i == mod.LEAF[3] else ()):
+            o = made[n][0].copy()
+            o.matrix_world = M
+            scene.collection.objects.link(o)
+    for n in ("Patio" + a.outside, "Lawn", "PatioSide", *mod.LOOSE):
         made[n][0].hide_render = True
     roof, name_board = made["Roof"][0], made["Sign"][0]
     for name, at, yaw, params in GUESTS + (OUTDOORS if a.patio >= 4 else []):

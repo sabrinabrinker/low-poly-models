@@ -172,6 +172,8 @@ def brief(graph: dict, request: str, game: str | None) -> dict:
         out["direction"] = [{**cite(cid), "about": ent[claims[cid]["subject"]]["name"]} for cid in rows]
         out["direction_notes"] = [{"note": ent[k]["note"], "text": nodes[ent[k]["note"]]["text"].split("\n")[0]}
                                   for k in direction if not ent[k]["merged"]]
+        if "plushie_factory" in direction and "bakery.asset_quality" in nodes:  # the user's standards for every asset
+            out["direction_notes"].insert(0, {"note": "bakery.asset_quality", "text": " ".join(nodes["bakery.asset_quality"]["text"].split("\n"))})
         allowed = [k for k in near if k not in ("llm", "qc", *direction)]
         rules = [c for c in pick({"user_decision", "project_rule", "project_evidence", "heuristic"}, allowed)
                  if ent[claims[c["id"]]["object"]]["type"] not in ("Recipe",)]

@@ -67,8 +67,8 @@
     "palette_hash": "5a2bc1ea9cf4",
     "sheets": {
       "plush": {
-        "palette_image_asset_id": "111341873834833",
-        "palette_hash": "0cd0813423d7"
+        "palette_image_asset_id": "124048925131132",
+        "palette_hash": "75dc7b88209e"
       },
       "furniture": {
         "palette_image_asset_id": "133280761804979",
@@ -92,7 +92,11 @@
       "FurnSquareTable_1": "84507858067182",
       "FurnShortShelf_1": "80750151554950",
       "FurnWovenBasket_1": "139028867360638",
-      "ToyShop": "135106435096734"
+      "ToyShop": "84395058013109",
+      "MarketGarden": "112126044143292",
+      "PlushWalkBear_1": "130860207104651",
+      "PlushWalkRabbit_1": "132265445056008",
+      "PlushWalkFox_1": "86962641446150"
     },
     "ui": {
       "hud-cash": {

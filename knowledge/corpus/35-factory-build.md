@@ -65,3 +65,21 @@ tags: screen_capture, billboard, AlwaysOnTop, proximity prompt, user_mouse_input
 leads: Does the click offset also appear on devices without a notch?
 
 screen_capture leaves out billboards with AlwaysOnTop, proximity prompts among them, so a missing marker proves nothing; check its properties, or turn AlwaysOnTop off for one picture. On the emulated phone a click by instance path landed 47 pixels too far left, the width of the safe area: small buttons were missed while wide ones still worked. Give x plus that inset instead. A prompt behind the camera ignores its key although the player is close enough, and character_navigation doesn't turn the camera, so aim it at the station first. A double click can outrun the server: with no delay the answer came between the two clicks and one more item was bought. Keep a button closed for about 0.35 seconds after its action ends.
+
+## disc.building-visibility | Keep a building fully visible: stop the camera instead of hiding walls
+kind: discovery
+topic: Discoveries
+depth: 5
+parent: bakery.environment
+scope: cozy_bakery
+sources: user:message, permanent rule on architectural visibility, 2026-12-23 ; experiment: 1,280 camera poses, walks, recolouring, doors and placement in Studio 0.751 playtests, 2026-12-23 ; experiment: Roblox's own Popper camera script read in a running playtest, 2026-12-23
+based_on: bakery.environment, disc.playtest-traps
+tags: camera, occlusion, roof, ceiling, wall, visibility, transparency, LocalTransparencyModifier, Popper, Poppercam, Invisicam, DevCameraOcclusionMode, cutaway, zoom, indoors, collision group
+leads: Do the market stands need camera walls too, now that a camera can stand inside their awnings? ;; Does the camera indoors feel right with touch controls on a small phone?
+
+USER, permanent: walls, ceilings, roofs, windows and trim stay visible at every camera angle, zoom and player position; no occlusion script, transparency override, roof hiding or cutaway, in future buildings either unless asked for.
+Cause of the vanishing shop: the game's own ShopViewController set LocalTransparencyModifier to 1 on roof, sign and the walls in between. Roblox was not hiding anything: DevCameraOcclusionMode Zoom only moves the camera; Invisicam would fade parts and is not used. No mesh fault: 36,927 triangles, opaque single-sided materials, tint masks; of 78,000 test rays 128 met a back face first, all at window reveals, awning and shingle edges, none a visible hole.
+Why taking the script out is not enough: the Zoom mode stops only at parts that are less than a quarter transparent and have CanCollide on. Our meshes do not collide and our collision boxes are transparent, 0 of 102 parts counted, so the camera would have stood outside looking at a wall.
+Cure: local parts with Transparency 0 and CanCollide on that are never drawn, because they carry a SpecialMesh of type FileMesh without a mesh and with Scale 0. It works on Part and WedgePart. They sit in a collision group that lets players and customers through but not the default group, which the camera's rays use. Boxes for walls, curtains and floor, slanted boards for the roof, wedges for the gables, one box in the doorway that counts only while the doors are shut.
+Proof: in 1,280 poses at zoom 8 to 400 no part of the building changed, and the camera left the player's side only through the open doorway. The vaulted room gives an overhead view from about 16 studs, enough to place furniture under the closed roof.
+Not tested: touch, gamepad, two players, a published server.

@@ -1665,6 +1665,11 @@
    "target": "gd.style"
   },
   {
+   "source": "bakery.environment",
+   "predicate": "TESTED_BY",
+   "target": "disc.building-visibility"
+  },
+  {
    "source": "bakery.machinery",
    "predicate": "RELATES_TO",
    "target": "bakery.appliance"
