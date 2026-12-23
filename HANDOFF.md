@@ -16,6 +16,7 @@ model pipeline and its rules. Since then the game itself is being built from the
 | Knowledge graph, built | `knowledge/graph.json` (3,836 edges); 3D viewer `knowledge/viewer/index.html` |
 | How to develop a Roblox game | `knowledge/MODEL.md`, and the skills `roblox-game-dev` and `roblox-verify` |
 | Art direction | graph note `bakery.plushie_factory` first, then `references/STYLE.md` |
+| Interface | `references/ui-standards.md`, graph notes `bakery.ui_standards` and `bakery.ui_typography` |
 | Asset IDs, palettes, budgets | `games/cozy_bakery/game.json` |
 | Luau for furniture | `studio/` (`FurniturePhysics`, `FurnitureColors`, `NoLadderClimb`, `place_prop`) |
 | Test place | Roblox Studio, "build experiments", placeId 108770717925033 |
@@ -38,7 +39,7 @@ python3 knowledge/brief.py "<asset>" --game plushie_factory
 - The latest commit covers: bakery goods, plush toys and their rig, furniture, the Plushie
   Factory art direction, the Luau modules, and graph notes 24 to 33.
 - Plugin `lowpoly-props` 0.21.0 is installed from this repo.
-- Graph checks, the 15 brief tests and the catalog passed on 2026-12-22.
+- Graph checks, the 16 brief tests and the catalog passed on 2026-12-22.
 - There is **no game project yet**: no `GAME.md`, no Rojo project, no gameplay code.
 
 ## Assets ready to use
@@ -84,6 +85,9 @@ Waiting on the user:
    has made (`bakery.factory_recipes`).
 3. Review of the refitted armchair (`references/furniture-pilot-studio.jpg`).
 4. Review of the narwhal, penguin and cat (`references/plush-decor-views.jpg`).
+5. The main HUD was approved, then rearranged at the user's request with a toolbar (2026-12-22). Its seven pictures
+   are uploaded (`game.json`, `roblox.ui`) and the place is saved. Left: item pictures for the toolbar, and which screen comes next. Rules: `references/ui-standards.md`.
+   Buildings are paused.
 
 Asset work not started; pick it up only when the game needs it:
 

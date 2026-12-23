@@ -187,6 +187,10 @@ def brief(graph: dict, request: str, game: str | None) -> dict:
         # the user's own later brief for the furniture library outranks the package's starting values
         if "furniture" in chain and "bakery.furniture_brief" in nodes:
             out["later_briefs"] = [{"note": "bakery.furniture_brief", "text": nodes["bakery.furniture_brief"]["text"]}]
+        # the interface direction (2026-12-22) outranks the plan's few lines about screens
+        if any(ent[k]["note"] == "bakery.factory_interface" for k in found):
+            out.setdefault("later_briefs", []).extend(
+                {"note": i, "text": nodes[i]["text"]} for i in ("bakery.ui_standards", "bakery.ui_typography") if i in nodes)
         out["rejected_looks"] = [cite(cid) for cid, c in claims.items() if c["kind"] == "diagnostic" and cid not in told]
         logs = ["disc.plush-decisions"] if {"plush", "plush_set"} & set(chain) else []
         logs += ["bakery.decisions"] if not logs or "furniture" in chain else []

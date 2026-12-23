@@ -13,5 +13,6 @@
  {"q": "toy basket", "game": "cozy_bakery", "expect": ["bakery.toy_basket", "bakery.plush_set", "PC71", "PC72", "PC73", "PC81", "C008", "disc.plush-decisions", "bakery.decisions", "bakery.plushie_factory", "bakery.everyday_design", "AD01", "AD02"], "never": ["PC20", "PC30", "C020", "bakery.plush_shelf", "bakery.armchair"]},
  {"q": "walking teddy bear plush", "game": "default", "expect": ["PC31", "PC47", "C037"], "never": ["PC04", "PC20", "PC26", "C004", "bakery.plush", "bakery.teddy", "bakery.style", "bakery.plushie_factory", "AD02"]},
  {"q": "sewing machine", "game": "plushie_factory", "expect": ["bakery.machinery", "bakery.plushie_factory", "bakery.everyday_design", "bakery.furniture_layers", "bakery.material_grammar", "AL4"], "never": ["C020", "bakery.food"]},
- {"q": "shop wall and floor", "game": "Build a Plushie Factory", "expect": ["bakery.environment", "bakery.plushie_factory", "bakery.detail_by_role", "AL3"], "never": ["C020", "bakery.food"]}
+ {"q": "shop wall and floor", "game": "Build a Plushie Factory", "expect": ["bakery.environment", "bakery.plushie_factory", "bakery.detail_by_role", "AL3"], "never": ["C020", "bakery.food"]},
+ {"q": "HUD button", "game": "plushie_factory", "expect": ["bakery.ui_standards", "bakery.ui_typography", "bakery.factory_interface"], "never": ["C020", "bakery.food"]}
 ]

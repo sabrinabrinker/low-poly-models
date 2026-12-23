@@ -93,6 +93,36 @@
       "FurnShortShelf_1": "80750151554950",
       "FurnWovenBasket_1": "139028867360638",
       "ToyShop": "135106435096734"
+    },
+    "ui": {
+      "hud-cash": {
+        "image_asset_id": "91913238060409",
+        "hash": "1c26a1492815"
+      },
+      "hud-shop": {
+        "image_asset_id": "103838247754356",
+        "hash": "3d64b03626c1"
+      },
+      "hud-blank": {
+        "image_asset_id": "75631747145921",
+        "hash": "b806af6a5a5a"
+      },
+      "hud-icon-book": {
+        "image_asset_id": "135030464309143",
+        "hash": "134d2baba8a7"
+      },
+      "hud-icon-build": {
+        "image_asset_id": "77252169092626",
+        "hash": "e1029aed17e9"
+      },
+      "hud-icon-bag": {
+        "image_asset_id": "73072963850781",
+        "hash": "0bcef2060fa8"
+      },
+      "hud-slot": {
+        "image_asset_id": "136100822843602",
+        "hash": "c5c1871f4ca3"
+      }
     }
   },
   "style": {

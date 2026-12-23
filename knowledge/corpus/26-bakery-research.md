@@ -204,6 +204,8 @@ leads: Does reading the brief first cut the number of rebuilds an asset needs?
 
 `python3 knowledge/brief.py "cinnamon roll" --game cozy_bakery` prints what to know before building: for furniture first the user's later furniture brief in full, then the matched recipe or family, style rules, build numbers and the existing recipe with its measured size and triangles, Roblox and Blender facts kept apart from preferences, rejected looks with remedies, the "Rejected" lines of the decision log that fits the request (bakery.decisions for food and furniture, disc.plush-decisions for plush, both for plush furniture), test results, open questions and the quality gate, each with its claim, source or note id. It follows typed relations instead of text similarity, so related rules arrive together. The style applies only when the game matches; other games get platform facts alone. `--test` checks the cases in knowledge/eval/briefs.json.
 
+A request about a screen, menu or HUD also gets the user's interface direction (bakery.ui_standards, bakery.ui_typography) since 2026-12-22.
+
 ## disc.furniture-studio | Cottage chair and table in Studio: look, seat and collision
 kind: discovery
 topic: Discoveries

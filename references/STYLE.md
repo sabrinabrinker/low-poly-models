@@ -94,6 +94,8 @@ counts or shaders, because no source describes them.
 10. **Buildings are art too.** Real roofs, windows, trim and planting at the furniture's level:
     [building-standards.md](building-standards.md) (approved with the toy shop on 2026-12-22; each further building needs its own approval).
     Boxes made of Parts are temporary and marked so.
+11. **One interface, one typeface.** Cream, cocoa, sage, strawberry and honey; the user's artwork
+    with live text; Fredoka everywhere: [ui-standards.md](ui-standards.md).
 
 ## Cozy bakery: furniture and baked goods
 
@@ -431,6 +433,9 @@ high is a stair for an avatar. Values and failures: `disc.furniture-build`.
 | [Zxgly, Cartoony UI pack](https://zxgly.itch.io/free-cartoony-roblox-ui-pack) | 13 simulator menus (inventory, store, daily rewards, spin wheel, season pass, rebirth, worlds, gifting) built from Frames, not images; buttons docked left and right of the screen; one config table drives a menu manager; panels pop open as one piece; open, close and hover sounds; gamepad support (B closes); typed strict Luau. |
 
 ### Rules for UI
+
+For Build a Plushie Factory [ui-standards.md](ui-standards.md) goes first: its HUD uses the user's
+artwork instead of plain Frames, without text strokes. The rules below fill the gaps.
 
 1. **Native objects, not images.** Frames with UICorner, UIStroke and
    UIGradient. Images only for icons. Cheaper, sharper on every screen,
