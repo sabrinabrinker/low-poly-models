@@ -1,0 +1,212 @@
+{
+ "name": "Money",
+ "game": "cozy_bakery",
+ "kind": "money",
+ "sheet": "furniture",
+ "glb": "exports/static/cozy_bakery/Money.glb",
+ "tints": {
+  "Coin": "#F0C567",
+  "Paper": "#B4CFA6",
+  "Trim": "#FCF5E6"
+ },
+ "groups": {
+  "MoneyCoin": {
+   "tris": 68,
+   "channels": [
+    "Coin"
+   ]
+  },
+  "MoneyCoins": {
+   "tris": 184,
+   "channels": [
+    "Coin"
+   ]
+  },
+  "MoneyBundle": {
+   "tris": 104,
+   "channels": [
+    "Paper",
+    "Trim"
+   ]
+  },
+  "MoneyBills": {
+   "tris": 188,
+   "channels": [
+    "Coin",
+    "Paper",
+    "Trim"
+   ]
+  },
+  "MoneyHeap": {
+   "tris": 556,
+   "channels": [
+    "Coin",
+    "Paper",
+    "Trim"
+   ]
+  }
+ },
+ "meshes": {
+  "MoneyCoin_Coin": {
+   "center": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.3,
+    0.082,
+    0.2853
+   ],
+   "tris": 68
+  },
+  "MoneyCoins_Coin": {
+   "center": [
+    -0.003,
+    0.003,
+    0.003
+   ],
+   "size": [
+    0.322,
+    0.286,
+    0.3033
+   ],
+   "tris": 184
+  },
+  "MoneyBundle_Paper": {
+   "center": [
+    0.0,
+    0.0005,
+    0.0
+   ],
+   "size": [
+    0.72,
+    0.2009,
+    0.38
+   ],
+   "tris": 56
+  },
+  "MoneyBundle_Trim": {
+   "center": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.238,
+    0.188,
+    0.372
+   ],
+   "tris": 48
+  },
+  "MoneyBills_Coin": {
+   "center": [
+    0.0,
+    0.206,
+    -0.0051
+   ],
+   "size": [
+    0.17,
+    0.0,
+    0.153
+   ],
+   "tris": 8
+  },
+  "MoneyBills_Paper": {
+   "center": [
+    0.001,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.734,
+    0.376,
+    0.392
+   ],
+   "tris": 84
+  },
+  "MoneyBills_Trim": {
+   "center": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.752,
+    0.4,
+    0.42
+   ],
+   "tris": 96
+  },
+  "MoneyHeap_Coin": {
+   "center": [
+    -0.0061,
+    -0.115,
+    -0.2103
+   ],
+   "size": [
+    0.8675,
+    0.222,
+    0.3504
+   ],
+   "tris": 348
+  },
+  "MoneyHeap_Paper": {
+   "center": [
+    -0.0082,
+    -0.0059,
+    0.09
+   ],
+   "size": [
+    0.8611,
+    0.4281,
+    0.5981
+   ],
+   "tris": 112
+  },
+  "MoneyHeap_Trim": {
+   "center": [
+    -0.0111,
+    -0.0216,
+    0.0954
+   ],
+   "size": [
+    0.383,
+    0.3849,
+    0.4347
+   ],
+   "tris": 96
+  }
+ },
+ "size": {
+  "MoneyCoin": [
+   0.3,
+   0.07,
+   0.3
+  ],
+  "MoneyCoins": [
+   0.34,
+   0.28,
+   0.34
+  ],
+  "MoneyBundle": [
+   0.72,
+   0.2,
+   0.38
+  ],
+  "MoneyBills": [
+   0.76,
+   0.4,
+   0.42
+  ],
+  "MoneyHeap": [
+   0.9,
+   0.44,
+   0.8
+  ]
+ },
+ "tray": [
+  1.86,
+  1.44
+ ]
+}

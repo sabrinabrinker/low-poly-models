@@ -69,3 +69,70 @@ Text on any of the four light colours is cocoa, never white: white on them is to
 - Workbench, sewing machine and checkout stay at their objects in the world.
 - The market is a place. Shop shows the way there and opens the store only within reach of it.
 - Each further screen waits for the user's approval of the one before.
+
+# The interface kit: every menu after the HUD
+
+The user's permanent UI standard, 2026-12-24: the plain buttons of the supplied sheets, blank, with live Fredoka on
+top. The HUD above keeps its own approved artwork. Graph: `bakery.ui_kit`. Code: `UI/Skin` puts pictures on,
+`UI/Kit` builds everything out of them; no menu draws its own buttons. Screens: `docs/ui/` in the game's folder.
+Look approved and all 23 pictures uploaded on 2026-12-24; ids in `game.json` under `roblox.ui` as `kit-<name>`.
+
+## The pictures (`games/cozy_bakery/ui/kit/`, cut by `scripts/ui_art.py --only kit`)
+
+| For | Picture | Stretches |
+|---|---|---|
+| The main action: Prepare, Start Sewing, Stitch!, Buy | `button-green`, `button-green-pressed` | nine-slice |
+| Every other action, tabs, minus and plus | `button-cream`, `button-cream-pressed` | nine-slice |
+| Taking back, cancelling | `button-rose` | nine-slice |
+| Any button that cannot be pressed now | `button-off` | nine-slice |
+| Closing (top right), going back (top left) | `button-close`, `button-back` | never |
+| A menu's surface and the machine bar | `tile` | nine-slice |
+| A list entry; a tile at rest | `tile-quiet` | nine-slice |
+| The chosen tile; one that cannot be chosen | `tile-chosen` with `badge-check`; `tile-off` | nine-slice; badge never |
+| Titles, bubbles, messages | `pill-cream` | round ends, scaled to its height |
+| A number that matters now ("2 / 2 ingredients"); a message that something did not work | `pill-honey` | the same |
+| A small fact ("Batch: 4"); the next-step hint | `pill-quiet`; `pill-wide` | the same |
+| Stitch check | `meter`, `meter-good`, `meter-perfect`, `meter-needle`, `dot`, `dot-done` | the two zones only |
+
+## States
+
+| State | Button | Tile | Movement |
+|---|---|---|---|
+| Normal | its picture | `tile-quiet` | none |
+| Pointer over it | the same | `tile` | grows to 1.03 in 0.1 s |
+| Pressed | pressed picture; one without a pressed picture is tinted darker; words 2 pixels lower | tinted darker | sinks to 0.95 in 0.1 s |
+| Selected | green | `tile-chosen` and tick | short pop from 1.06 |
+| Disabled | `button-off`, words 25 % fainter | `tile-off` | none, press ignored |
+
+- The pressed area never changes its size, only the face on it. All movement stops with Roblox's reduced motion setting.
+- A state is never told by colour alone: tick, words or a message come with it.
+
+## Words
+
+- Titles, buttons, names, numbers: `Kit.TITLE`; explanations: `Kit.BODY`. SemiBold and Bold look the same in Studio (see Fredoka above).
+- Dark cocoa on cream, honey and light green; white with a 1.2 pixel dark edge on green and rose buttons.
+- Sizes on the design screen: menu title 22, button 18, list name 17, tile name 12.5 bold, explanation 14.
+- A button says a verb and, when money is spent, the price: "Buy $16". No picture ever holds a word.
+
+## Size and place
+
+- Design screen 812 x 375, scaled 0.65 to 1.5; landscape only. Everything pressable is at least 44 x 44 there and inside the safe area.
+- All rims are equally thick: `Skin` draws a picture pixel as 0.27 points, whatever the control's size.
+- At a machine: bar along the bottom, title at the top, close top right; the middle stays free for the machine. A list opens beside the machine, not over it, and hides the bubble.
+- Away from a machine: one card in the middle, 440 wide, title top left, close top right, rows of 56 with the actions at their right end.
+
+## The menus to come (not built; each waits for approval of the one before)
+
+| Menu | Made of |
+|---|---|
+| Recipe book | card; tabs as cream buttons (green when open); plushies as tiles, an undiscovered one as a dark shape with a hint; "3 / 7" on honey |
+| Furniture shop | the Build sheet as it is now, with tiles and item pictures instead of word buttons once pictures exist; price on the green button |
+| Inventory (Bag) | card with tabs by kind; tiles with the count at the top right, the chosen one's facts and actions in a strip like the machine bar's |
+| Worker management | card with one row a worker: picture, name, task as a quiet pill; one cream button for the task, green to hire, rose to dismiss |
+| Machine upgrades | the machine bar: level now and next as quiet pills, what changes in words, green "Upgrade $…", disabled with the reason when it is too dear |
+
+## Looking before an upload
+
+`scripts/ui_preview.py` packs a smaller stand-in, `tools/ui_preview.luau` in the game's folder shows the screens with it in Edit.
+A picture without an id shows in a playtest as a plain rounded box in its colour. After an upload write its id to
+`game.json` under `roblox.ui` as `kit-<name>`, then run `tools/ui_skin_config.py`. Before any upload: graph note `bakery.upload_check`.

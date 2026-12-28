@@ -139,7 +139,8 @@ based_on: art.architecture.toy-shop, disc.toy-shop-in-studio, disc.factory-place
 tags: door, folding, hinge, animation, collision, open, closed, customer, npc, owner, visitor, prompt, state machine, pose
 leads: Do the doors stay in step for two players on a slow connection? ;; Should Open or Closed be saved between visits?
 
-Three layers kept apart: the server decides where the doors belong (attribute DoorsOpen), each client moves the panels by itself, and one thin block closes the doorway. Panels never collide while they move. The block turns solid only after the doors are shut with nobody near; folded panels get their boxes back only at rest. Closing the shop stops new customers at once, those outside turn back, and the doors wait for the last customer inside.
+REVISED (user, 2026-12-24): players passing by must not move the doors, and nothing about them collides; everybody walks through at any time. The block and all collision states described here are gone, only the owner and customers leaving a closed shop move the panels, and the owner's press moves them on that screen before the server answers (15 ms instead of a round trip; 0.45 s to open, 0.6 s to close).
+Until then: three layers kept apart: the server decides where the doors belong (attribute DoorsOpen), each client moves the panels by itself, and one thin block closes the doorway. Panels never collide while they move. The block turns solid only after the doors are shut with nobody near; folded panels get their boxes back only at rest. Closing the shop stops new customers at once, those outside turn back, and the doors wait for the last customer inside.
 Tested with one player: open and close from both sides, owner walks in and out of a shut shop, a visitor outside is stopped, a visitor inside walks out without being pushed (0.00 studs sideways), a customer holding a plushie paid and left before the doors shut, sewing went on while closed, requests from afar or with a wrong value refused. Not tested: two real players at once, a gamepad, a phone.
 Pose: hinge line of panel i lies on the door plane, panels turn left and right in turn by the same angle, so one number moves a whole side. Corners of the last panels cross the middle by up to 0.05 studs at small angles, unseen.
 
@@ -275,7 +276,7 @@ depth: 4
 parent: art.lowpoly.architecture
 scope: cozy_bakery
 sources: experiment: Blender 5.3 renders, 2026-12-22 ; user:approval of the four stands, 2026-12-22
-path: architecture/market.py ; scripts/market.py ; references/market-stands.jpg ; references/market-stands-concept.jpg ; references/market-closeups.jpg ; references/market-counters.jpg
+path: architecture/market.py ; architecture/sugar.py ; scripts/market.py ; references/market-stands.jpg ; references/market-stands-concept.jpg ; references/market-closeups.jpg ; references/market-counters.jpg
 based_on: art.lowpoly.architecture, art.architecture.toy-shop, bakery.market_proposal
 tags: market, stall, stand, counter, shelf, cloth roll, bolt, folded cloth, basket, wicker, spool, yarn, sack, pellets, foam beads, pincushion, sachet, pedestal, canopy, name board, rope, locked, attendant, display anchor, approved, reference
 leads: How few triangles can a stand have when goods are shared meshes placed many times?
@@ -286,7 +287,10 @@ In the file: GOODS (a display model for every material look, tinted by the chann
 Detail pass (user, 2026-12-23): ribbon tails leave the outer turn of their roll as one strip with thickness; the tomato has six lobes, felt leaves, pins stuck in its shoulder and a piped collar on the lid; the fox stands 0.35 higher to be seen over the foam beads. Rainbow's counter holds four displays, two on each side of the rabbit; its pellet sacks gave way to a basket of short rolls.
 Dreamy's canopy, seen in Studio from above (2026-12-23): five post tops came through the cloth and the straight-sided honey cord cut in and out of it. Posts now end inside their drapes, drapes end in the slope of the canopy, and the cord follows every strip's swell.
 Undersides (2026-12-23): Cotton's and Rainbow's gables are boarded (gable()), Specialty has a boarded ceiling (soffit()), Rainbow's vault shows its stripes and two hoops, Dreamy's ring is open, so the canopy's two colours show.
+Cotton's stall is Stuffing Central since 2026-12-25: three open stuffing sacks on a cradle (architecture/stuffing_crest.py, approved by the user) instead of the cotton bolls, now 21,742 triangles; `scripts/stuffing.py -- --export` exports this stall alone, asset 76159622341435.
 What a render pointed out: a boarded wall needs two faces, one a side; plain white goods vanish on a cream wall until ribbons tie them; checks made of raised strips look like loose string, the painted gingham tile with piped corners does not; trays that fold out need the front posts set back.
+
+Since 2026-12-26 scripts/market.py also builds the fifth stand (`--what sugar`, `--export --only sugar`, architecture/sugar.py, see bakery.sugar_stitch); the approved four and their export are unchanged.
 
 ## art.market.garden | Market garden kit and plan (architecture/garden.py)
 kind: artifact
@@ -345,7 +349,40 @@ USER: every ingredient that can be bought now has its own physical display, and 
 USER: goods sit naturally: no clipping, floating or overlap, clearly apart, and never in front of the attendant. They change with the shared rotation and always match the ingredient's ID. Active goods look different from fixed decoration. Purchases and personal quantities stay with the server. A countdown shows the next refresh.
 SUPERSEDED (user, 2026-12-23): two places at every stand with a longer list in the panel. That conflict was named first and the user settled it with the numbers above.
 CHOICE: the mark of active goods is one round display stand: cream drum, honey rims, pink felt top and a card with the ingredient's name in live Fredoka. Decoration never stands on one, and decoration never shows a kind of goods the stand does not sell.
-CHOICE: model side: DISPLAY and showpiece() in architecture/market.py; every good stands on its base at height 0 within radius 0.74; at Rainbow Threads the attendant stands in the middle between two pairs. Game side: attachments Display1 to Display4 on the stand's counter with the attribute MaterialId; Market.stock is the whole stock in the order of the places, and counter, panel and server check all read it; MarketBuilder.display swaps the model (tag MarketGoods) and the card. A test compares the number of places in the model with the stock.
+CHOICE: model side: DISPLAY and showpiece() in architecture/market.py; every good stands on its base at height 0 within radius 0.74; at Rainbow Threads the attendant stands in the middle between two pairs. Game side: attachments Display1 to Display4 on the stand's counter with the attribute MaterialId; Market.stock is the whole stock in the order of the places, and counter, panel and server check all read it; MarketBuilder.display swaps the model (tag MarketGoods) and the card.
+SUPERSEDED (user, 2026-12-24): the single model on a place, the panel, the amount as a number and the countdown at the counter: see bakery.market_baskets. The places, the round display stand and the one list stay. A test compares the number of places in the model with the stock.
+
+## bakery.market_baskets | Physical stock: one model in the basket is one unit (user's rule)
+topic: Plushie Factory game design
+depth: 8
+parent: bakery.market_display
+scope: cozy_bakery
+sources: user:message, 2026-12-24 ; repo:src/client/Market/Basket.luau in the game's folder ; repo:docs/market/baskets in the game's folder
+based_on: bakery.market_display, disc.stock-from-clock, art.market.concept
+tags: basket, crate, tray, stock, unit, sold out, sign, rarity, purchase, animation, restock, personal, client side, pooling, proximity card, no menu, market
+leads: Can furniture be sold the same way, or are its pieces too large to show every unit? ;; Do players count the units, or do they only see full and nearly empty?
+
+USER: no number of what is left anywhere. Each display place holds a themed basket, crate or tray; each model in it is exactly one unit, arranged neatly without clipping, floating or overlap. A purchase takes one model out and into the inventory, the container gets emptier, an empty one shows a small Sold Out sign, new stock appears in it with an animation. The card at the stand shows only name, rarity and the button with the price. Personal amounts and the shared rotation stay; each player sees their own. No further shop menus.
+CHOICE: straw basket for piles (cotton, sachets), slatted crate for rolls, low tray for ribbon, pellets and beads. 12 places in each, the whole personal share: three rows of four on steps, two layers of six, or a ring of seven, one in the middle and four on top. A test computes that units never touch, stay inside and that neighbouring containers stay apart; the last one put in is the first one sold.
+CHOICE: what has no limit (Cotton Corner) shows 12, empties with every purchase and is filled up 1.2 seconds after the last. The time until new stock is only on the Sold Out sign.
+CHOICE, may be changed: rarity follows the stand (Common, Uncommon, Rare, Epic) and has no effect.
+Build: only the player's own device makes the models, from amounts the server already sends; they collide with nothing, cast no shadow, are kept for use again and exist only within 60 studs. Most triangles in one container about 15,000 (fleece), four crates of plain rolls about 17,000: desktop Studio, no phone yet.
+Crates, trays and the sign are plain parts and wait for the user's approval of their look; basket and goods are the approved market models.
+
+## disc.baskets-in-studio | Several prompts on one counter, and trials with other numbers
+kind: discovery
+topic: Discoveries
+depth: 1
+parent: disc
+sources: experiment: playtests, Studio 0.751, 2026-12-24 ; repo:.roblox/discoveries.md in the game's folder
+based_on: bakery.market_baskets, disc.stock-from-clock
+tags: ProximityPrompt, nearest, camera, exclusivity, BillboardGui, AlwaysOnTop, click, playtest, config, hash, animation, error loop, Edit
+leads: Does the nearest basket also feel right with a thumbstick and a camera behind the player?
+
+Of several ProximityPrompts in reach Roblox shows the one nearest to the middle of the view, not to the player, so the card named the neighbour's goods. Enable only the prompt nearest to the character, with 0.3 studs of margin against flicker.
+A prompt with Style Custom and an own BillboardGui in PlayerGui answers the key and a click or tap on its button. Captures leave the billboard out while AlwaysOnTop is on.
+To test locked or slow things without a cheat in the game: change the config script in Edit, start the playtest, put the script back in Edit while it runs and compare its hash. Used for open stands, 90-second rotations, start money, and a plush on the shelf with impatient customers.
+An animation runner that removes a run only after its step has worked keeps a failing one for ever: trial displays destroyed too early in Edit wrote one error every frame until their list was emptied.
 
 ## bakery.closeup_inspection | Close-up inspection of every asset (permanent requirement)
 topic: Plushie Factory game design

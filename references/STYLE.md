@@ -111,6 +111,10 @@ counts or shaders, because no source describes them.
     future building, unless the user asks for it. A camera in the way comes closer or moves.
     So every inside, ceiling and roof is modelled to be seen, and every building brings the
     unseen camera walls that stop the camera: [building-standards.md](building-standards.md).
+14. **Every piece can be painted, in the same way** (the user's permanent rule, 2026-12-24). Two groups
+    at most, wood finish and painted or upholstered accent, one mesh each on neutral sheets, so grain,
+    weave and shading survive every colour. Colours are a fixed list of ids, previewed on the piece,
+    free, saved and seen by visitors: [furniture-paint.md](furniture-paint.md).
 
 ## Cozy bakery: furniture and baked goods
 
@@ -321,9 +325,9 @@ the ear base (mushroom ear); long high steps; one bear recoloured as another ani
 ### Static shelf plushies
 
 The second category (`plush_decor_*`; rules `bakery.plush_static`, technique
-`disc.plush-velvet`). **Calibration prototypes, fifth version, waiting for the user's
-review**: narwhal, penguin, sleeping cat. Axolotl, frog, seal, duck, piglet and hedgehog follow only
-after the user confirms the style.
+`disc.plush-velvet`). **Narwhal, penguin and sleeping cat: fifth version approved by the
+user on 2026-12-24 and locked** (baselines in style.json); uploaded and in the game. They set the
+style for axolotl, frog, seal, duck, piglet and hedgehog, each shown grey and painted first.
 
 **Sculpted padded volumes, neither sterile primitives nor melted blobs**
 (`bakery.plush_balance`): every part keeps its own outline and is blended only where it
@@ -346,6 +350,26 @@ merged is a shape fault; flat, frayed or speckled is a paint fault.
 ![The same without colour](plush-decor-grey.jpg)
 
 ![On shelf, cushion, table and in the basket, next to the walkers](plush-decor-room.jpg)
+
+**Axolotl, frog, seal, duck, piglet and hedgehog: approved by the user on 2026-12-24 and locked**
+(baselines in style.json; `art.plush.decor-six`, `disc.plush-six`). Uploaded and in the game.
+Garden Frog, Picnic Duck, Shortcake Piglet and Flower Hedgehog are prints on the same models
+(`art.plush.decor-colors`), approved by the user on 2026-12-24.
+
+![Approved models left, the four printed designs right](plush-decor-four-designs.jpg)
+
+The sheep (`plush_decor_sheep`, `art.plush.decor-sheep`) is approved and locked since 2026-12-24.
+Its wool is one skin with rows of soft pads, never separate balls.
+
+![Sheep beside the approved cat, penguin and narwhal](plush-decor-sheep-shape-paint.jpg)
+
+Ribbon Lamb, Strawberry Sheep and Lavender Sheep are prints on the same model, approved 2026-12-24.
+
+![The sheep and its three printed designs](plush-decor-three-sheep.jpg)
+
+![Approved three and the new six, grey and painted](plush-decor-six-shape-paint.jpg)
+
+![The new six from every side](plush-decor-six-views.jpg)
 
 | | Animated (`plush_walk_*`) | Static (`plush_decor_*`) |
 |---|---|---|

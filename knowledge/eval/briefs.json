@@ -14,5 +14,12 @@
  {"q": "walking teddy bear plush", "game": "default", "expect": ["PC31", "PC47", "C037"], "never": ["PC04", "PC20", "PC26", "C004", "bakery.plush", "bakery.teddy", "bakery.style", "bakery.plushie_factory", "AD02"]},
  {"q": "sewing machine", "game": "plushie_factory", "expect": ["bakery.machinery", "bakery.plushie_factory", "bakery.everyday_design", "bakery.furniture_layers", "bakery.material_grammar", "AL4"], "never": ["C020", "bakery.food"]},
  {"q": "shop wall and floor", "game": "Build a Plushie Factory", "expect": ["bakery.environment", "bakery.plushie_factory", "bakery.detail_by_role", "AL3"], "never": ["C020", "bakery.food"]},
- {"q": "HUD button", "game": "plushie_factory", "expect": ["bakery.ui_standards", "bakery.ui_typography", "bakery.factory_interface"], "never": ["C020", "bakery.food"]}
+ {"q": "HUD button", "game": "plushie_factory", "expect": ["bakery.ui_standards", "bakery.ui_typography", "bakery.factory_interface"], "never": ["C020", "bakery.food"]},
+  {"q": "mossy rock with ferns", "game": "Build a Plushie Factory", "expect": ["bakery.nature", "bakery.nature_depth"], "never": ["C020"]},
+  {"q": "round tree with leaves", "game": "Build a Plushie Factory", "expect": ["bakery.nature", "bakery.nature_depth", "bakery.nature_landscape", "bakery.nature_performance", "bakery.asset_quality"], "never": ["C020"]},
+  {"q": "flower bed with daisies", "game": "Build a Plushie Factory", "expect": ["bakery.nature", "bakery.nature_depth", "bakery.nature_landscape", "bakery.nature_performance", "bakery.asset_quality"], "never": ["C020"]},
+  {"q": "grass ground texture", "game": "Build a Plushie Factory", "expect": ["bakery.nature", "bakery.nature_depth", "bakery.nature_landscape", "bakery.nature_performance", "bakery.asset_quality"], "never": ["C020"]},
+  {"q": "cobblestone path with moss", "game": "Build a Plushie Factory", "expect": ["bakery.nature", "bakery.village_paths", "bakery.village_life"], "never": ["C020"]},
+  {"q": "bench beside a mailbox", "game": "Build a Plushie Factory", "expect": ["bakery.village_life", "bakery.nature_depth", "bakery.asset_quality"], "never": ["C020"]},
+  {"q": "armchair", "game": "plushie_factory", "expect": ["bakery.asset_quality"], "never": ["bakery.nature", "bakery.nature_depth", "bakery.nature_landscape", "bakery.nature_performance", "bakery.village_life"]}
 ]

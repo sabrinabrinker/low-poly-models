@@ -279,6 +279,7 @@ class Palette:
         style = self.cfg.get("style", {})
         self.gradient = float(style.get("gradient", 0.0))  # 0 = flat swatches
         self.ramps = data.get("ramps", {})
+        self.painted = data.get("painted", {})  # more cloths for velvet.py, which needs no room on the sheet
         self.patterns = data.get("patterns", {})
         if len(self.ramps) > MAX_RAMPS or len(self.patterns) > MAX_PATTERNS:
             raise ValueError(f"At most {MAX_RAMPS} ramps and {MAX_PATTERNS} patterns fit in one palette image.")

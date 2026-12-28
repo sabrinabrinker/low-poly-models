@@ -148,15 +148,30 @@ def attendant(name, M):
 
 
 GROUPS = {**{n.capitalize(): ("stand", n) for n in market.STANDS}, **{n: ("good", n) for n in market.GOODS}, **{n: ("piece", n) for n in garden.PIECES}}
+import sugar  # noqa: E402  the fifth stand; added after GROUPS, so the approved market's export stays as it is
+
+sugar.register(market)
+import cart  # noqa: E402  the Flower Cart on the hill
+
+cart.register(market)
+import woodland  # noqa: E402  the Woodland Stall on the hilltop
+
+woodland.register(market)
+OWN = {"sugar": sugar, "cart": cart, "woodland": woodland}  # stands with a file of their own
+VIEW["sugar"] = ((12.5, -29.0, 9.5), (0, 0, 6.8))
+VIEW["cart"] = ((12.5, -29.0, 9.5), (0, 0, 6.6))
+VIEW["woodland"] = ((12.5, -30.0, 9.5), (0, 0, 6.4))
+MORE = {k: {k.capitalize(): ("stand", k), **{n: ("good", n) for n in q.GOODS}} for k, q in OWN.items()}
+FILE = {"sugar": "SugarStitch", "cart": "FlowerCart", "woodland": "WoodlandStall"}
 
 
 def made(group):
-    kind, n = GROUPS[group]
+    kind, n = GROUPS.get(group) or next(q[group] for q in MORE.values() if group in q)
     if kind == "stand":
         return market.build(n)[:2]
     if kind == "piece":
         return garden.build(n)
-    b = arch.Build(n, garden.TINT, seed=3)
+    b = arch.Build(n, {**garden.TINT, **next((q.TINT for q in OWN.values() if n in q.GOODS), {})}, seed=3)
     market.good(b, n)
     return b.finish()
 
@@ -260,14 +275,14 @@ def loose(obj, near=0.03):
 def displays(name, obj):
     """As many display places as the stand sells ingredients, and room on each for every one there is."""
     bad, spots = [], market.DISPLAY[name]
-    if len(spots) != (4 if name == "rainbow" else 2):
+    if len(spots) != {"rainbow": 4, "sugar": 3, "cart": 3, "woodland": 3}.get(name, 2):
         bad.append(f"{len(spots)} display places")
     tree = BVHTree.FromObject(obj, bpy.context.evaluated_depsgraph_get())
     trees = []
     for x, y, z, turn, k in spots:
         M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(turn), 4, "Z") @ Matrix.Scale(k, 4)
         here = []
-        for n in market.GOODS:
+        for n in (OWN[name].GOODS if name in OWN else market.GOODS):
             g, _ = made(n)
             co = [M @ v.co for v in g.data.vertices]
             low = min(c.z for c in co) - z
@@ -292,7 +307,7 @@ def inspect(only):
         print("INSPECT", name, rep["tris"], "triangles, in the air:", air or "nothing", "displays:", wrong or "fine")
         bad += [*rep["problems"], *air, *wrong]
         bpy.data.objects.remove(obj, do_unlink=True)
-    for n in market.GOODS:
+    for n in (OWN[only[0]].GOODS if only[0] in OWN and len(only) == 1 else market.GOODS):
         obj, rep = made(n)
         air = loose(obj)
         print("GOOD", n, rep["tris"], "in the air:", air or "nothing")
@@ -320,19 +335,20 @@ def relayout():
     with open(path, encoding="utf-8") as f:
         side = json.load(f)
     old, side["layout"] = side["layout"], json.loads(json.dumps(rows()))
+    side["tints"] = {**garden.TINT}
     with open(path, "w", encoding="utf-8") as f:
         json.dump(side, f, indent=1)
     print("LAYOUT", len(side["layout"]), "pieces,", sum(r not in old for r in side["layout"]), "moved")
 
 
-def export():
-    """One GLB: a mesh <Group>_<Channel> each, every group at its own origin."""
+def export(only=""):
+    """One GLB: a mesh <Group>_<Channel> each, every group at its own origin. only: one stand of MORE, in its own file."""
     folder = os.path.join(ROOT, "exports", "glb", "cozy_bakery")
-    path = os.path.join(folder, "MarketGarden.glb")
+    path = os.path.join(folder, FILE[only] + ".glb" if only else "MarketGarden.glb")
     rb = lambda v: [round(-v[0], 4) + 0.0, round(v[2], 4) + 0.0, round(v[1], 4) + 0.0]
     boxes = lambda items: [[*rb(c), s[0], s[2], s[1]] for c, s in items]
     parts, info, groups = [], {}, {}
-    for group in GROUPS:
+    for group in MORE[only] if only else GROUPS:
         obj, rep = made(group)
         groups[group] = {"tris": rep["tris"], "channels": list(obj["lp_channels"])}
         for i, ch in enumerate(obj["lp_channels"]):
@@ -372,6 +388,15 @@ def export():
             o.data.calc_loop_triangles()
             back[o.name.split(".")[0]] = len(o.data.loop_triangles)
     wrong = sorted(names ^ set(back)) + [n for n in names & set(back) if back[n] != info[n]["tris"]]
+    if only:
+        ax, ay, ah, animal, k = market.ATTEND.get(only, (0, 0, 0, None, 1))  # the hill's gate has nobody
+        at, half = market.SIGN[only]
+        side = {"name": market.NAMES[only], "tints": {**market.TINT}, "groups": groups, "meshes": info, "solid": boxes(market.SOLID[only]), "counter": rb((0, -market.COUNTER, 0)), "display": [[*rb((dx, dy, dz)), turn, q] for dx, dy, dz, turn, q in market.DISPLAY.get(only, ())],
+                "attendant": {"at": rb((ax, ay, ah + 0.08)), "animal": animal, "scale": k}, "sign": {"at": rb(at), "size": [2 * half - 1.1, 1.1], "ink": "FCF5E6"}}
+        with open(path[:-4] + ".json", "w", encoding="utf-8") as f:
+            json.dump(side, f, indent=1)
+        print("EXPORT", len(info), "meshes", sum(i["tris"] for i in info.values()), "triangles, round trip", wrong or "same")
+        return wrong
     layout = rows()
     stands = {}
     for n, (x, y, yaw) in garden.STAND.items():
@@ -393,6 +418,7 @@ def main():
     ap.add_argument("--inspect", action="store_true", help="pieces in the air, room on the display places; of the stands in --what")
     ap.add_argument("--view", default="", help="look from these sides instead: " + ",".join(CLOSE))
     ap.add_argument("--export", action="store_true")
+    ap.add_argument("--only", default="", help="with --export: one stand of MORE (sugar) in its own file")
     ap.add_argument("--layout", action="store_true", help="only rewrite where the pieces stand, in the sidecar")
     ap.add_argument("--out", default="market")
     ap.add_argument("--what", default="cotton")
@@ -411,7 +437,7 @@ def main():
     if a.check or a.export:
         for o in list(bpy.data.objects):
             bpy.data.objects.remove(o, do_unlink=True)
-        sys.exit(1 if (a.check and check()) or (a.export and export()) else 0)
+        sys.exit(1 if (a.check and check()) or (a.export and export(a.only)) else 0)
     for shot in a.what.split(","):
         for o in list(bpy.data.objects):
             bpy.data.objects.remove(o, do_unlink=True)
@@ -488,4 +514,5 @@ def main():
             bpy.ops.render.render(write_still=True)
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -63,18 +63,112 @@
     "furn_basket": 1500
   },
   "roblox": {
+    "village_levels": "97517532423346",
+    "village_land": "83411448817531",
+    "sugar_stitch": "95405962455188",
+    "petal_pine": "111520659687558",
+    "flower_cart": "125846208853996",
+    "woodland_stall": "94608744521185",
+    "hill_gate": "134160692157504",
+    "outfits": {
+      "PicnicApron": "102644641491731",
+      "PicnicOveralls": "114563827915706",
+      "StrawberryDress": "104683365130681",
+      "StrawberryBeret": "122085178060231",
+      "BananaCardigan": "98977121741662",
+      "BananaHat": "81610459838821",
+      "FluffyVest": "94947099330612",
+      "FluffyCape": "107528897763139",
+      "DreamySweater": "90332048468722",
+      "DreamyScarf": "130301046446968",
+      "WoodlandSmock": "84112042575570",
+      "WoodlandAcornCap": "77863997713942"
+    },
+    "furniture_packs": { "LittleTreasures": "126740349782922" },
+    "items": {
+      "sheets": [
+        "90401363533728",
+        "73290871133333",
+        "100225410438103",
+        "112499352732148",
+        "124413599297232",
+        "85810247003636",
+        "90169734890070",
+        "124987301107237",
+        "84491608064777",
+        "100620195986460",
+        "130275429187887",
+        "86147823215535",
+        "115582931356991"
+      ]
+    },
     "palette_image_asset_id": "97479880497167",
     "palette_hash": "5a2bc1ea9cf4",
     "sheets": {
       "plush": {
         "palette_image_asset_id": "124048925131132",
-        "palette_hash": "75dc7b88209e"
+        "palette_hash": "75dc7b88209e",
+        "colors": {
+          "cherry": "109032515228606",
+          "strawberry": "109276784193147",
+          "picnic": "91854856221666",
+          "vanilla": "99491228277228",
+          "honey": "132118854126881"
+        }
+      },
+      "decor": {
+        "paint": {
+          "PlushDecorCat_1": "101739266937545",
+          "PlushDecorPenguin_1": "106624959478095",
+          "PlushDecorNarwhal_1": "117431076354735",
+          "midnight-cat": "127482484287365",
+          "tuxedo-penguin": "93978209120307",
+          "PlushDecorAxolotl_1": "136639507246292",
+          "PlushDecorFrog_1": "113368888614852",
+          "garden-frog": "132974992840872",
+          "PlushDecorSeal_1": "82480757148915",
+          "PlushDecorDuck_1": "115097608862364",
+          "picnic-duck": "85986927792045",
+          "PlushDecorPiglet_1": "88354905395975",
+          "shortcake-piglet": "91201033407130",
+          "PlushDecorHedgehog_1": "133161495861795",
+          "flower-hedgehog": "136883189819693",
+          "ribbon-lamb": "128329059378679",
+          "strawberry-sheep": "111509831874082",
+          "lavender-sheep": "123239070085664",
+          "PlushDecorBumblebee_1": "109233226504128",
+          "PlushDecorTurtle_1": "118353339390596",
+          "PlushDecorWhale_1": "139752049363994",
+          "dreamy-whale": "78959156326215",
+          "PlushDecorPanda_1": "86932583495611",
+          "PlushDecorBat_1": "96212916320802",
+          "velvet-bat": "126157347523196",
+          "PlushDecorCalf_1": "80429949905183",
+          "PlushDecorDragon_1": "126587423384435",
+          "PlushDecorMoth_1": "87499402604462"
+        }
       },
       "furniture": {
         "palette_image_asset_id": "133280761804979",
         "roughness_image_asset_id": "115690565821645",
         "palette_hash": "496a8c871345",
         "roughness_hash": "3ee8d6652be6"
+      },
+      "nature": {
+        "palette_image_asset_id": "77804429068732",
+        "model_asset_id": "105142975855632",
+        "ground": {
+          "Grass": "124628504484805",
+          "Dirt": "87422348500188",
+          "Worn": "110519185484027"
+        }
+      },
+      "village": {
+        "palette_image_asset_id": "138239772333298",
+        "ground": {
+          "Grass": "137401874256694",
+          "Dirt": "135293164825793"
+        }
       }
     },
     "props": {
@@ -94,9 +188,46 @@
       "FurnWovenBasket_1": "139028867360638",
       "ToyShop": "84395058013109",
       "MarketGarden": "112126044143292",
+      "Machinery": "129600949446203",
       "PlushWalkBear_1": "130860207104651",
       "PlushWalkRabbit_1": "132265445056008",
-      "PlushWalkFox_1": "86962641446150"
+      "PlushWalkFox_1": "86962641446150",
+      "PlushDecorCat_1": "83971041899544",
+      "PlushDecorPenguin_1": "110079420237211",
+      "PlushDecorNarwhal_1": "127447673820845",
+      "PlushDecorAxolotl_1": "136300195410351",
+      "PlushDecorFrog_1": "85642396786849",
+      "PlushDecorSeal_1": "108433316747152",
+      "PlushDecorDuck_1": "83586259618506",
+      "PlushDecorPiglet_1": "91841465205084",
+      "PlushDecorHedgehog_1": "125585164857385",
+      "PlushDecorSheep_1": "99540240539870",
+      "PlushDecorBumblebee_1": "117271278769032",
+      "PlushDecorTurtle_1": "77598027897426",
+      "PlushDecorWhale_1": "108933075617439",
+      "PlushDecorPanda_1": "93306163684512",
+      "PlushDecorBat_1": "104917974868541",
+      "PlushDecorCalf_1": "138856967144479",
+      "PlushDecorDragon_1": "80509692970465",
+      "PlushDecorMoth_1": "132190663092548",
+      "VillagePlants": "100470623497569",
+      "VillageProps": "137718757699370",
+      "VillagePaths": "99150758376701",
+      "VillagePathsMarket": "98761786684744",
+      "VillageGround": "83561343204328",
+      "Retail": "88967778135703",
+      "Money_Pieces": "94918346751954",
+      "CozyCouch": "127748512643086",
+      "CozyBench": "83524026583957",
+      "PicnicFurniture": "97553047774079",
+      "ShortcakeFurniture": "121788202945872",
+      "CozyCorner": "85037864594439",
+      "StuffingCentral": "76159622341435",
+      "WorkerStool": "114271119671879",
+      "Present": "115791573040236",
+      "ReadingBook": "112894180066249",
+      "RerollToken": "78895945860085",
+      "MeadowGrass": "139708975141332"
     },
     "ui": {
       "hud-cash": {
@@ -119,6 +250,10 @@
         "image_asset_id": "77252169092626",
         "hash": "e1029aed17e9"
       },
+      "hud-icon-workers": {
+        "image_asset_id": "127154887561760",
+        "hash": "0a9439fb1ce4"
+      },
       "hud-icon-bag": {
         "image_asset_id": "73072963850781",
         "hash": "0bcef2060fa8"
@@ -126,7 +261,132 @@
       "hud-slot": {
         "image_asset_id": "136100822843602",
         "hash": "c5c1871f4ca3"
+      },
+      "kit-badge-check": {
+        "image_asset_id": "114993370037365",
+        "hash": "cb2fa5338aa9"
+      },
+      "kit-button-back": {
+        "image_asset_id": "72495380010171",
+        "hash": "12f9325f84af"
+      },
+      "kit-button-close": {
+        "image_asset_id": "112510316615881",
+        "hash": "838bb7910400"
+      },
+      "kit-button-cream": {
+        "image_asset_id": "114026245327419",
+        "hash": "8f5628f598e0"
+      },
+      "kit-button-cream-pressed": {
+        "image_asset_id": "113104111229362",
+        "hash": "f52acb6f8f56"
+      },
+      "kit-button-green": {
+        "image_asset_id": "135168664816058",
+        "hash": "7038f33ac97e"
+      },
+      "kit-button-green-pressed": {
+        "image_asset_id": "109249751925287",
+        "hash": "7ae340ba69c4"
+      },
+      "kit-button-off": {
+        "image_asset_id": "136692203702924",
+        "hash": "0f7980d5a242"
+      },
+      "kit-button-rose": {
+        "image_asset_id": "102925370268149",
+        "hash": "8bf4d88386a5"
+      },
+      "kit-dot": {
+        "image_asset_id": "119776602233374",
+        "hash": "e6a3bbebcceb"
+      },
+      "kit-dot-done": {
+        "image_asset_id": "109575126462175",
+        "hash": "f793e411f117"
+      },
+      "kit-meter": {
+        "image_asset_id": "74505819509757",
+        "hash": "3d1dcfacaf07"
+      },
+      "kit-meter-good": {
+        "image_asset_id": "77546113367345",
+        "hash": "f0b606e2d1f7"
+      },
+      "kit-meter-needle": {
+        "image_asset_id": "130546970909832",
+        "hash": "bfe389e02d27"
+      },
+      "kit-meter-perfect": {
+        "image_asset_id": "135333009488279",
+        "hash": "e1f2fac4e7c6"
+      },
+      "kit-pill-cream": {
+        "image_asset_id": "96262309299411",
+        "hash": "9f45aba23d7a"
+      },
+      "kit-pill-honey": {
+        "image_asset_id": "118225686210853",
+        "hash": "9aa4c9b8c329"
+      },
+      "kit-pill-quiet": {
+        "image_asset_id": "107148017861337",
+        "hash": "a9b9e886f695"
+      },
+      "kit-pill-wide": {
+        "image_asset_id": "104505758140133",
+        "hash": "bdaad97bb633"
+      },
+      "kit-tile": {
+        "image_asset_id": "107864773963624",
+        "hash": "cb95c02de674"
+      },
+      "kit-tile-chosen": {
+        "image_asset_id": "82535958555471",
+        "hash": "5ac065c355ff"
+      },
+      "kit-tile-off": {
+        "image_asset_id": "89045731530226",
+        "hash": "9ddb20ab586e"
+      },
+      "kit-tile-quiet": {
+        "image_asset_id": "100690131222935",
+        "hash": "c1fd242d4d3e"
+      },
+      "TravelHome": "136225380074697",
+      "TravelMarket": "101148608315367"
+    },
+    "sky": {
+      "night": {
+        "side": "90388424870990",
+        "moon": "125314276602989",
+        "up": "128889134431950",
+        "down": "128833763083315"
+      },
+      "evening": {
+        "side": "137287240482250",
+        "up": "122450692239798",
+        "down": "114555548642984"
       }
+    },
+    "code_model": "75618146132690",
+    "villagers": {
+      "Waffles": "90204499071537",
+      "Meringue": "105101879422109",
+      "MaplePanda": "101346438775293",
+      "Pebble": "123612721206588",
+      "Pip": "120995114607180",
+      "Bubbles": "88058331696644",
+      "Pickles": "99273850078242",
+      "Pudding": "87746410014400",
+      "Honey": "82068287932313",
+      "Fable": "104824518575188",
+      "Mochi": "135173599352102",
+      "Clover": "84414382309398",
+      "Miso": "104839522841765",
+      "Bonbon": "122264227368419",
+      "Sprout": "137180812467155"
     }
   },
   "style": {

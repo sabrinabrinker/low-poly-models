@@ -88,10 +88,15 @@ Waiting on the user:
 5. The main HUD was approved, then rearranged at the user's request with a toolbar (2026-12-22). Its seven pictures
    are uploaded (`game.json`, `roblox.ui`) and the place is saved. Left: item pictures for the toolbar, and which screen comes next. Rules: `references/ui-standards.md`.
    Buildings are paused.
+6. The axolotl, frog, seal, duck, piglet and hedgehog are approved, locked and exported
+   (2026-12-24, `art.plush.decor-six`). Garden Frog, Picnic Duck,
+   Shortcake Piglet and Flower Hedgehog are painted on them and approved too (`references/plush-decor-four-designs.jpg`).
+   A sheep (`recipes/plush_decor_sheep.py`, `references/plush-decor-sheep-shape-paint.jpg`) is approved, locked and exported too.
+   All seven models and thirteen pictures are uploaded and in the game (the plain white sheep's picture is not used). The game's Ribbon Lamb, Strawberry Sheep and Lavender Sheep
+   are painted on it and approved (`references/plush-decor-three-sheep.jpg`).
 
 Asset work not started; pick it up only when the game needs it:
 
-- six more static plushies: axolotl, frog, seal, duck, piglet, hedgehog;
 - the other 15 pieces of the furniture library;
 - factory machines (rules in `bakery.machinery`).
 

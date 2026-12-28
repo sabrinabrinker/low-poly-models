@@ -11,6 +11,9 @@ don't need vertices, and shape and paint can be judged and changed separately.
     look.stripe("body", "caramel", points, width)            # a curved, tapering band
     look.glow(point, radius, 0.1)                # broad light on a crown, < 0 a soft shadow
     look.blush(point, radius, "#EFA9A6", 0.5)
+    look.gingham("body", "cherry", "cream", where)           # printed cloth: checks, flowers, berries
+    look.flower("body", point, 0.05, "milk", "butter")
+    look.berry("body", point, 0.06, "berry", "leaf")
 
 What the paint does, always gently: light from straight above (toys turn), a
 warm light and cooler shadow end of each ramp, contact shading where volumes
@@ -120,6 +123,119 @@ class Look:
 
         return self.cloth(on, ramp, where, low, span)
 
+    # ---- printed cloth: small motifs, painted where they lie on the skin --------
+
+    def _patch(self, at, up=(0, 0, 1), turn=0.0):
+        """Flat coordinates round the skin nearest to `at`: q -> (across, up, how far off the plane)."""
+        if not hasattr(self, "_tree"):
+            self._tree = BVHTree.FromBMesh(self.p.bm)
+        c, n, _, _ = self._tree.find_nearest(Vector(at))
+        v = Vector(up) - n * Vector(up).dot(n)
+        v = (v if v.length > 0.1 else Vector((0, 1, 0)) - n * n.y).normalized()
+        u = v.cross(n)
+        k, s = math.cos(turn), math.sin(turn)
+        u, v = u * k + v * s, v * k - u * s
+        c, u, v, n = (np.array(x) for x in (c, u, v, n))
+
+        def flat(q):
+            d = q.p - c
+            return d @ u, d @ v, np.abs(d @ n)
+
+        return flat
+
+    def gingham(self, on, ramp, light, where, size=0.05, along=None, low=0.3, span=0.42):
+        """Checked cloth inside `where`: a light ground, paler threads both ways and
+        full colour where they cross. along(q) -> the two directions of the weave."""
+        along = along or (lambda q: (q.x, q.z))
+        self.cloth(on, light, where, low + 0.08, span)
+
+        def bands(q):
+            return [np.abs((c / (2 * size)) % 1 - 0.5) * 2 * size - 0.5 * size for c in along(q)]
+
+        self.cloth(on, ramp, lambda q: np.minimum(where(q), np.maximum(*bands(q))), low + 0.3, span * 0.8)
+        return self.cloth(on, ramp, lambda q: np.minimum(where(q), np.minimum(*bands(q))), low, span)
+
+    def flower(self, on, at, size, petals, heart, turn=0.0, low=0.42, span=0.4):
+        """A five-petalled flower of radius `size`, as printed on cotton."""
+        flat = self._patch(at, turn=turn)
+
+        def petal(q):
+            u, v, off = flat(q)
+            r = np.hypot(u, v)
+            return np.where(off < size, size * (0.55 + 0.45 * np.abs(np.cos(2.5 * (np.arctan2(u, v))))) - r, -1.0)
+
+        def middle(q):
+            u, v, off = flat(q)
+            return np.where(off < size, 0.3 * size - np.hypot(u, v), -1.0)
+
+        return self.cloth(on, petals, petal, low, span).cloth(on, heart, middle, 0.3, 0.35)
+
+    def berry(self, on, at, size, fruit="berry", leaf="leaf", seed="cream", up=(0, 0, 1), turn=0.0):
+        """A strawberry `size` high from its middle, with a leafy cap and a few seeds."""
+        flat = self._patch(at, up, turn)
+
+        def body(q):
+            u, v, off = flat(q)
+            return np.where(off < size, size - np.hypot(u / (0.8 + 0.3 * np.clip(v / size, -1, 1)), v), -1.0)
+
+        def cap(q):
+            u, v, off = flat(q)
+            v = v - 0.82 * size
+            return np.where(off < size, size * (0.26 + 0.34 * np.abs(np.cos(2.5 * np.arctan2(u, v)))) - np.hypot(u, v), -1.0)
+
+        def seeds(q):
+            u, v, off = flat(q)
+            r = np.min([np.hypot(u - a * size, v - b * size) for a, b in ((-0.4, 0.2), (0.4, 0.2), (0, -0.05), (-0.22, -0.42), (0.24, -0.42))], axis=0)
+            return np.where(off < size, 0.085 * size - r, -1.0)
+
+        self.cloth(on, fruit, body, 0.26, 0.4).cloth(on, seed, seeds, 0.5, 0.3, edge=0.003)
+        return self.cloth(on, leaf, cap, 0.25, 0.4)
+
+    def bow(self, on, at, size, ramp, up=(0, 0, 1), turn=0.0):
+        """A ribbon bow, `size` from the knot to the end of a loop, with two short tails."""
+        flat = self._patch(at, up, turn)
+
+        def loops(q, less=0.0):
+            u, v, off = flat(q)
+            x = np.abs(u) / size
+            wide = np.where(x < 1, 0.13 + 0.42 * np.sin(np.clip(x, 0, 1) * math.pi * 0.62), -1.0) * np.sqrt(np.clip(1 - np.clip((x - 0.72) / 0.28, 0, 1) ** 2, 0, 1))
+            return np.where((off < size) & (x < 1), wide * size - np.abs(v) - less, -1.0)
+
+        def tails(q):
+            u, v, off = flat(q)
+            t = -v / size
+            mid = 0.12 + 0.42 * t
+            end = 0.92 - 0.35 * np.abs(np.abs(u) / size - mid) * 2
+            return np.where(off < size, np.minimum(0.13 * size - np.abs(np.abs(u) - mid * size), np.minimum(v + end * size, -v)), -1.0)
+
+        def inner(q):  # the shaded hollow of a loop
+            u, v, off = flat(q)
+            return np.where(off < size, 0.16 * size * (1 - np.hypot((np.abs(u) / size - 0.56) / 0.26, v / size / 0.17)), -1.0)
+
+        def knot(q):
+            u, v, off = flat(q)
+            return np.where(off < size, 0.19 * size - (np.abs(u / size) ** 3 + np.abs(v / size) ** 3) ** (1 / 3) * size, -1.0)
+
+        self.cloth(on, ramp, tails, 0.22, 0.36).cloth(on, ramp, loops, 0.36, 0.42)
+        return self.cloth(on, ramp, inner, 0.08, 0.3, edge=0.006).cloth(on, ramp, knot, 0.55, 0.4)
+
+    def sprig(self, on, at, size, buds, stem="leaf", up=(0, 0, 1), turn=0.0):
+        """A sprig of lavender, `size` from its middle to the tip: buds in pairs up a thin stem."""
+        flat = self._patch(at, up, turn)
+
+        def stalk(q):
+            u, v, off = flat(q)
+            t = v / size
+            leaf = 0.12 * size * (1 - np.hypot((np.abs(u) / size - 0.2 - 0.4 * (t + 0.72)) / 0.15, (t + 0.55) / 0.26))
+            return np.where(off < size, np.maximum(np.minimum(0.07 * size - np.abs(u), np.minimum(v + size, -v)), leaf), -1.0)
+
+        def bloom(q):
+            u, v, off = flat(q)
+            r = [np.hypot((np.abs(u) / size - x) / a, (v / size - y) / b) for x, y, a, b in ((0.17, -0.12, 0.17, 0.15), (0.17, 0.18, 0.16, 0.15), (0.13, 0.46, 0.14, 0.14), (0.0, 0.74, 0.12, 0.2))]
+            return np.where(off < size, 0.15 * size * (1 - np.min(r, axis=0)), -1.0)
+
+        return self.cloth(on, stem, stalk, 0.25, 0.4, edge=0.004).cloth(on, buds, bloom, 0.3, 0.45)
+
     def glow(self, at, r, k):
         self.spots.append((np.array(at, float), np.array(r, float), k))
         return self
@@ -133,7 +249,7 @@ class Look:
     def bake(self, obj, name):
         """Unwrap the mesh, paint its picture and put it on. Returns the path."""
         mesh = obj.data
-        ramps = {k: np.array([_rgb(c) for c in (r["colors"] if isinstance(r, dict) else r)]) for k, r in self.p.palette.ramps.items()}
+        ramps = {k: np.array([_rgb(c) for c in (r["colors"] if isinstance(r, dict) else r)]) for k, r in {**self.p.palette.ramps, **self.p.palette.painted}.items()}
         tiles = [n for _, n in self.p.palette.tiles]
         rest = np.empty(len(mesh.vertices) * 3)
         mesh.attributes[REST].data.foreach_get("vector", rest)

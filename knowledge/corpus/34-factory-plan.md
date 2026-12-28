@@ -58,10 +58,10 @@ sources: repo:knowledge/sources/factory-plan/supplement.md
 tags: npc customer, checkout, register, cash, economy, price, factory_customers, bakery
 
 A sale and the pickup of its cash are two separate steps.
-[FP30 user_decision; MP2] Decoration is only for looks. It never changes traffic, buying or prices.
-[FP31 user_decision; MP2] Takings collect in the register, and the player picks them up by hand even after hiring a cashier.
+[FP30 user_decision; MP2] Decoration is only for looks. It never changes traffic, buying or prices. (REFINED: Still so for prices, traffic and buying. A small tip from customers who sat down on lounge furniture is being tried since 2026-12-24 and waits for the user's yes.)
+[FP31 user_decision; MP2] Takings collect in the register, and the player picks them up by hand even after hiring a cashier. (REFINED: Since 2026-12-24 the takings lie beside the register as cash and coins under one amount; there is no register menu.)
 [FP32 project_rule; MP2] Customers walk in, take one plushie from a stand, queue, pay and leave. If something blocks them they give up after a while and the plushie goes back.
-[FP33 heuristic; MP2] Check of the first batch: four plushies at $10 against a bill of $24 leave $16.
+[FP33 heuristic; MP2] Check of the first batch: four plushies at $10 against a bill of $24 leave $16. (REFINED: The bill of $24 is now one stuffing at $8 and one cotton at $16, approved by the user on 2026-12-24.)
 [FP34 project_rule; MP2] Even a batch without mutations must make a profit, and the cashier should be the first and cheapest hire.
 
 ## bakery.factory_interface | Screens, touch and readability
@@ -98,8 +98,7 @@ sources: repo:knowledge/sources/factory-plan/supplement.md
 tags: market, store, shop rotation, stock, quota, refresh, factory_market, bakery
 
 Physical stalls on the plaza, one rotation for everybody, a quota for each player.
-SUPERSEDED in part (user, 2026-12-22): the single Materials Store and its catalog gave way to four discovery-gated stands in a garden, bakery.market_proposal and bakery.market_garden. The rules below still count for them.
-[FP20 user_decision; MP2] Players walk to the market and to a Furniture Store; there is no remote shop. The Furniture Store has no place yet.
+[FP20 user_decision; MP2] Players walk to a Materials Store and a Furniture Store on a shared plaza; there is no remote shop.
 [FP21 user_decision; MP2] Everyone sees the same rotation, and each player has their own quantity, so nobody can buy out somebody else.
 [FP22 project_rule; MP2] Basic materials are always for sale, so the first recipe can never be blocked.
 [FP23 project_rule; MP2] Changing servers during a rotation does not refill a player's quota.
@@ -128,7 +127,7 @@ sources: repo:knowledge/sources/factory-plan/supplement.md
 tags: workbench, sewing machine, kit, batch, timer, ingredient slots, factory_production, bakery
 
 Two stations only. The workbench takes the materials, the machine takes the time.
-[FP10 user_decision; MP2] The workbench turns a known bill of materials into a kit and takes the materials once. An invalid recipe costs nothing.
+[FP10 user_decision; MP2] The workbench turns a known bill of materials into a kit and takes the materials once. An invalid recipe costs nothing. (REFINED: Since 2026-12-24 a bill is exactly one unit of each ingredient, whatever the batch.)
 [FP11 user_decision; MP2] The machine takes a kit, the player picks one of its outputs for the whole batch, and every choice is open from the start.
 [FP12 user_decision; MP2] Machines are upgraded one at a time with cash, and each upgrade adds exactly one ingredient slot to that machine.
 [FP13 heuristic; MP2] Machine levels 1 to 5 hold 2 to 6 different ingredients; yields start at 4 for simple recipes and 2 for complex ones.
@@ -146,7 +145,7 @@ tags: mutation, huge, shiny, golden, inventory, retail stock, ownership, factory
 A plushie is one record in one place. Implemented as one table entry with a state field (disc.factory-ledger).
 [FP25 user_decision; MP2] Exactly three mutations, Huge, Shiny and Golden, and a plushie has at most one. The server rolls each unit separately.
 [FP26 heuristic; MP2] Starting odds 94, 4, 1.5 and 0.5 percent and price factors 1, 2, 3 and 5 for normal, Huge, Shiny and Golden; Huge is 1.4 to 1.6 times the size.
-[FP27 project_rule; MP2] A finished plushie is in exactly one state: inventory, retail stock, reserved by a customer, decoration, or sold. Moving it never makes a copy.
+[FP27 project_rule; MP2] A finished plushie is in exactly one state: inventory, retail stock, reserved by a customer, decoration, or sold. Moving it never makes a copy. (REFINED: A plushie in a player's hand is still in the inventory.)
 [FP28 user_decision; MP2] Players can keep any plushie as decoration, and customers never buy from decoration.
 [FP29 project_rule; MP2] Mutated plushies are sold only when the player asks for it; workers leave them alone by default.
 
@@ -174,7 +173,7 @@ sources: repo:knowledge/sources/factory-plan/supplement.md
 tags: obsolete, superseded, out of scope, backlog, deferred, stuffing station, stuffing grade, skill grade, cotton field, decoration score, pattern library, rebirth, conveyor, monetization, factory_scope, bakery
 
 Search hits here are prohibitions. An idea in this list is not a requirement, whatever an older document says.
-[FP54 removed; MP2] Do not build a stuffing station, quality grades or streaks. Sewing is a timed job and nothing else.
+[FP54 removed; MP2] Do not build a stuffing station, quality grades or streaks. Sewing is a timed job and nothing else. (REFINED: Since 2026-12-24 the user wants one short stitch check at the sewing machine with Rough, Good and Perfect. Streaks and a stuffing station stay out.)
 [FP55 removed; MP2] Do not add slots to the workbench. The single sewing machine gains the slot.
 [FP56 removed; MP2] Do not sell or unlock sewing patterns, and do not generate names by formula.
 [FP57 removed; MP2] Do not hide recipes behind riddles or secret times.

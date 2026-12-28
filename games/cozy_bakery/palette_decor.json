@@ -105,6 +105,112 @@
     "#F9DCD7"
    ],
    "streak": 0
+  },
+  "blossom": {
+   "colors": [
+    "#C27B8E",
+    "#DD9BAB",
+    "#F0B9C3",
+    "#F9D3D6",
+    "#FFECE8"
+   ],
+   "streak": 0
+  },
+  "mint": {
+   "colors": [
+    "#5F8E77",
+    "#7DAC8A",
+    "#A0C99F",
+    "#C1DFB6",
+    "#E2F0D2"
+   ],
+   "streak": 0
+  },
+  "snow": {
+   "colors": [
+    "#B7AFC4",
+    "#D3CBD6",
+    "#E9E1DF",
+    "#F6EFE6",
+    "#FFFAF1"
+   ],
+   "streak": 0
+  },
+  "lemon": {
+   "colors": [
+    "#C98B4E",
+    "#E5B25F",
+    "#F5D485",
+    "#FBE6AC",
+    "#FFF6D6"
+   ],
+   "streak": 0
+  },
+  "plum": {
+   "colors": [
+    "#74618F",
+    "#9080B0",
+    "#AE9FCC",
+    "#CABFE1",
+    "#E6DFF1"
+   ],
+   "streak": 0
+  }
+ },
+ "painted": {
+  "cherry": {
+   "colors": [
+    "#A04743",
+    "#C0605A",
+    "#DD8076",
+    "#EBA197",
+    "#F7CAC2"
+   ]
+  },
+  "berry": {
+   "colors": [
+    "#9E3543",
+    "#BC4653",
+    "#D45F69",
+    "#E88E91",
+    "#F6C3C0"
+   ]
+  },
+  "leaf": {
+   "colors": [
+    "#5E8052",
+    "#7C9E69",
+    "#9DBB85",
+    "#BFD5A5",
+    "#E0EBCB"
+   ]
+  },
+  "violet": {
+   "colors": [
+    "#5B4390",
+    "#6E54A6",
+    "#8569BC",
+    "#A085D0",
+    "#BFA9E2"
+   ]
+  },
+  "lilac": {
+   "colors": [
+    "#9686B6",
+    "#B3A2D0",
+    "#CDBFE5",
+    "#E0D6F1",
+    "#F3EDFA"
+   ]
+  },
+  "vanilla": {
+   "colors": [
+    "#D6BC9F",
+    "#EAD6B8",
+    "#F6E8CD",
+    "#FCF3E0",
+    "#FFFBF2"
+   ]
   }
  }
 }

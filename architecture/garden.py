@@ -16,7 +16,7 @@ from mathutils import Matrix, Vector
 
 from lowpoly import architecture as arch
 
-TINT = {**market.TINT, "Grout": "#C9B897", "Water": "#A9D3DC", "Bark": "#A67B55", "Soil": "#8A654C", "Accent": "#7FAE95", "Bloom": "#F0B4C3", "Bloom2": "#FFFBF2", "Lilac": "#CFC0E7", "Bow": "#E8A5AE"}
+TINT = {**market.TINT, "Grout": "#D3AC7E", "Water": "#A9D3DC", "Bark": "#A67B55", "Soil": "#8A654C", "Accent": "#7FAE95", "Bloom": "#F0B4C3", "Bloom2": "#FFFBF2", "Lilac": "#CFC0E7", "Bow": "#E8A5AE"}
 ARRIVE, HEART = (0, -5), (1, -26)
 R_ARRIVE, R_HEART, R_POND, R_COURT, R_ROOM = 8.5, 9.6, 4.6, 7.6, 10.6
 COURT = {"cotton": (20, -9), "rainbow": (18, -38), "specialty": (-10, -46), "dreamy": (-26, -22)}
@@ -436,14 +436,14 @@ def layout():
     for x, y in ((10.4, -18.2), (-11.0, -34.4), (-7.6, -15.0), (14.5, 1.8), (-14.0, -1.5), (6.6, 11.5), (-6.4, 11.5)):
         put("Lamp", x, y)
         solid.append((x, y, 1.6))
-    for x, y, k, look in ((9.6, -15.4, 1.0, "cotton"), (-9.4, -16.0, 1.1, "dreamy"), (12.8, -20.2, 0.9, "rainbow"), (3.6, -38.6, 1.05, "rainbow"), (-13.4, -31.6, 0.95, "specialty"), (-11.6, -9.0, 1.15, "rainbow"), (-11.8, 7.2, 1.1, "specialty"), (12.6, 9.6, 1.05, "cotton"), (-17.2, -8.8, 1.0, "dreamy"), (34, 6.4, 1.1, "rainbow"), (-32, 6.8, 1.1, "cotton"), (6.6, -45.5, 1.1, "specialty")):
+    for x, y, k, look in ((9.6, -15.4, 1.0, "cotton"), (-9.4, -16.0, 1.1, "dreamy"), (12.8, -20.2, 0.9, "rainbow"), (3.6, -38.6, 1.05, "rainbow"), (-13.4, -31.6, 0.95, "specialty"), (-11.6, -9.0, 1.15, "rainbow"), (-11.8, 7.2, 1.1, "specialty"), (11.9, 10.4, 1.05, "cotton"), (-17.2, -8.8, 1.0, "dreamy"), (34, 6.4, 1.1, "rainbow"), (-32, 6.8, 1.1, "cotton"), (6.6, -45.5, 1.1, "specialty")):
         put("Bush", x, y, rng.uniform(0, 360), k, ROOM_LOOK[look])
         solid.append((x, y, 2.2))
     for x, y, t, look in ((-4.7, 13.0, 90, "rainbow"), (4.9, 13.0, 90, "rainbow"), (-30, 12.9, 0, "cotton"), (31, 12.9, 0, "dreamy"), (-13.4, 12.9, 0, "dreamy"), (14.2, 13.0, 0, "specialty")):
         put("Bed", x, y, t, 1.0, ROOM_LOOK[look])
         solid.append((x, y, 2.4))
     # Trees frame the rooms and close the view; blossom where a room has its own colour.
-    for x, y, k, kind in ((14.6, -23.4, 0.8, "plain"), (4.4, -51.0, 1.0, "rainbow"), (-20.6, -3.0, 0.95, "dreamy"), (43.0, -22.5, 1.05, "plain"), (44.5, 1.5, 1.0, "plain"), (39.5, -36.0, 1.1, "rainbow"), (31.5, -57.0, 1.1, "rainbow"), (15.5, -56.5, 0.95, "plain"), (0.5, -65.5, 1.15, "plain"), (-14.0, -68.5, 1.1, "plain"), (-29.0, -61.5, 1.1, "plain"), (-31.0, -44.0, 1.0, "dreamy"), (-47.0, -37.5, 1.15, "dreamy"), (-51.0, -20.0, 1.1, "dreamy"), (-45.5, -7.0, 1.0, "plain"), (-40.0, 6.0, 0.9, "plain"),
+    for x, y, k, kind in ((30.5, -26.6, 0.8, "plain"), (4.4, -51.0, 1.0, "rainbow"), (-30.5, -3.0, 0.95, "dreamy"), (43.0, -22.5, 1.05, "plain"), (44.5, 1.5, 1.0, "plain"), (39.5, -36.0, 1.1, "rainbow"), (31.5, -57.0, 1.1, "rainbow"), (15.5, -56.5, 0.95, "plain"), (0.5, -65.5, 1.15, "plain"), (-14.0, -68.5, 1.1, "plain"), (-29.0, -61.5, 1.1, "plain"), (-31.0, -44.0, 1.0, "dreamy"), (-47.0, -37.5, 1.15, "dreamy"), (-51.0, -20.0, 1.1, "dreamy"), (-45.5, -7.0, 1.0, "plain"), (-40.0, 6.0, 0.9, "plain"),
                           (53.0, -10.0, 1.2, "plain"), (52.0, -42.0, 1.2, "plain"), (44.0, -58.0, 1.15, "plain"), (18.0, -70.0, 1.2, "plain"), (-44.0, -54.0, 1.15, "plain"), (-56.0, 4.0, 1.1, "plain"), (57.0, 10.0, 1.1, "plain")):
         put("Tree", x, y, rng.uniform(0, 360), k, crown(kind))
         solid.append((x, y, 2.4))

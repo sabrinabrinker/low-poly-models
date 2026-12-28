@@ -27,6 +27,10 @@ PLATFORM = ("mesh", "uv", "pbr", "import", "pivot", "variant")  # facts every Ro
 MANY = ("performance", "benchmark", "collision")               # and these when many are shown
 RIGGED = ("skinning", "rig_type", "playback", "clip_editor", "clip_export", "action_range")  # and these when it moves
 MOTION = {"walk", "walking", "idle", "animate", "animated", "animation", "rig", "rigged", "skeleton", "armature", "bone"}
+NATURE = {"nature", "tree", "canopy", "foliage", "leaf", "bush", "shrub", "hedge", "ivy", "vine", "climber", "plant", "planting", "garden", "grass", "lawn", "meadow", "tuft", "ground",
+          "dirt", "soil", "terrain", "flower", "daisy", "tulip", "pansy", "rose", "hyacinth", "lavender", "landscape", "landscaping", "hill", "horizon", "wind", "outdoor", "path", "environment", "rock", "boulder", "moss", "fern", "mushroom", "stump", "blossom", "pine", "pebble", "clover",
+          "village", "cobblestone", "cobble", "flagstone", "brick", "paving", "stepping", "crate", "barrel", "wheelbarrow", "signpost", "mailbox", "bicycle", "picnic", "birdbath", "bench", "fence",
+          "flowerpot", "planter", "watering"}
 PLAIN = ("PlatformConcept", "PipelineConcept", "QualityConcept", "ArtConcept")  # types that don't make a question ours
 COMPANIONS = ("display_shelf", "armchair", "tea_table", "basket")  # budget categories of the plush furniture
 # Art direction every asset of the game gets, and what built things (not food or toys) get on top.
@@ -193,6 +197,9 @@ def brief(graph: dict, request: str, game: str | None) -> dict:
         if any(ent[k]["note"] == "bakery.factory_interface" for k in found):
             out.setdefault("later_briefs", []).extend(
                 {"note": i, "text": nodes[i]["text"]} for i in ("bakery.ui_standards", "bakery.ui_typography") if i in nodes)
+        # the environment direction (2026-12-23) goes to everybody who makes a plant, ground or landscape
+        if NATURE & {stem(w) for w in asked} | NATURE & asked:
+            out["later_briefs"] = [{"note": i, "text": nodes[i]["text"]} for i in ("bakery.nature", "bakery.nature_depth", "bakery.village_life", "bakery.village_paths", "bakery.nature_landscape", "bakery.nature_performance") if i in nodes] + out.get("later_briefs", [])
         out["rejected_looks"] = [cite(cid) for cid, c in claims.items() if c["kind"] == "diagnostic" and cid not in told]
         logs = ["disc.plush-decisions"] if {"plush", "plush_set"} & set(chain) else []
         logs += ["bakery.decisions"] if not logs or "furniture" in chain else []

@@ -57,7 +57,7 @@ based_on: art.lowpoly.plush, art.lowpoly.pod, art.lowpoly.velvet, bakery.plush_s
 tags: narwhal, penguin, sleeping cat, shelf plush, static prop, decoration, recipes
 leads: How many different shelf plushies does a display need before repeats stop being noticed?
 
-Original static toys for shelves, tables and cushions, fifth version (art.lowpoly.pod for shape, art.lowpoly.velvet for paint, disc.plush-velvet). Narwhal: a compact rounded body on its tummy, padded flippers swept back, a softly wound horn with a slight backward curve, a short thick tail with two rounded flukes, 1,956 triangles. Penguin: a chubby upright body with paddle wings, padded feet and a nub of a tail, 1,740. Sleeping cat: a rounded back with a haunch, a clearly separate head, and a thick tail curled from the rump to under the chin, 1,692. Each is one skin; only eyes, beak or nose, mouth and closed lids are separate. Belly, face heart, tabby bands, muzzle and blush are painted into one 512 picture per toy. No skeleton, no clips, one material, pivot at the bottom centre. Waits for the user's review.
+APPROVED by the user on 2026-12-24 and locked, uploaded, for sale in the game. Original static toys for shelves, tables and cushions, fifth version (art.lowpoly.pod for shape, art.lowpoly.velvet for paint, disc.plush-velvet). Narwhal: a compact rounded body on its tummy, padded flippers swept back, a softly wound horn with a slight backward curve, a short thick tail with two rounded flukes, 1,956 triangles. Penguin: a chubby upright body with paddle wings, padded feet and a nub of a tail, 1,740. Sleeping cat: a rounded back with a haunch, a clearly separate head, and a thick tail curled from the rump to under the chin, 1,692. Each is one skin; only eyes, beak or nose, mouth and closed lids are separate. Belly, face heart, tabby bands, muzzle and blush are painted into one 512 picture per toy. No skeleton, no clips, one material, pivot at the bottom centre. Waits for the user's review. The cat takes a `lash` colour for its closed eyes, for dark fur; the default is the approved one.
 
 ## art.build-plush | Walking plush build and test (scripts/build_plush.py)
 kind: artifact
@@ -545,6 +545,7 @@ tags: painted texture, bake, velvet, plush cloth, unwrap, uv, contact shading, a
 leads: Can several toys share one 1024 picture without losing sharpness on the face? ;; Does the painted cloth keep its soft edges after Roblox compresses a 512 picture?
 
 Look(p, parts) is made after the last piece and before scaling; Prop.finish then unwraps the finished mesh and colours every texel from where it lies on the toy, in numpy, without a render. cloth(part, ramp, where) lays a solid cloth, its painted edge a few texels soft; stripe() paints a tapering band along a curve; glow() adds broad light or shade; blush() a soft cheek. The colour of a texel is a five-stop ramp whose dark end leans cool or rosy and whose light end leans warm, read by light from straight above, minus contact shade (40 short rays per corner and edge middle, joined by a quadratic), plus cloudy tone about a quarter of the body wide and a faint brushed nap. Eyes, nose and mouth keep the ramp they were made with. The unwrap is repeated with flatter islands until no texel is shared by two places. The picture is 512 x 512, about 140 kB as PNG, saved as games/<game>/paint/<Prop>.png and named in the export sidecar under `texture`; in Studio it goes on the MeshPart in place of the palette sheet.
+Since 2026-12-24 it also prints small motifs on the cloth: gingham, flower, berry, bow and lavender sprig, each set by a point or an area on the skin (art.plush.decor-colors).
 
 ## disc.plush-velvet | Rounder outlines and painted velvet: how the fifth static plushies were made
 kind: discovery
@@ -555,13 +556,13 @@ scope: cozy_bakery
 path: references/plush-decor-shape-paint.jpg ; references/plush-decor-compare.jpg ; references/plush-decor-views.jpg ; references/plush-decor-grey.jpg ; references/plush-decor-room.jpg
 sources: experiment: six render rounds with and without paint, a mesh check and a furniture scene, Blender 5.3, 2026-12-21 ; repo:recipes/plush_decor_narwhal.py ; repo:recipes/plush_decor_penguin.py ; repo:recipes/plush_decor_cat.py
 based_on: bakery.plush_soft, art.lowpoly.velvet, art.lowpoly.pod, art.plush.decor, disc.plush-balance, disc.plush-dye
-tags: static plush, technique, rounded silhouette, dome, twelve sides, painted texture, velvet, contact shading, tabby, horn, flipper, wings, feet, rejected approaches, pending review
+tags: static plush, technique, rounded silhouette, dome, twelve sides, painted texture, velvet, contact shading, tabby, horn, flipper, wings, feet, rejected approaches, approved, locked
 leads: How few sides round the body keep the outline soft at the distance players see a shelf from?
 
 What made the edges soft: 28 columns round the body instead of 20 to 24, and twelve instead of eight round each limb, on the same forms; limb outlines drawn as a curve through a few points and closed with a dome of two or three rows, about 0.6 to 0.95 of the limb's half width high. Cutting no colour panels into the net any more pays for part of it: 1,326 to 1,956, 1,334 to 1,740 and 1,328 to 1,692 triangles. The budget was raised to 2,200 for that reason; it is Claude's number, not the user's.
 What made it cloth: tone that changes over a quarter of the body, not over single faces; contact shade under wings, feet, horn and chin; shadows that change hue as well as value; markings with a soft painted edge. The flippers read as flippers once they swept back instead of straight out.
 Failed on the way: an unwrap whose islands fold over themselves paints speckles of one part onto another, so count shared texels and unwrap flatter; a flat fluke closed to one middle point gets a pit in each lobe, so sew it front to back; eyes and beak in the contact-shade rays give lopsided smudges, so leave them out; an ear path that narrows too fast ends in a knob; a stripe running into the neck fold frays, so end it before the fold; three almost parallel back stripes still look ruled, so vary bow, length and start.
-A dark spot on the penguin's crown in earlier previews was the shadow of the toy in the row above, not a fault of the model; preview rows now stand at different depths. The cat's tail presses into body and chin and the penguin's wings touch the body at the armpit; both overlaps are out of sight. Not tested in Studio, not uploaded.
+A dark spot on the penguin's crown in earlier previews was the shadow of the toy in the row above, not a fault of the model; preview rows now stand at different depths. The cat's tail presses into body and chin and the penguin's wings touch the body at the armpit; both overlaps are out of sight. Approved by the user on 2026-12-24; uploaded and seen in Studio on the stand, in customers' arms, on the machine and in the menus.
 
 ## disc.shape-vs-paint | Judge shape and paint apart: a geometry-only render beside every textured one
 kind: discovery
@@ -592,3 +593,62 @@ tags: queue, lock, headless blender, background, memory, 8 gb, parallel agents, 
 leads: Should the queue also wait while free memory is low, not only while another Blender runs?
 
 Parallel renders once crashed the user's 8 GB laptop, and the user wants several agents but only one Blender. Every agent therefore starts Blender through this script: it takes a lock directory, waits its turn (540 s, then exit code 3), runs at low priority and passes Blender's exit code on. A lock whose owner has died is moved away. The person's own open Blender window doesn't count and is left alone. The first version looked for a running Blender by searching all command lines and deadlocked on the shell of its own caller, because that text contained the words it searched for: match the start of the command, the program itself, not text anywhere in it.
+
+## art.plush.decor-six | Shelf plush recipes, second set: axolotl, frog, seal, duck, piglet, hedgehog
+kind: artifact
+topic: Our toolkit
+depth: 4
+parent: art.plush.decor
+scope: cozy_bakery
+path: recipes/plush_decor_axolotl.py ; recipes/plush_decor_frog.py ; recipes/plush_decor_seal.py ; recipes/plush_decor_duck.py ; recipes/plush_decor_piglet.py ; recipes/plush_decor_hedgehog.py ; references/plush-decor-six-shape-paint.jpg ; references/plush-decor-six-views.jpg
+sources: user:approval of the six in chat, 2026-12-24 ; repo:recipes/plush_decor_axolotl.py ; repo:recipes/plush_decor_frog.py ; repo:recipes/plush_decor_seal.py ; repo:recipes/plush_decor_duck.py ; repo:recipes/plush_decor_piglet.py ; repo:recipes/plush_decor_hedgehog.py
+based_on: art.plush.decor, art.lowpoly.pod, art.lowpoly.velvet, bakery.plush_static, bakery.plush_soft, bakery.plush_balance, disc.plush-velvet
+answers: What pose and one species feature suit each of the six remaining animals? ;; Which palette and body shape suit each of the six remaining animals, so that no two share an outline?
+tags: axolotl, frog, seal, duck, piglet, hedgehog, shelf plush, static prop, recipes, blossom, mint, snow, lemon, plum
+leads: Which cloths and painted marks suit Garden Frog, Picnic Duck, Shortcake Piglet and Flower Hedgehog on the approved meshes? ;; How long do the plushies' pictures stay dark on a phone that sees them for the first time, and is loading them ahead worth the memory?
+
+APPROVED by the user on 2026-12-24 and locked (baselines in style.json); uploaded the same day (ids in game.json) and for sale in the game at 0.9 of their size. Six original static toys in the style of the approved penguin, narwhal and cat; each has its own body plan. Axolotl: broad flat head on the floor, three rounded gill plumes a side, tail curled to one side, 1,940 triangles. Frog: wide squat body, eye bumps that carry the eyes, four short feet, painted throat and back spots, 1,692. Seal pup: chest and head lifted, back slimming down to two hind flippers, 1,632. Duck: boat-shaped body, round head, folded wings, turned-up tail, padded bill, 1,768. Piglet: barrel on its tummy, folded ears, padded snout, stubby trotters, curled tail, 1,806. Hedgehog: half-oval coat of soft overlapping scales instead of spikes, pale tapering face, 1,494. All fit the 1.95 x 1.75 x 1.6 stud shelf opening. Five cloths were added to palette_decor.json: blossom (axolotl and piglet), mint, snow, lemon and plum; that makes 15 of at most 16 ramps. The builds take their cloths as parameters (skin, coat, down, light and so on), so Garden Frog, Picnic Duck, Shortcake Piglet and Flower Hedgehog can be painted on the same mesh with scripts/plush_decor_colors.py.
+
+## art.plush.decor-sheep | Shelf plush recipe: the woolly sheep
+kind: artifact
+topic: Our toolkit
+depth: 4
+parent: art.plush.decor
+scope: cozy_bakery
+path: recipes/plush_decor_sheep.py ; references/plush-decor-sheep-shape-paint.jpg ; references/plush-decor-three-sheep.jpg
+sources: user:request for and approval of the sheep plush in chat, 2026-12-24 ; repo:recipes/plush_decor_sheep.py
+based_on: art.plush.decor, art.lowpoly.pod, art.lowpoly.velvet, art.plush.decor-six
+tags: sheep, lamb, wool, puffs, shelf plush, static prop, recipe, snow, cream
+leads: Which further designs could the sheep mesh carry?
+
+APPROVED by the user on 2026-12-24 and locked (baseline in style.json); the model is uploaded (id in game.json), its plain white picture is not, because no design uses it. A round sheep resting on its tummy: snow wool, a smooth cream face under a woolly crown, ears hanging out to the sides, four stubby feet, a round tail. 1,974 triangles, 1.22 x 1.64 x 1.08 studs, one skin; it needs no new cloth.
+The wool is not made of balls. The one skin swells into three rows of eight soft pads round the body, every other row half a pad on, and the paint puts a light shade in the hollows. Learned: four narrow rows read as a beehive or a caterpillar, three wide rows with pads about as long as wide read as wool. Each pad needs four columns and four rings of the net. Valleys must be round (a power above 1 on the sine), because sharp ones show as torn triangles.
+APPROVED by the user on 2026-12-24, uploaded and in the game: three designs on the approved mesh. Ribbon Lamb: vanilla wool, white face, red ribbon in the groove behind the head and a bow on the crown. Strawberry Sheep: pink wool with a strawberry on every other puff. Lavender Sheep: lilac wool with lavender sprigs and a violet ribbon. The recipe takes ribbon, bow, berries and sprigs; Look.bow and Look.sprig are new in lowpoly/velvet.py; lilac, violet and vanilla are painted cloths in palette_decor.json. Learned: put each print on the middle of a puff, and the one for the front view on the smooth slope of the crown (41 degrees from the face), not on its top. A print needs wool two steps lighter than itself: violet buds vanished on plum and read on lilac.
+
+## art.shape-paint | Grey and painted side by side (scripts/shape_paint.py)
+kind: artifact
+topic: Our toolkit
+depth: 3
+parent: art.contact-sheet
+path: scripts/shape_paint.py
+sources: repo:scripts/shape_paint.py
+based_on: art.contact-sheet, disc.shape-vs-paint
+tags: review, geometry-only render, grey render, textured render, comparison, labels, plush
+leads: Should the furniture and building reviews use the same grey-above-painted sheet?
+
+One command for the review the user asked for (disc.shape-vs-paint): each recipe is a column, and every chosen view (front, three-quarter, side, back, top, back-quarter) takes two rows, plain grey above and painted below, at one scale under the light of every plush picture. --max breaks the columns into blocks, --labels writes names above them. New toys go next to approved ones in the same render, so the comparison is fair.
+
+## disc.plush-six | What six more static plushies taught about growing parts out of a padded body
+kind: discovery
+topic: Discoveries
+depth: 9
+parent: disc.plush-velvet
+scope: cozy_bakery
+path: references/plush-decor-six-shape-paint.jpg ; references/plush-decor-six-views.jpg
+sources: experiment: eleven render rounds of six recipes, grey and painted, with the approved three rebuilt and compared by scripts/style_check.py, Blender 5.3, 2026-12-24 ; repo:recipes/plush_decor_hedgehog.py ; repo:recipes/plush_decor_piglet.py
+based_on: art.plush.decor-six, art.lowpoly.pod, art.lowpoly.velvet, disc.plush-velvet
+tags: static plush, technique, pole, collar, cells, scales, hedgehog, quills, chest, rejected approaches
+leads: Can pod.grow choose its block of cells from the size of the seat, so that no recipe has to?
+
+Rules found: (1) A part cannot grow out of the net's pole. The piglet's snout sat right on it and tore; tilt the pole to the forehead instead. (2) The block of cells must be about as large as the part's seat plus collar. A block much wider or taller than the seat leaves long stretched cells that show as a dent or a painted crease under a snout or bill. (3) A part on the middle line needs an even number of columns, or it sits half a column off. (4) Feet need body behind them: under an overhanging chin their root lands deep below the head and folds, so give the form a chest there. (5) Scales without spikes: let the form swell in rows that drop off at a lobed edge, |sin|, every other row half a lobe on, and put three rings of the net exactly at the drop and between; a plain cosine edge reads as knitted waves. A last small row of scales ends in a star on the rump, so stop earlier and leave it round. (6) Plumes and ears need a leaf outline, fullest in the middle; even tubes read as fingers. (7) A white toy needs the darker part of its ramp (low 0.16), or it loses its form in the light.
+Adding cloths to the decor palette left the approved toys alone: all six approved plushies are the same in style_check, and the three painted pictures came out byte for byte as before.

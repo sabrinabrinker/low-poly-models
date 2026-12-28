@@ -2,7 +2,7 @@
 the refinements asked for with it are built in: keep the designs, targeted fixes only.
 
 One kit (deck, posts, counter, shelf, goods, name board), four outlines:
-  cotton     Cotton Corner     a classic striped stall with giant cotton bolls on its ridge
+  cotton     Stuffing Central  a classic striped stall with open stuffing sacks on its ridge
   rainbow    Rainbow Threads   an arch of seven cloth bands on giant cotton reels
   specialty  Specialty Stitch  an opened sewing box under a gingham lid with a pincushion
   dreamy     Dreamy Goods      a round canopy with a star on top and a moon behind its name
@@ -20,7 +20,7 @@ TINT = {"Timber": "#D9A76C", "Dark": "#A9744F", "Trim": "#FCF5E6", "Cream": "#F6
         "Black": "#4B4450", "Berry": "#E08A90", "Lilac": "#CFC0E7", "Night": "#918EC6", "Velvet": "#A8789F", "Straw": "#EBCF9C", "Cloth": "#F0B4C3", "Path": "#D9CBB4"}
 RAINBOW = ("Red", "Orange", "Yellow", "Green", "Blue", "Purple", "Rose")
 STANDS = ("cotton", "rainbow", "specialty", "dreamy")
-NAMES = {"cotton": "Cotton Corner", "rainbow": "Rainbow Threads", "specialty": "Specialty Stitch", "dreamy": "Dreamy Goods"}
+NAMES = {"cotton": "Stuffing Central", "rainbow": "Rainbow Threads", "specialty": "Specialty Stitch", "dreamy": "Dreamy Goods"}
 LOCK = {"rainbow": 3, "specialty": 8, "dreamy": 16}
 
 
@@ -161,9 +161,10 @@ def bolt(b, at, L, r, ch, along="x", tail=0.0, core="Straw", sides=14):
         b.raw([tuple(Vector(q) - Vector(o).normalized() * 0.03) for q in V], F, [0.5] * 8, out=tuple(-Vector(o)), smooth=True)
 
 
-def folded(b, at, w, d, layers, chans, h=0.36):
+def folded(b, at, w, d, layers, chans, h=0.36, closed=False):
     """A pile of folded cloth: each piece shows its round fold in front and the edges of its
-    layers at the sides."""
+    layers at the sides. closed: a wall behind those edges, for a pile seen from close by, where the
+    gaps between them would show right through it."""
     x, y, z = at
     for i in range(layers):
         q = 1 - 0.03 * (i % 2)
@@ -173,11 +174,16 @@ def folded(b, at, w, d, layers, chans, h=0.36):
         U = [t for _, _, t in prof for _ in (0, 1)]
         n = len(prof)
         b.use(chans[i % len(chans)]).raw(V, [(2 * k, 2 * k + 1, 2 * ((k + 1) % n) + 1, 2 * ((k + 1) % n)) for k in range(n)], U, out=lambda m, c=Vector((x, y, z0 + h / 2)): Vector((0, (m.y - c.y) / D, 2 * (m.z - c.z) / h)), smooth=True)
+        if closed:
+            for s in (-1, 1):
+                b.raw([(x + s * W, y + a, z0 + c) for a, c, _ in prof], [tuple(range(n))], [0.56] * n, out=(s, 0, 0))
         for s in (-1, 1):  # three layers seen from the side
             for k in range(3):
                 a0, a1 = z0 + h * (0.03 + k * 0.32), z0 + h * (0.31 + k * 0.32)
-                X = x + s * W
-                b.raw([(X, y - D + 0.08, a0), (X, y + D, a0), (X, y + D, a1), (X, y - D + 0.08, a1)], [(0, 1, 2, 3)], [0.62, 0.62, 0.92, 0.92], out=(s, 0, 0))
+                X = x + s * (W + (0.01 if closed else 0))
+                ys = (-D + 0.08, -D / 2, 0, D / 2, D) if closed else (-D + 0.08, D)  # closed: bends along with the wall behind
+                m = len(ys)
+                b.raw([(X, y + a, c) for c in (a0, a1) for a in ys], [(i, i + 1, m + i + 1, m + i) for i in range(m - 1)], [0.62] * m + [0.92] * m, out=(s, 0, 0))
 
 
 def basket(b, at, r, h, ch="Straw", handles=True):
@@ -736,12 +742,10 @@ def cotton(b, text):
             gable(b, lambda y, z, x=x: (s * x, y, z), -3.5, 3.5, 7.8, rise, (look, 0, 0))
     b.use("Timber").p.cylinder(r=0.2, h=15.2, sides=10, at=(-7.6, yr, zr), rot=(0, 90, 0), color="")
     b.tone(0.86)
-    # Three giant bolls on the ridge.
-    for x, r, dz in ((-1.9, 1.0, 0.0), (1.9, 1.0, 0.0), (0, 1.5, 0.15)):
-        for i in range(5):
-            a = math.tau * i / 5 + 0.3
-            b.use("Dark").beam([((x + 0.15 * r * math.cos(a), yr + 0.15 * r * math.sin(a), zr + 0.05), 0.28 * r, 0.08), ((x + 0.85 * r * math.cos(a), yr + 0.85 * r * math.sin(a), zr + 0.30 * r + dz), 0.30 * r, 0.08), ((x + 1.12 * r * math.cos(a), yr + 1.12 * r * math.sin(a), zr + 0.95 * r + dz), 0.05, 0.05)], (-math.sin(a), math.cos(a), 0), (0, 0, 1), bevel=0.02)
-        puff(b, (x, yr, zr + 0.85 * r + dz), r * 0.92, n=6, turn=x)
+    # Three open stuffing sacks on a cradle over the ridge (approved 2026-12-24).
+    import stuffing_crest
+
+    stuffing_crest.crest(b)
     name_board(b, (0, -5.62, 8.85), 4.1, "Sage", back=-3.2)
     text.append((NAMES["cotton"], (0, -5.80, 8.85), 1.12, "Trim"))
     counter(b, -5.4, 1.4, -2.7, panel="Cream")

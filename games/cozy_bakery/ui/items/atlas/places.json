@@ -1,0 +1,913 @@
+{
+ "tiles": [
+  256,
+  256,
+  256,
+  256,
+  256,
+  256,
+  256,
+  256,
+  256,
+  340,
+  340,
+  340,
+  256
+ ],
+ "furniture": {
+  "Armchair": [
+   1,
+   0,
+   0
+  ],
+  "Bench": [
+   1,
+   1,
+   0
+  ],
+  "BerryCushion": [
+   1,
+   2,
+   0
+  ],
+  "BerryFlowerpot": [
+   1,
+   3,
+   0
+  ],
+  "BlossomChair": [
+   1,
+   0,
+   1
+  ],
+  "BookStack": [
+   1,
+   1,
+   1
+  ],
+  "Bookcase": [
+   1,
+   2,
+   1
+  ],
+  "BowMirror": [
+   1,
+   3,
+   1
+  ],
+  "Couch": [
+   1,
+   0,
+   2
+  ],
+  "DiningChair": [
+   1,
+   1,
+   2
+  ],
+  "DisplayCabinet": [
+   1,
+   2,
+   2
+  ],
+  "FloralWindowBox": [
+   1,
+   3,
+   2
+  ],
+  "FlowerVase": [
+   1,
+   0,
+   3
+  ],
+  "GardenLantern": [
+   1,
+   1,
+   3
+  ],
+  "GinghamChair": [
+   1,
+   2,
+   3
+  ],
+  "HangingFlowerBasket": [
+   1,
+   3,
+   3
+  ],
+  "PavementSign": [
+   2,
+   0,
+   0
+  ],
+  "PicnicBlanket": [
+   2,
+   1,
+   0
+  ],
+  "PlayRug": [
+   2,
+   2,
+   0
+  ],
+  "PlushPicture": [
+   2,
+   3,
+   0
+  ],
+  "PottedSucculent": [
+   2,
+   0,
+   1
+  ],
+  "RoundPicnicTable": [
+   2,
+   1,
+   1
+  ],
+  "ScallopedTeaTable": [
+   2,
+   2,
+   1
+  ],
+  "SewingBasket": [
+   2,
+   3,
+   1
+  ],
+  "ShortShelf": [
+   2,
+   0,
+   2
+  ],
+  "ShortcakeCabinet": [
+   2,
+   1,
+   2
+  ],
+  "ShortcakeSofa": [
+   2,
+   2,
+   2
+  ],
+  "SideTable": [
+   2,
+   3,
+   2
+  ],
+  "SquareTable": [
+   2,
+   0,
+   3
+  ],
+  "StrawberryArmchair": [
+   2,
+   1,
+   3
+  ],
+  "StrawberryPendantLamp": [
+   2,
+   2,
+   3
+  ],
+  "StrawberrySliceRug": [
+   2,
+   3,
+   3
+  ],
+  "StrawberryVineShelf": [
+   3,
+   0,
+   0
+  ],
+  "TeaSet": [
+   3,
+   1,
+   0
+  ],
+  "WickerHamper": [
+   3,
+   2,
+   0
+  ],
+  "WovenBasket": [
+   3,
+   3,
+   0
+  ],
+  "CloudNineRug": [
+   13,
+   0,
+   0
+  ],
+  "FlowerBicycle": [
+   13,
+   1,
+   0
+  ],
+  "FriendshipBearArmchair": [
+   13,
+   2,
+   0
+  ],
+  "HoneybeeOttoman": [
+   13,
+   3,
+   0
+  ],
+  "KeepsakeCabinet": [
+   13,
+   0,
+   1
+  ],
+  "LittleTreasureChest": [
+   13,
+   1,
+   1
+  ],
+  "LoveLetterShelf": [
+   13,
+   2,
+   1
+  ],
+  "MoonbeamMusicBox": [
+   13,
+   3,
+   1
+  ],
+  "PicnicCouch": [
+   13,
+   0,
+   2
+  ],
+  "PostcardGarland": [
+   13,
+   1,
+   2
+  ],
+  "RibbonSideTable": [
+   13,
+   2,
+   2
+  ],
+  "StrawberryMilkLamp": [
+   13,
+   3,
+   2
+  ]
+ },
+ "kits": {
+  "Blossom": [
+   3,
+   0,
+   1
+  ],
+  "Bubble": [
+   3,
+   1,
+   1
+  ],
+  "ClassicCotton": [
+   3,
+   2,
+   1
+  ],
+  "CloudNine": [
+   3,
+   3,
+   1
+  ],
+  "DreamySea": [
+   3,
+   0,
+   2
+  ],
+  "Garden": [
+   3,
+   1,
+   2
+  ],
+  "Honey": [
+   3,
+   2,
+   2
+  ],
+  "Lavender": [
+   3,
+   3,
+   2
+  ],
+  "Midnight": [
+   3,
+   0,
+   3
+  ],
+  "Monochrome": [
+   3,
+   1,
+   3
+  ],
+  "MoonNight": [
+   3,
+   2,
+   3
+  ],
+  "Pasture": [
+   3,
+   3,
+   3
+  ],
+  "Picnic": [
+   4,
+   0,
+   0
+  ],
+  "PlainBlue": [
+   4,
+   1,
+   0
+  ],
+  "PlainGreen": [
+   4,
+   2,
+   0
+  ],
+  "PlainOrange": [
+   4,
+   3,
+   0
+  ],
+  "PlainPink": [
+   4,
+   0,
+   1
+  ],
+  "PlainPurple": [
+   4,
+   1,
+   1
+  ],
+  "PlainRed": [
+   4,
+   2,
+   1
+  ],
+  "PlainYellow": [
+   4,
+   3,
+   1
+  ],
+  "RibbonLamb": [
+   4,
+   0,
+   2
+  ],
+  "Shortcake": [
+   4,
+   1,
+   2
+  ],
+  "SnowCotton": [
+   4,
+   2,
+   2
+  ],
+  "StrawberryPatch": [
+   4,
+   3,
+   2
+  ],
+  "Vanilla": [
+   4,
+   0,
+   3
+  ],
+  "VelvetNight": [
+   4,
+   1,
+   3
+  ]
+ },
+ "materials": {
+  "BlackFabric": [
+   5,
+   0,
+   0
+  ],
+  "BlueFabric": [
+   5,
+   1,
+   0
+  ],
+  "CloudFleece": [
+   5,
+   2,
+   0
+  ],
+  "CottonFabric": [
+   5,
+   3,
+   0
+  ],
+  "CowPrint": [
+   5,
+   0,
+   1
+  ],
+  "FloralFabric": [
+   5,
+   1,
+   1
+  ],
+  "FoamBeads": [
+   5,
+   2,
+   1
+  ],
+  "GinghamFabric": [
+   5,
+   3,
+   1
+  ],
+  "GreenFabric": [
+   5,
+   0,
+   2
+  ],
+  "HoneySachet": [
+   5,
+   1,
+   2
+  ],
+  "LavenderSachet": [
+   5,
+   2,
+   2
+  ],
+  "OrangeFabric": [
+   5,
+   3,
+   2
+  ],
+  "PinkFabric": [
+   5,
+   0,
+   3
+  ],
+  "PurpleFabric": [
+   5,
+   1,
+   3
+  ],
+  "RedFabric": [
+   5,
+   2,
+   3
+  ],
+  "Ribbon": [
+   5,
+   3,
+   3
+  ],
+  "StarFabric": [
+   6,
+   0,
+   0
+  ],
+  "StrawberryFabric": [
+   6,
+   1,
+   0
+  ],
+  "StrawberrySachet": [
+   6,
+   2,
+   0
+  ],
+  "Stuffing": [
+   6,
+   3,
+   0
+  ],
+  "VanillaSachet": [
+   6,
+   0,
+   1
+  ],
+  "Velvet": [
+   6,
+   1,
+   1
+  ],
+  "WeightedStuffing": [
+   6,
+   2,
+   1
+  ],
+  "YellowFabric": [
+   6,
+   3,
+   1
+  ]
+ },
+ "plushies": {
+  "AppleBunny": [
+   6,
+   0,
+   2
+  ],
+  "BlossomAxolotl": [
+   6,
+   1,
+   2
+  ],
+  "BlueNarwhal": [
+   6,
+   2,
+   2
+  ],
+  "BluePenguin": [
+   6,
+   3,
+   2
+  ],
+  "BubbleWhale": [
+   6,
+   0,
+   3
+  ],
+  "Bumblebee": [
+   6,
+   1,
+   3
+  ],
+  "CalfPlushie": [
+   6,
+   2,
+   3
+  ],
+  "CherryBear": [
+   6,
+   3,
+   3
+  ],
+  "ClassicBear": [
+   7,
+   0,
+   0
+  ],
+  "CloudDragon": [
+   7,
+   1,
+   0
+  ],
+  "CreamBunny": [
+   7,
+   2,
+   0
+  ],
+  "DreamyWhale": [
+   7,
+   3,
+   0
+  ],
+  "Duckling": [
+   7,
+   0,
+   1
+  ],
+  "FlowerHedgehog": [
+   7,
+   1,
+   1
+  ],
+  "FoxPlushie": [
+   7,
+   2,
+   1
+  ],
+  "GardenFrog": [
+   7,
+   3,
+   1
+  ],
+  "HoneyBear": [
+   7,
+   0,
+   2
+  ],
+  "LavenderSheep": [
+   7,
+   1,
+   2
+  ],
+  "LittleBat": [
+   7,
+   2,
+   2
+  ],
+  "MidnightCat": [
+   7,
+   3,
+   2
+  ],
+  "MidnightMoth": [
+   7,
+   0,
+   3
+  ],
+  "MintFrog": [
+   7,
+   1,
+   3
+  ],
+  "Panda": [
+   7,
+   2,
+   3
+  ],
+  "PicnicBear": [
+   7,
+   3,
+   3
+  ],
+  "PicnicDuck": [
+   8,
+   0,
+   0
+  ],
+  "PinkBunny": [
+   8,
+   1,
+   0
+  ],
+  "PlumHedgehog": [
+   8,
+   2,
+   0
+  ],
+  "RibbonLamb": [
+   8,
+   3,
+   0
+  ],
+  "RosyPiglet": [
+   8,
+   0,
+   1
+  ],
+  "ShortcakePiglet": [
+   8,
+   1,
+   1
+  ],
+  "SleepingCat": [
+   8,
+   2,
+   1
+  ],
+  "SnowFox": [
+   8,
+   3,
+   1
+  ],
+  "SnowSeal": [
+   8,
+   0,
+   2
+  ],
+  "SpottedBunny": [
+   8,
+   1,
+   2
+  ],
+  "SproutTurtle": [
+   8,
+   2,
+   2
+  ],
+  "StrawberryBear": [
+   8,
+   3,
+   2
+  ],
+  "StrawberrySheep": [
+   8,
+   0,
+   3
+  ],
+  "TuxedoPenguin": [
+   8,
+   1,
+   3
+  ],
+  "VanillaBear": [
+   8,
+   2,
+   3
+  ],
+  "VelvetBat": [
+   8,
+   3,
+   3
+  ]
+ },
+ "machines": {
+  "Checkout": [
+   9,
+   0,
+   0
+  ],
+  "RetailStand": [
+   9,
+   1,
+   0
+  ],
+  "SewingMachine": [
+   9,
+   2,
+   0
+  ],
+  "Workbench": [
+   9,
+   3,
+   0
+  ]
+ },
+ "workers": {
+  "Cashier": [
+   9,
+   0,
+   1
+  ],
+  "Maker": [
+   9,
+   1,
+   1
+  ],
+  "Stocker": [
+   9,
+   2,
+   1
+  ]
+ },
+ "cash": {
+  "Bills": [
+   9,
+   3,
+   1
+  ],
+  "Bundle": [
+   9,
+   0,
+   2
+  ],
+  "Coin": [
+   9,
+   1,
+   2
+  ],
+  "Coins": [
+   9,
+   2,
+   2
+  ],
+  "Heap": [
+   9,
+   3,
+   2
+  ]
+ },
+ "people": {
+  "Biscuit": [
+   10,
+   0,
+   0
+  ],
+  "Bonbon": [
+   10,
+   1,
+   0
+  ],
+  "Bubbles": [
+   10,
+   2,
+   0
+  ],
+  "Clementine": [
+   10,
+   0,
+   1
+  ],
+  "Clover": [
+   10,
+   1,
+   1
+  ],
+  "Custard": [
+   10,
+   2,
+   1
+  ],
+  "Eira": [
+   10,
+   0,
+   2
+  ],
+  "Fable": [
+   10,
+   1,
+   2
+  ],
+  "Honey": [
+   10,
+   2,
+   2
+  ],
+  "Juniper": [
+   11,
+   0,
+   0
+  ],
+  "Maple": [
+   11,
+   1,
+   0
+  ],
+  "MaplePanda": [
+   11,
+   2,
+   0
+  ],
+  "Marlow": [
+   11,
+   0,
+   1
+  ],
+  "Meringue": [
+   11,
+   1,
+   1
+  ],
+  "Miso": [
+   11,
+   2,
+   1
+  ],
+  "Mochi": [
+   11,
+   0,
+   2
+  ],
+  "Nutmeg": [
+   11,
+   1,
+   2
+  ],
+  "Pebble": [
+   11,
+   2,
+   2
+  ],
+  "Petal": [
+   12,
+   0,
+   0
+  ],
+  "Pickles": [
+   12,
+   1,
+   0
+  ],
+  "Pip": [
+   12,
+   2,
+   0
+  ],
+  "Poppy": [
+   12,
+   0,
+   1
+  ],
+  "Pudding": [
+   12,
+   1,
+   1
+  ],
+  "Rosalind": [
+   12,
+   2,
+   1
+  ],
+  "Sprout": [
+   12,
+   0,
+   2
+  ],
+  "Waffles": [
+   12,
+   1,
+   2
+  ]
+ }
+}

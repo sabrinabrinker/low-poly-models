@@ -14,7 +14,7 @@ SHEET = "decor"
 RING = [(0.4, 0.15), (0.462, 0.09), (0.492, 0.0), (0.478, -0.1), (0.425, -0.195), (0.34, -0.27), (0.225, -0.345), (0.1, -0.402), (-0.03, -0.435), (-0.15, -0.445), (-0.235, -0.43)]
 
 
-def build(lp, p, seed, length=1.5, fur="butter", mark="caramel", light="cream", lining="rose"):
+def build(lp, p, seed, length=1.5, fur="butter", mark="caramel", light="cream", lining="rose", lash="cocoa"):
     plush.begin(p, "plush_decor")
     head = Vector((-0.19, -0.18, 0.285))
 
@@ -40,7 +40,7 @@ def build(lp, p, seed, length=1.5, fur="butter", mark="caramel", light="cream", 
     parts = b.sew(p)
     face = pod.Face(p, head)
     for s in (-1, 1):
-        face.line([(s * 0.118 + 0.045 * u, 0.012 - 0.022 * (1 - u * u)) for u in (-1, -0.5, 0, 0.5, 1)], 0.0085, lift=0.5, sides=4, steps=2)
+        face.line([(s * 0.118 + 0.045 * u, 0.012 - 0.022 * (1 - u * u)) for u in (-1, -0.5, 0, 0.5, 1)], 0.0085, lash, lift=0.5, sides=4, steps=2)
     face.button(0, -0.034, (0.024, 0.017, 0.02), lining, sides=8, light=(0.2, 0.4))
     face.line([(s * 0.018 * (1 - math.cos(k * math.pi / 4)), -0.062 - 0.016 * math.sin(k * math.pi / 4)) for s, k in ((-1, 4), (-1, 3), (-1, 2), (-1, 1), (1, 0), (1, 1), (1, 2), (1, 3), (1, 4))], 0.006, lift=0.4, sides=4, steps=1)
 

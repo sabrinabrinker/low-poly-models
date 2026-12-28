@@ -176,6 +176,36 @@
    "status": "refined",
    "by": "bakery.factory_customization",
    "note": "Expansion now means patio columns first; larger shells stay a target."
+  },
+  "FP10": {
+   "status": "refined",
+   "by": "bakery.recipe_units",
+   "note": "Since 2026-12-24 a bill is exactly one unit of each ingredient, whatever the batch."
+  },
+  "FP30": {
+   "status": "refined",
+   "by": "bakery.lounge",
+   "note": "Still so for prices, traffic and buying. A small tip from customers who sat down on lounge furniture is being tried since 2026-12-24 and waits for the user's yes."
+  },
+  "FP31": {
+   "status": "refined",
+   "by": "bakery.register_cash",
+   "note": "Since 2026-12-24 the takings lie beside the register as cash and coins under one amount; there is no register menu."
+  },
+  "FP33": {
+   "status": "refined",
+   "by": "bakery.recipe_units",
+   "note": "The bill of $24 is now one stuffing at $8 and one cotton at $16, approved by the user on 2026-12-24."
+  },
+  "FP27": {
+   "status": "refined",
+   "by": "bakery.held_plushies",
+   "note": "A plushie in a player's hand is still in the inventory."
+  },
+  "FP54": {
+   "status": "refined",
+   "by": "bakery.stitch_check",
+   "note": "Since 2026-12-24 the user wants one short stitch check at the sewing machine with Rough, Good and Perfect. Streaks and a stuffing station stay out."
   }
  },
  "leads": {}

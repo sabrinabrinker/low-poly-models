@@ -64,7 +64,7 @@ def sheet(scene, assets, cells, cols, rows, px, out, grey=None, text=None, ratio
             if grey or combo:
                 slot.link = "OBJECT"
                 ch = obj["lp_channels"][k]
-                slot.material = grey or furnish.material(furnish.Sheet(obj["lp_game"]), ch, combo[furnish.CHANNELS.index(ch)])
+                slot.material = grey or furnish.material(furnish.Sheet(obj["lp_game"]), ch, combo[furnish.CHANNELS.index(ch)] if ch in furnish.CHANNELS else obj["lp_tints"][ch])  # fixed channels keep theirs
     for x, z, body, size in text or []:
         label(scene, body, (x, -2, z), size, ink)
     cam = bpy.data.objects.new("Cam", bpy.data.cameras.new("Cam"))
